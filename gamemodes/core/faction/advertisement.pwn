@@ -39,7 +39,7 @@ stock SaveWerbetafel()
 	new query[164], wtafel = 0;
 	while(wtafel<sizeof(Werbetafeln))
 	{
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `werbetafel` SET `Text`='%s' WHERE `ID`='%d'",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `werbetafel` SET `Text`='%e' WHERE `ID`='%d'",
 	    Werbetafeln[wtafel][wtafeltext],wtafel);
 		mysql_tquery(sqlHandle, query);
 		wtafel++;

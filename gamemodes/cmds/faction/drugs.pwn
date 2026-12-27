@@ -11,7 +11,7 @@ CMD:createdroge(playerid, params[])
 		if(GangZoneInfo[Zone][gzValue] == 0)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Es sind nicht genügend Samen in der Gebietskiste.");
   		if(AnDrogenPflanze(playerid))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF} Platziere deine Pflanze ein Stück weiter weg.");
 
-  		mysql_format(sqlHandle, query, sizeof(query),"SELECT ID FROM `drogenpflanzen` WHERE `Besitzer` = '%s'", SpielerInfo[playerid][sName]);
+  		mysql_format(sqlHandle, query, sizeof(query),"SELECT ID FROM `drogenpflanzen` WHERE `Besitzer` = '%e'", SpielerInfo[playerid][sName]);
  	 	new Cache:result = mysql_query(sqlHandle, query);
 		new hatDrugs = cache_num_rows();
 	    cache_delete(result);
@@ -31,7 +31,7 @@ CMD:createdroge(playerid, params[])
 
 			GangZoneInfo[Zone][gzValue]--;
 			DrogenInfo[mf][dObject] = CreateDynamicObject(19473, Position[0], Position[1], Position[2]-1, 0.0, 0.0, 0.0);
-			mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `drogenpflanzen` (`ID`, `Besitzer`, `PosX`, `PosY`, `PosZ`, `FrakID`) VALUES ('%d', '%s', '%f', '%f', '%f', '%d')", mf, SpielerInfo[playerid][sName], Position[0], Position[1], Position[2]-1, SpielerInfo[playerid][sFraktion]);
+			mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `drogenpflanzen` (`ID`, `Besitzer`, `PosX`, `PosY`, `PosZ`, `FrakID`) VALUES ('%d', '%e', '%f', '%f', '%f', '%d')", mf, SpielerInfo[playerid][sName], Position[0], Position[1], Position[2]-1, SpielerInfo[playerid][sFraktion]);
 			mysql_tquery(sqlHandle, query);
 			ClearAnimations(playerid);
 			ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.0, false, false, false, false, 0);

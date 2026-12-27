@@ -8,7 +8,7 @@ public onCheckPlayerVip(playerid)
         new vip = mysql_GetInt("vip", "serv_Data", "Name", SpielerInfo[playerid][sName]);
         if(gettime() >= vip)
         {
-            mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "DELETE FROM `vip` WHERE `Name` = '%s' ", SpielerInfo[playerid][sName]);
+            mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "DELETE FROM `vip` WHERE `Name` = '%e' ", SpielerInfo[playerid][sName]);
             mysql_tquery(sqlHandle, sqlquery);
         }
     }

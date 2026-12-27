@@ -6,7 +6,7 @@ public onAccountExistsForOffBan(playerid, const _playerName[MAX_PLAYER_NAME], co
         SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Der Account-Name wurde in der Datenbank nicht gefunden.");
         return 1;
     }
-    mysql_format(sqlHandle, query, sizeof(query),"SELECT Online FROM `accounts` WHERE `Name` = '%s'", _playerName);
+    mysql_format(sqlHandle, query, sizeof(query),"SELECT Online FROM `accounts` WHERE `Name` = '%e'", _playerName);
     mysql_tquery(sqlHandle, query, "onAccountOnlineForOffBan", "iss", playerid, _playerName, _banReason);
     return 1;
 }

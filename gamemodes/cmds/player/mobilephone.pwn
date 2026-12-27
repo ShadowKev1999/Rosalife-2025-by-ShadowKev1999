@@ -10,7 +10,7 @@ CMD:kontakte(playerid, params[])
 	if(SpielerInfo[playerid][sHandy] == 0)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du besitzt kein Handy.");
  	if(SpielerInfo[playerid][icpHandy] < 1)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Dein Handy ist ausgeschaltet.");
   	new string[500], Kontakt1[25], Kontakt2[25], Kontakt3[25], Kontakt4[25], Kontakt5[25], var[25];
-  	mysql_format(sqlHandle, string, sizeof(string),"SELECT Kontakt1, Kontakt2, Kontakt3, Kontakt4, Kontakt5 FROM `accounts` WHERE `Name` = '%s'", SpielerInfo[playerid][sName]);
+  	mysql_format(sqlHandle, string, sizeof(string),"SELECT Kontakt1, Kontakt2, Kontakt3, Kontakt4, Kontakt5 FROM `accounts` WHERE `Name` = '%e'", SpielerInfo[playerid][sName]);
  	new Cache:result = mysql_query(sqlHandle, string);
 
 	cache_get_value_name(0, "Kontakt1",var); format(Kontakt1,25,"%s",var);

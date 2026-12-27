@@ -6,7 +6,7 @@ public onCheckPlayerAccount(playerid)
     cache_get_row_count(rows);
     if(rows)
     {
-        mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "SELECT `Name` FROM `accbans` WHERE `Name` = '%s'", SpielerInfo[playerid][sName]);
+        mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "SELECT `Name` FROM `accbans` WHERE `Name` = '%e'", SpielerInfo[playerid][sName]);
 	    mysql_tquery(sqlHandle, sqlquery, "onCheckPlayerBanned", "i", playerid);
     }
     else

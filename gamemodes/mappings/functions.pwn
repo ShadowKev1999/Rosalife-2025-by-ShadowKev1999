@@ -16,16 +16,30 @@ stock createObjectTable() {
 }
 
 stock RemoveBuildingForPlayerEx(playerid, modelid, Float:centerX, Float:centerY, Float:centerZ, Float:radius, kommentar[]="") {
-    new query[500];
-    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `mapping_removes` (`modelid`, `centerX`, `centerY`, `centerZ`, `radius`, `kommentar`) VALUES ('%i', '%f', '%f', '%f', '%f', '%s')", modelid, centerX, centerY, centerZ, radius, kommentar);
-    mysql_tquery(sqlHandle, query);
+    #pragma unused kommentar
     return RemoveBuildingForPlayer(playerid, modelid, centerX, centerY, centerZ, radius);
 }
 
-stock RemoveBuildingEx(modelid, Float:centerX, Float:centerY, Float:centerZ, Float:radius, kommentar[]="") {
-    new query[500];
-    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `mapping_removes` (`modelid`, `centerX`, `centerY`, `centerZ`, `radius`, `kommentar`) VALUES ('%i', '%f', '%f', '%f', '%f', '%s')", modelid, centerX, centerY, centerZ, radius, kommentar);
-    mysql_tquery(sqlHandle, query);
+//Traegt ein Originalgebaeude in die Entfernungsliste ein. Gleiche Eintraege kommen nur einmal hinein.
+//Nichts mehr in `mapping_removes` schreiben: Das lief bei jedem Serverstart und liess die Tabelle endlos wachsen.
+stock RemoveBuildingEx(modelid, Float:centerX, Float:centerY, Float:centerZ, Float:radius, const kommentar[]="") {
+    foreach(new r : ServerRemovesItter) {
+        if(ServerRemoves[r][remModelId] == modelid && floatabs(ServerRemoves[r][remRadius] - radius) < 0.01
+            && floatabs(ServerRemoves[r][remCenterX] - centerX) < 0.01 && floatabs(ServerRemoves[r][remCenterY] - centerY) < 0.01
+            && floatabs(ServerRemoves[r][remCenterZ] - centerZ) < 0.01) return 1;
+    }
+    new i = Iter_Free(ServerRemovesItter);
+    if(i < 0 || i >= MAX_SERVER_REMOVES) {
+        printf("[MAPPING] MAX_SERVER_REMOVES (%d) erreicht, Modell %d wird nicht entfernt.", MAX_SERVER_REMOVES, modelid);
+        return 0;
+    }
+    ServerRemoves[i][remModelId] = modelid;
+    ServerRemoves[i][remCenterX] = centerX;
+    ServerRemoves[i][remCenterY] = centerY;
+    ServerRemoves[i][remCenterZ] = centerZ;
+    ServerRemoves[i][remRadius] = radius;
+    format(ServerRemoves[i][remKommentar], 30, "%s", kommentar);
+    Iter_Add(ServerRemovesItter, i);
     return 1;
 }
 
@@ -98,18 +112,18 @@ stock RemoveServerBuildingsForPlayer(playerid) {
 
 forward @Load_RemoveBuildings();
 public @Load_RemoveBuildings() {
-    new rows;
+    new rows, modelid, Float:X, Float:Y, Float:Z, Float:radius, kommentar[31];
     cache_get_row_count(rows);
     for(new i = 0; i < rows; i++) {
-        cache_get_value_name_int(i, "modelid", ServerRemoves[i][remModelId]);
-        cache_get_value_name_float(i, "centerX", ServerRemoves[i][remCenterX]);
-        cache_get_value_name_float(i, "centerY", ServerRemoves[i][remCenterY]);
-        cache_get_value_name_float(i, "centerZ", ServerRemoves[i][remCenterZ]);
-        cache_get_value_name_float(i, "radius", ServerRemoves[i][remRadius]);
-        cache_get_value_name(i, "kommentar", ServerRemoves[i][remKommentar]);
-        Iter_Add(ServerRemovesItter, i);
+        cache_get_value_name_int(i, "modelid", modelid);
+        cache_get_value_name_float(i, "centerX", X);
+        cache_get_value_name_float(i, "centerY", Y);
+        cache_get_value_name_float(i, "centerZ", Z);
+        cache_get_value_name_float(i, "radius", radius);
+        cache_get_value_name(i, "kommentar", kommentar);
+        RemoveBuildingEx(modelid, X, Y, Z, radius, kommentar);
     }
-    printf("- Die ServerRemoves wurden erfolgreich geladen [%d]!", rows);
+    printf("- Die ServerRemoves wurden erfolgreich geladen [%d aus der Datenbank, %d verschiedene]!", rows, Iter_Count(ServerRemovesItter));
     return 1;
 }
 

@@ -30,19 +30,19 @@ stock Kilometer(playerid)
 
 stock SaveVehicleById(i)
 {
-	new query[364], stringzusammen[1024], panels, tires;
+	new query[600], stringzusammen[2048], panels, tires;
 
 	if(!IsValidVehicle(i) || FahrzeugInfo[i][fDatabaseID] == 0) return 1;
 	if(FahrzeugInfo[i][fFahrschule] == 1 || FahrzeugInfo[i][fSupmobil] == 1 || FahrzeugInfo[i][fZiviroller] == 1 || FahrzeugInfo[i][fImportCar] == 1 || FahrzeugInfo[i][fKurrierCar] != 0 || FahrzeugInfo[i][fBankrob] != 0) return 1;
 	GetVehicleDamageStatus(i,VEHICLE_PANEL_STATUS:panels,VEHICLE_DOOR_STATUS:doors,VEHICLE_LIGHT_STATUS:lights,VEHICLE_TYRE_STATUS:tires);
 
-	mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%s',",
+	mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%e',",
 	FahrzeugInfo[i][fModelID],FahrzeugInfo[i][fPosition][0],FahrzeugInfo[i][fPosition][1],FahrzeugInfo[i][fPosition][2],FahrzeugInfo[i][fPosition][3],FahrzeugInfo[i][fColor][0],FahrzeugInfo[i][fColor][1],FahrzeugInfo[i][fPaintjob],FahrzeugInfo[i][fFraktion],FahrzeugInfo[i][fGruppe],FahrzeugInfo[i][fAutohaus],
 	FahrzeugInfo[i][fNebenjob],FahrzeugInfo[i][fGarage],FahrzeugInfo[i][fGPark],FahrzeugInfo[i][fFahrschule],FahrzeugInfo[i][fBesitzer]);
 	strcat(stringzusammen,query);
 	strdel(query,0,sizeof(query));
 
-	mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%s', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d', `Preis`='%d',",
+	mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%e', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d', `Preis`='%d',",
 	FahrzeugInfo[i][fKennzeichen],FahrzeugInfo[i][fAbgeschleppt],FahrzeugInfo[i][fParkkralle],FahrzeugInfo[i][fKilometer],FahrzeugInfo[i][fTank],FahrzeugInfo[i][fRang],FahrzeugInfo[i][fPreis]);
 	strcat(stringzusammen,query);
 	strdel(query,0,sizeof(query));
@@ -64,20 +64,20 @@ stock SaveVehicleById(i)
 
 stock SaveVehicles()
 {
-	new query[364], stringzusammen[1024], panels, tires;
+	new query[600], stringzusammen[2048], panels, tires;
 	for(new i=1;i<MAX_VEHICLES;i++)
     {
 		if(!IsValidVehicle(i) || FahrzeugInfo[i][fDatabaseID] == 0)continue;
 		if(FahrzeugInfo[i][fFahrschule] == 1 || FahrzeugInfo[i][fSupmobil] == 1 || FahrzeugInfo[i][fZiviroller] == 1 || FahrzeugInfo[i][fImportCar] == 1 || FahrzeugInfo[i][fKurrierCar] != 0 || FahrzeugInfo[i][fBankrob] != 0)continue;
 		GetVehicleDamageStatus(i,VEHICLE_PANEL_STATUS:panels,VEHICLE_DOOR_STATUS:doors,VEHICLE_LIGHT_STATUS:lights,VEHICLE_TYRE_STATUS:tires);
 
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%s',",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%e',",
 	    FahrzeugInfo[i][fModelID],FahrzeugInfo[i][fPosition][0],FahrzeugInfo[i][fPosition][1],FahrzeugInfo[i][fPosition][2],FahrzeugInfo[i][fPosition][3],FahrzeugInfo[i][fColor][0],FahrzeugInfo[i][fColor][1],FahrzeugInfo[i][fPaintjob],FahrzeugInfo[i][fFraktion],FahrzeugInfo[i][fGruppe],FahrzeugInfo[i][fAutohaus],
 		FahrzeugInfo[i][fNebenjob],FahrzeugInfo[i][fGarage],FahrzeugInfo[i][fGPark],FahrzeugInfo[i][fFahrschule],FahrzeugInfo[i][fBesitzer]);
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
 
-		mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%s', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d', `Preis`='%d',",
+		mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%e', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d', `Preis`='%d',",
 	    FahrzeugInfo[i][fKennzeichen],FahrzeugInfo[i][fAbgeschleppt],FahrzeugInfo[i][fParkkralle],FahrzeugInfo[i][fKilometer],FahrzeugInfo[i][fTank],FahrzeugInfo[i][fRang],FahrzeugInfo[i][fPreis]);
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
@@ -100,16 +100,16 @@ stock SaveVehicles()
 
 stock SavePrivatCarVehicle(vehicleid)
 {
-	new query[364], stringzusammen[1024], panels, tires;
+	new query[600], stringzusammen[2048], panels, tires;
 	GetVehicleDamageStatus(vehicleid,VEHICLE_PANEL_STATUS:panels,VEHICLE_DOOR_STATUS:doors,VEHICLE_LIGHT_STATUS:lights,VEHICLE_TYRE_STATUS:tires);
 
-	mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%s',",
+	mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%e',",
     FahrzeugInfo[vehicleid][fModelID],FahrzeugInfo[vehicleid][fPosition][0],FahrzeugInfo[vehicleid][fPosition][1],FahrzeugInfo[vehicleid][fPosition][2],FahrzeugInfo[vehicleid][fPosition][3],FahrzeugInfo[vehicleid][fColor][0],FahrzeugInfo[vehicleid][fColor][1],FahrzeugInfo[vehicleid][fPaintjob],
 	FahrzeugInfo[vehicleid][fFraktion],FahrzeugInfo[vehicleid][fGruppe],FahrzeugInfo[vehicleid][fAutohaus],FahrzeugInfo[vehicleid][fNebenjob],FahrzeugInfo[vehicleid][fGarage],FahrzeugInfo[vehicleid][fGPark],FahrzeugInfo[vehicleid][fFahrschule],FahrzeugInfo[vehicleid][fBesitzer]);
 	strcat(stringzusammen,query);
 	strdel(query,0,sizeof(query));
 
-	mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%s', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d',",
+	mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%e', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d',",
     FahrzeugInfo[vehicleid][fKennzeichen],FahrzeugInfo[vehicleid][fAbgeschleppt],FahrzeugInfo[vehicleid][fParkkralle],FahrzeugInfo[vehicleid][fKilometer],FahrzeugInfo[vehicleid][fTank],FahrzeugInfo[vehicleid][fRang]);
 	strcat(stringzusammen,query);
 	strdel(query,0,sizeof(query));
@@ -131,19 +131,19 @@ stock SavePrivatCarVehicle(vehicleid)
 
 stock SavePrivatCar(playerid)
 {
-	new query[664], stringzusammen[1024], panels, tires;
+	new query[664], stringzusammen[2048], panels, tires;
 	for(new i=1;i<MAX_VEHICLES;i++)
     {
 		if(FahrzeugInfo[i][fDatabaseID] == 0 || FahrzeugInfo[i][fBesitzerID] != playerid)continue;
 		GetVehicleDamageStatus(i,VEHICLE_PANEL_STATUS:panels,VEHICLE_DOOR_STATUS:doors,VEHICLE_LIGHT_STATUS:lights,VEHICLE_TYRE_STATUS:tires);
 
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%s',",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `vehicles` SET `ModelID`='%d', `PositionX`='%f', `PositionY`='%f', `PositionZ`='%f', `PositionA`='%f', `Farbe1`='%d', `Farbe2`='%d', `Paintjob`='%d', `Fraktion`='%d', `Gruppe`='%d', `Autohaus`='%d', `Nebenjob`='%d', `Garage`='%d', `GPark`='%d', `Fahrschule`='%d', `Besitzer`='%e',",
 	    FahrzeugInfo[i][fModelID],FahrzeugInfo[i][fPosition][0],FahrzeugInfo[i][fPosition][1],FahrzeugInfo[i][fPosition][2],FahrzeugInfo[i][fPosition][3],FahrzeugInfo[i][fColor][0],FahrzeugInfo[i][fColor][1],FahrzeugInfo[i][fPaintjob],FahrzeugInfo[i][fFraktion],FahrzeugInfo[i][fGruppe],
 		FahrzeugInfo[i][fAutohaus],FahrzeugInfo[i][fNebenjob],FahrzeugInfo[i][fGarage],FahrzeugInfo[i][fGPark],FahrzeugInfo[i][fFahrschule],FahrzeugInfo[i][fBesitzer]);
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
 
-		mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%s', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d',",
+		mysql_format(sqlHandle, query,sizeof query,"`Kennzeichen`='%e', `Abgeschleppt`='%d', `Parkkralle`='%d', `Kilometer`='%d', `Tank`='%f', `Rang`='%d',",
 	    FahrzeugInfo[i][fKennzeichen],FahrzeugInfo[i][fAbgeschleppt],FahrzeugInfo[i][fParkkralle],FahrzeugInfo[i][fKilometer],FahrzeugInfo[i][fTank],FahrzeugInfo[i][fRang]);
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
@@ -554,7 +554,7 @@ stock LoadPrivatCar(playerid)
 	Garage, GPark, Database, Abgeschleppt, Parkkralle, loadKilometer, Preis, JobEXP, Tuning[14], Paintjob, Panels, Doors, Lights, Tires,
 	UpgradeRespawns;
 
-    mysql_format(sqlHandle, string, sizeof(string),"SELECT * FROM `vehicles` WHERE `Besitzer` = '%s'", SpielerInfo[playerid][sName]);
+    mysql_format(sqlHandle, string, sizeof(string),"SELECT * FROM `vehicles` WHERE `Besitzer` = '%e'", SpielerInfo[playerid][sName]);
     new Cache:result = mysql_query(sqlHandle, string);
    
 	for(new i = 0; i < cache_num_rows(); i++)

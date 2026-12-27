@@ -12,7 +12,7 @@ public onPlayerStartChangeEmail(playerid) {
 
     SetPVarString(playerid, "Email_Change", string);
 
-    format(string, sizeof(string), "{FFFFFF}eine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
+    format(string, sizeof(string), "{FFFFFF}Deine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
     Falls du bei der Registration eine falsche E-Mail angegeben hast,\n \
     kannst du diese nun wechseln, um dich für das User Control Panel zu verifizieren.", string);
 
@@ -27,9 +27,9 @@ public onCheckEmailBlacklist(playerid, const inputtext[]) {
     if(rows) {
         new oldEmail[65], string[256];
         GetPVarString(playerid, "Email_Change", oldEmail);
-        format(string, sizeof(string), "{FFFFFF}eine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
+        format(string, sizeof(string), "{FFFFFF}Deine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
         Falls du bei der Registration eine falsche E-Mail angegeben hast,\n \
-        kannst du diese nun wechseln, um dich für das User Control Panel zu verifizieren.", string);
+        kannst du diese nun wechseln, um dich für das User Control Panel zu verifizieren.", oldEmail);
 
         ShowPlayerDialog(playerid, DIALOG_CHANGE_EMAIL, DIALOG_STYLE_INPUT, "{164863}redv-reallife.de: {FFFFFF}Email ändern", string, "Ändern", "Abbrechen");
 
@@ -38,8 +38,8 @@ public onCheckEmailBlacklist(playerid, const inputtext[]) {
         return 1;
     }
 
-    new query[128];
-    mysql_format(sqlHandle, query, sizeof(query), "UPDATE `accounts` SET `EMail` = '%s' WHERE `ID` = %i", inputtext, SpielerInfo[playerid][sDBID]);
+    new query[256];
+    mysql_format(sqlHandle, query, sizeof(query), "UPDATE `accounts` SET `EMail` = '%e' WHERE `ID` = %i", inputtext, SpielerInfo[playerid][sDBID]);
     mysql_tquery(sqlHandle, query);
 
     SendClientMessage(playerid, -1, "{164863}INFO: {FFFFFF} Du hast deine E-Mail erfolgreich zu {164863}%s{FFFFFF} geändert", inputtext);
@@ -52,11 +52,11 @@ PlayerEmail_DialogResponse(playerid, dialogid, response, const inputtext[]) {
             if(!response) return 1;
             new string[256], oldEmail[65];
 
-            if(strlen(inputtext) < 5 || strlen(inputtext) > 20) {
+            if(strlen(inputtext) < 5 || strlen(inputtext) > 64) {
                 GetPVarString(playerid, "Email_Change", oldEmail);
-                format(string, sizeof(string), "{FFFFFF}eine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
+                format(string, sizeof(string), "{FFFFFF}Deine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
                 Falls du bei der Registration eine falsche E-Mail angegeben hast,\n \
-                kannst du diese nun wechseln, um dich für das User Control Panel zu verifizieren.", string);
+                kannst du diese nun wechseln, um dich für das User Control Panel zu verifizieren.", oldEmail);
 
                 ShowPlayerDialog(playerid, DIALOG_CHANGE_EMAIL, DIALOG_STYLE_INPUT, "{164863}redv-reallife.de: {FFFFFF}Email ändern", string, "Ändern", "Abbrechen");
 
@@ -64,20 +64,20 @@ PlayerEmail_DialogResponse(playerid, dialogid, response, const inputtext[]) {
                 return 1;
             }
             
-            new email[65], domain[15];
-            if(sscanf(inputtext, "s[65]'@'s[15]'", email, domain)) {
+            new email[65], domain[65];
+            if(sscanf(inputtext, "p<@>s[65]s[65]", email, domain)) {
                 GetPVarString(playerid, "Email_Change", oldEmail);
-                format(string, sizeof(string), "{FFFFFF}eine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
+                format(string, sizeof(string), "{FFFFFF}Deine derzeitige E-Mail lautet: {164863}%s{FFFFFF}!\n \
                 Falls du bei der Registration eine falsche E-Mail angegeben hast,\n \
-                kannst du diese nun wechseln, um dich für das User Control Panel zu verifizieren.", string);
+                kannst du diese nun wechseln, um dich für das User Control Panel zu verifizieren.", oldEmail);
 
                 ShowPlayerDialog(playerid, DIALOG_CHANGE_EMAIL, DIALOG_STYLE_INPUT, "{164863}redv-reallife.de: {FFFFFF}Email ändern", string, "Ändern", "Abbrechen");
 
                 SendClientMessage(playerid, COLOR_ERRORTEXT, "Deine Eingabe '%s' war fehlerhaft!", inputtext);
                 return 1;
             }
-            new query[128];
-            mysql_format(sqlHandle, query, sizeof(query), "SELECT * FROM `email_blacklist` WHERE `name` = %s", domain);
+            new query[256];
+            mysql_format(sqlHandle, query, sizeof(query), "SELECT * FROM `email_blacklist` WHERE `name` = '%e'", domain);
             mysql_tquery(sqlHandle, query, "onCheckEmailBlacklist", "is", playerid, inputtext);
             return 1;
         }

@@ -53,21 +53,7 @@ new ServerObjects[64];
 
 public OnFilterScriptExit()
 {
-    for(new object; object<sizeof(ServerObjects); object++)
-    {
-        DestroyObject(ServerObjects[object]);
-    }
-
-    for(new playerid; playerid<sizeof(ServerObjects); playerid++)
-    {
-	    CreateDynamicObject(playerid, 1297, 881.2969, -1673.0078, 16.2344, 0.25, 0);
-		CreateDynamicObject(playerid, 1297, 869.5469, -1673.0078, 16.2344, 0.25, 0);
-		CreateDynamicObject(playerid, 1297, 892.2500, -1673.0078, 16.2344, 0.25, 0);
-		CreateDynamicObject(playerid, 1297, 869.0859, -1654.2031, 16.2344, 0.25, 0);
-		CreateDynamicObject(playerid, 1297, 891.3594, -1654.2031, 16.2344, 0.25, 0);
-		CreateDynamicObject(playerid, 1297, 881.4531, -1654.2031, 16.2344, 0.25, 0);
-		CreateDynamicObject(playerid, 6204, 880.6016, -1653.7656, 14.1797, 0.25, 0);
-	}
+	//Der Streamer entfernt beim Entladen alle Objekte dieses Skripts selbst.
 	return 1;
 }
 
@@ -161,10 +147,6 @@ public OnPlayerConnect(playerid)
     RemoveBuildingForPlayer(playerid, 14878, 302.2422, 312.7578, 998.5781, 0.25);
 
 	//Laufprison - .RaVe.
-	RemoveBuildingForPlayer(playerid, 1458, 1313.0000, 618530304.0000, 2119.0000, 0.25);
-	RemoveBuildingForPlayer(playerid, 1458, 1333.0000, 290161120.0000, 2142.0000, 0.25);
-	RemoveBuildingForPlayer(playerid, 1458, 1325.0000, 797973632.0000, 2126.0000, 0.25);
-	RemoveBuildingForPlayer(playerid, 922, 1323.0000, 743530304.0000, 2144.0000, 0.25);
 
 	//Werbetafeln
 	RemoveBuildingForPlayer(playerid,1266,1475.6016,-990.9453,55.6250,0.25);
@@ -956,319 +938,319 @@ public OnFilterScriptInit()
 	//Noobspawn von Mr.M.
  	new noob_Object[227];
 	new noob_Actor[4];
-	noob_Object[0] = CreateObject(18981, 832.7542, -1722.2347, 12.0500, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
-	SetObjectMaterial(noob_Object[0], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
-	noob_Object[1] = CreateObject(18762, 852.6339, -1759.1695, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[1], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[2] = CreateObject(18981, 832.7542, -1747.1434, 12.0500, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
-	SetObjectMaterial(noob_Object[2], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
-	noob_Object[3] = CreateObject(18981, 840.5841, -1722.2347, 12.0500, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
-	SetObjectMaterial(noob_Object[3], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
-	noob_Object[4] = CreateObject(18762, 820.7340, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[4], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[5] = CreateObject(18762, 852.6339, -1756.1798, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[5], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[6] = CreateObject(18762, 852.6339, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[6], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[7] = CreateObject(18762, 852.6339, -1750.2093, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[7], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[8] = CreateObject(18762, 852.6339, -1747.2097, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[8], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[9] = CreateObject(18762, 852.6339, -1744.2099, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[9], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[10] = CreateObject(18762, 852.6339, -1741.2397, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[10], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[11] = CreateObject(18762, 852.6339, -1738.2397, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[11], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[12] = CreateObject(18981, 840.5748, -1747.1434, 12.0501, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
-	SetObjectMaterial(noob_Object[12], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
-	noob_Object[13] = CreateObject(18762, 852.6339, -1735.2396, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[13], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[14] = CreateObject(18762, 852.6339, -1732.2795, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[14], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[15] = CreateObject(18762, 852.6339, -1729.2998, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[15], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[16] = CreateObject(18762, 852.6339, -1726.5891, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[16], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[17] = CreateObject(18762, 852.6546, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[17], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[18] = CreateObject(18762, 851.6851, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[18], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[19] = CreateObject(18762, 850.7052, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[19], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[20] = CreateObject(19454, 852.6530, -1744.3735, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
-	SetObjectMaterial(noob_Object[20], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[21] = CreateObject(19454, 852.6530, -1753.9947, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
-	SetObjectMaterial(noob_Object[21], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[22] = CreateObject(19454, 852.6530, -1734.7435, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
-	SetObjectMaterial(noob_Object[22], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[23] = CreateObject(18766, 832.1405, -1733.7041, 12.0677, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[23], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
-	noob_Object[24] = CreateObject(19360, 852.6530, -1728.3232, 13.6927, 0.0000, 0.0000, 0.0000); //wall008
-	SetObjectMaterial(noob_Object[24], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[25] = CreateObject(18762, 821.6779, -1726.1793, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[25], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[26] = CreateObject(18762, 822.5540, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[26], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[27] = CreateObject(18762, 827.2431, -1731.0859, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[27], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[28] = CreateObject(18766, 831.7346, -1726.2027, 14.9666, 0.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[28], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[29] = CreateObject(18762, 827.2431, -1726.0699, 14.9715, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[29], 0, 8391, "ballys01", "ballywall02_128", 0x00000000);
-	noob_Object[30] = CreateObject(18766, 841.6843, -1726.2027, 14.9666, 0.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[30], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[31] = CreateObject(18762, 827.2431, -1734.0550, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[31], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[32] = CreateObject(18762, 827.2431, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[32], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[33] = CreateObject(18762, 827.2431, -1729.0849, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[33], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[34] = CreateObject(18762, 846.1832, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[34], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[35] = CreateObject(18762, 832.2346, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[35], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[36] = CreateObject(18762, 846.1832, -1729.0849, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[36], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[37] = CreateObject(18762, 840.6931, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[37], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[38] = CreateObject(18762, 843.1939, -1736.0555, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[38], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[39] = CreateObject(18762, 841.1931, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[39], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[40] = CreateObject(18762, 838.2139, -1736.0555, 16.9727, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[40], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[41] = CreateObject(18762, 834.6055, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[41], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[42] = CreateObject(18762, 838.6054, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[42], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[43] = CreateObject(18762, 834.6849, -1736.0555, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[43], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[0] = CreateDynamicObject(18981, 832.7542, -1722.2347, 12.0500, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
+	SetDynamicObjectMaterial(noob_Object[0], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
+	noob_Object[1] = CreateDynamicObject(18762, 852.6339, -1759.1695, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[1], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[2] = CreateDynamicObject(18981, 832.7542, -1747.1434, 12.0500, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
+	SetDynamicObjectMaterial(noob_Object[2], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
+	noob_Object[3] = CreateDynamicObject(18981, 840.5841, -1722.2347, 12.0500, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
+	SetDynamicObjectMaterial(noob_Object[3], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
+	noob_Object[4] = CreateDynamicObject(18762, 820.7340, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[4], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[5] = CreateDynamicObject(18762, 852.6339, -1756.1798, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[5], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[6] = CreateDynamicObject(18762, 852.6339, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[6], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[7] = CreateDynamicObject(18762, 852.6339, -1750.2093, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[7], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[8] = CreateDynamicObject(18762, 852.6339, -1747.2097, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[8], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[9] = CreateDynamicObject(18762, 852.6339, -1744.2099, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[9], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[10] = CreateDynamicObject(18762, 852.6339, -1741.2397, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[10], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[11] = CreateDynamicObject(18762, 852.6339, -1738.2397, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[11], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[12] = CreateDynamicObject(18981, 840.5748, -1747.1434, 12.0501, 0.0000, 90.0000, 0.0000); //Concrete1mx25mx25m
+	SetDynamicObjectMaterial(noob_Object[12], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
+	noob_Object[13] = CreateDynamicObject(18762, 852.6339, -1735.2396, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[13], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[14] = CreateDynamicObject(18762, 852.6339, -1732.2795, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[14], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[15] = CreateDynamicObject(18762, 852.6339, -1729.2998, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[15], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[16] = CreateDynamicObject(18762, 852.6339, -1726.5891, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[16], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[17] = CreateDynamicObject(18762, 852.6546, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[17], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[18] = CreateDynamicObject(18762, 851.6851, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[18], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[19] = CreateDynamicObject(18762, 850.7052, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[19], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[20] = CreateDynamicObject(19454, 852.6530, -1744.3735, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[20], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[21] = CreateDynamicObject(19454, 852.6530, -1753.9947, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[21], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[22] = CreateDynamicObject(19454, 852.6530, -1734.7435, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[22], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[23] = CreateDynamicObject(18766, 832.1405, -1733.7041, 12.0677, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[23], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[24] = CreateDynamicObject(19360, 852.6530, -1728.3232, 13.6927, 0.0000, 0.0000, 0.0000); //wall008
+	SetDynamicObjectMaterial(noob_Object[24], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[25] = CreateDynamicObject(18762, 821.6779, -1726.1793, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[25], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[26] = CreateDynamicObject(18762, 822.5540, -1726.1789, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[26], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[27] = CreateDynamicObject(18762, 827.2431, -1731.0859, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[27], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[28] = CreateDynamicObject(18766, 831.7346, -1726.2027, 14.9666, 0.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[28], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[29] = CreateDynamicObject(18762, 827.2431, -1726.0699, 14.9715, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[29], 0, 8391, "ballys01", "ballywall02_128", 0x00000000);
+	noob_Object[30] = CreateDynamicObject(18766, 841.6843, -1726.2027, 14.9666, 0.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[30], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[31] = CreateDynamicObject(18762, 827.2431, -1734.0550, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[31], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[32] = CreateDynamicObject(18762, 827.2431, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[32], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[33] = CreateDynamicObject(18762, 827.2431, -1729.0849, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[33], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[34] = CreateDynamicObject(18762, 846.1832, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[34], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[35] = CreateDynamicObject(18762, 832.2346, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[35], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[36] = CreateDynamicObject(18762, 846.1832, -1729.0849, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[36], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[37] = CreateDynamicObject(18762, 840.6931, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[37], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[38] = CreateDynamicObject(18762, 843.1939, -1736.0555, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[38], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[39] = CreateDynamicObject(18762, 841.1931, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[39], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[40] = CreateDynamicObject(18762, 838.2139, -1736.0555, 16.9727, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[40], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[41] = CreateDynamicObject(18762, 834.6055, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[41], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[42] = CreateDynamicObject(18762, 838.6054, -1736.0561, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[42], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[43] = CreateDynamicObject(18762, 834.6849, -1736.0555, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[43], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
 	noob_Object[44] = CreateDynamicObject(19325, 830.8723, -1736.2049, 14.4300, 0.0000, 0.0000, 90.0000); //lsmall_window01
-	noob_Object[45] = CreateObject(18762, 834.6049, -1739.0157, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[45], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[46] = CreateObject(18762, 838.6049, -1741.0118, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[46], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[47] = CreateObject(18762, 838.6049, -1739.0157, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[47], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[48] = CreateObject(18762, 836.6035, -1741.0107, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[48], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[49] = CreateObject(18763, 837.1928, -1737.6887, 10.0719, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
-	SetObjectMaterial(noob_Object[49], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
-	noob_Object[50] = CreateObject(18766, 846.1832, -1730.5533, 13.9764, 0.0000, 0.0000, 90.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[50], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[51] = CreateObject(18766, 832.1405, -1728.7342, 12.0670, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[51], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
-	noob_Object[52] = CreateObject(18766, 841.2410, -1733.7041, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[52], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
-	noob_Object[53] = CreateObject(18766, 841.2410, -1728.7248, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[53], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
-	noob_Object[54] = CreateObject(18763, 837.1928, -1739.9895, 10.0690, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
-	SetObjectMaterial(noob_Object[54], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
-	noob_Object[55] = CreateObject(18763, 836.0330, -1739.9895, 10.0656, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
-	SetObjectMaterial(noob_Object[55], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
-	noob_Object[56] = CreateObject(18763, 836.0330, -1737.6887, 10.0698, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
-	SetObjectMaterial(noob_Object[56], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[45] = CreateDynamicObject(18762, 834.6049, -1739.0157, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[45], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[46] = CreateDynamicObject(18762, 838.6049, -1741.0118, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[46], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[47] = CreateDynamicObject(18762, 838.6049, -1739.0157, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[47], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[48] = CreateDynamicObject(18762, 836.6035, -1741.0107, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[48], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[49] = CreateDynamicObject(18763, 837.1928, -1737.6887, 10.0719, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
+	SetDynamicObjectMaterial(noob_Object[49], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[50] = CreateDynamicObject(18766, 846.1832, -1730.5533, 13.9764, 0.0000, 0.0000, 90.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[50], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[51] = CreateDynamicObject(18766, 832.1405, -1728.7342, 12.0670, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[51], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[52] = CreateDynamicObject(18766, 841.2410, -1733.7041, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[52], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[53] = CreateDynamicObject(18766, 841.2410, -1728.7248, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[53], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[54] = CreateDynamicObject(18763, 837.1928, -1739.9895, 10.0690, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
+	SetDynamicObjectMaterial(noob_Object[54], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[55] = CreateDynamicObject(18763, 836.0330, -1739.9895, 10.0656, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
+	SetDynamicObjectMaterial(noob_Object[55], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
+	noob_Object[56] = CreateDynamicObject(18763, 836.0330, -1737.6887, 10.0698, 0.0000, 0.0000, 0.0000); //Concrete3mx3mx5m
+	SetDynamicObjectMaterial(noob_Object[56], 0, 2755, "ab_dojowall", "mp_apt1_roomfloor", 0x00000000);
 	noob_Object[57] = CreateDynamicObject(19325, 827.1389, -1732.8149, 14.4300, 0.0000, 0.0000, 0.0000); //lsmall_window01
 	noob_Object[58] = CreateDynamicObject(19325, 827.1389, -1726.1717, 14.4300, 0.0000, 0.0000, 0.0000); //lsmall_window01
-	noob_Object[59] = CreateObject(18762, 834.6055, -1741.0118, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[59], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[59] = CreateDynamicObject(18762, 834.6055, -1741.0118, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[59], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
 	noob_Object[60] = CreateDynamicObject(19325, 842.3826, -1736.2049, 14.4300, 0.0000, 0.0000, 90.0000); //lsmall_window01
 	noob_Object[61] = CreateDynamicObject(19325, 834.5327, -1738.4941, 13.4600, 90.0000, 0.0000, 0.0000); //lsmall_window01
 	noob_Object[62] = CreateDynamicObject(19325, 838.6931, -1738.4941, 13.4600, 90.0000, 0.0000, 0.0000); //lsmall_window01
-	noob_Object[63] = CreateObject(18766, 836.6060, -1746.4541, 12.0698, 90.0000, 0.0000, 90.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[63], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
-	noob_Object[64] = CreateObject(18762, 835.3958, -1741.0140, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[64], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[63] = CreateDynamicObject(18766, 836.6060, -1746.4541, 12.0698, 90.0000, 0.0000, 90.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[63], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
+	noob_Object[64] = CreateDynamicObject(18762, 835.3958, -1741.0140, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[64], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
 	noob_Object[65] = CreateDynamicObject(18762, 838.6049, -1741.0118, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	noob_Object[66] = CreateObject(18762, 837.8950, -1741.0140, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[66], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[67] = CreateObject(18766, 836.6060, -1754.6650, 12.0726, 90.0000, 0.0000, 90.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[67], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
-	noob_Object[68] = CreateObject(18762, 839.5933, -1759.1695, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[68], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[69] = CreateObject(18762, 842.5733, -1759.1695, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[69], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[70] = CreateObject(18762, 846.2133, -1759.1688, 13.0208, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[70], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[71] = CreateObject(18762, 849.7036, -1759.1695, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[71], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[72] = CreateObject(18762, 845.9238, -1759.1711, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[72], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[73] = CreateObject(19454, 847.3228, -1759.1446, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
-	SetObjectMaterial(noob_Object[73], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[74] = CreateObject(19454, 844.7528, -1759.1447, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
-	SetObjectMaterial(noob_Object[74], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[66] = CreateDynamicObject(18762, 837.8950, -1741.0140, 14.0817, 0.0000, 0.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[66], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[67] = CreateDynamicObject(18766, 836.6060, -1754.6650, 12.0726, 90.0000, 0.0000, 90.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[67], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
+	noob_Object[68] = CreateDynamicObject(18762, 839.5933, -1759.1695, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[68], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[69] = CreateDynamicObject(18762, 842.5733, -1759.1695, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[69], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[70] = CreateDynamicObject(18762, 846.2133, -1759.1688, 13.0208, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[70], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[71] = CreateDynamicObject(18762, 849.7036, -1759.1695, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[71], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[72] = CreateDynamicObject(18762, 845.9238, -1759.1711, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[72], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[73] = CreateDynamicObject(19454, 847.3228, -1759.1446, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[73], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[74] = CreateDynamicObject(19454, 844.7528, -1759.1447, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[74], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
 	noob_Object[75] = CreateDynamicObject(1232, 839.6218, -1759.1488, 13.0247, 0.0000, 0.0000, 0.0000); //Streetlamp1
 	noob_Object[76] = CreateDynamicObject(1319, 835.7282, -1759.5920, 13.0943, 0.0000, 0.0000, 0.0000); //ws_ref_bollard
-	noob_Object[77] = CreateObject(19449, 839.0202, -1754.8509, 10.9238, 0.0000, 0.0000, 0.0000); //wall089
-	SetObjectMaterial(noob_Object[77], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
-	noob_Object[78] = CreateObject(19449, 839.0202, -1746.3260, 10.9270, 0.0000, 0.0000, 0.0000); //wall089
-	SetObjectMaterial(noob_Object[78], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
-	noob_Object[79] = CreateObject(18762, 833.6134, -1759.1695, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[79], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[80] = CreateObject(18762, 833.6143, -1756.1798, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[80], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[81] = CreateObject(18762, 833.6149, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[81], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[82] = CreateObject(18762, 830.6135, -1753.1993, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[82], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[83] = CreateObject(18762, 827.1655, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[83], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[84] = CreateObject(18762, 823.7133, -1753.1993, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[84], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[85] = CreateObject(18762, 820.7453, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[85], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[86] = CreateObject(18762, 827.6132, -1753.1988, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[86], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[87] = CreateObject(18762, 820.7435, -1750.2093, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[87], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[88] = CreateObject(18762, 820.7453, -1747.2099, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[88], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[89] = CreateObject(18762, 820.7435, -1744.2198, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[89], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[90] = CreateObject(18762, 820.7453, -1741.2301, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[90], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[91] = CreateObject(18762, 820.7435, -1738.2397, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[91], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[92] = CreateObject(18762, 820.7453, -1735.2602, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[92], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[93] = CreateObject(18762, 820.7435, -1732.2899, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[93], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[94] = CreateObject(18762, 820.7453, -1729.3103, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[94], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[95] = CreateObject(18762, 820.7479, -1728.3099, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[95], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	noob_Object[96] = CreateObject(19454, 820.7924, -1747.8752, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
-	SetObjectMaterial(noob_Object[96], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[97] = CreateObject(19454, 820.7924, -1738.2749, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
-	SetObjectMaterial(noob_Object[97], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[98] = CreateObject(19454, 820.7924, -1730.5738, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
-	SetObjectMaterial(noob_Object[98], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[99] = CreateObject(19454, 826.0421, -1753.1955, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
-	SetObjectMaterial(noob_Object[99], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[100] = CreateObject(19454, 829.2531, -1753.1955, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
-	SetObjectMaterial(noob_Object[100], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[101] = CreateObject(19360, 833.6729, -1757.0732, 13.6927, 0.0000, 0.0000, 0.0000); //wall008
-	SetObjectMaterial(noob_Object[101], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[102] = CreateObject(19360, 833.6729, -1755.1628, 13.6927, 0.0000, 0.0000, 0.0000); //wall008
-	SetObjectMaterial(noob_Object[102], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
-	noob_Object[103] = CreateObject(18766, 825.2454, -1755.9056, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[103], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
-	noob_Object[104] = CreateObject(18766, 828.4357, -1755.9056, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[104], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
-	noob_Object[105] = CreateObject(18766, 825.2454, -1757.1561, 12.0710, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[105], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
+	noob_Object[77] = CreateDynamicObject(19449, 839.0202, -1754.8509, 10.9238, 0.0000, 0.0000, 0.0000); //wall089
+	SetDynamicObjectMaterial(noob_Object[77], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
+	noob_Object[78] = CreateDynamicObject(19449, 839.0202, -1746.3260, 10.9270, 0.0000, 0.0000, 0.0000); //wall089
+	SetDynamicObjectMaterial(noob_Object[78], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
+	noob_Object[79] = CreateDynamicObject(18762, 833.6134, -1759.1695, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[79], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[80] = CreateDynamicObject(18762, 833.6143, -1756.1798, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[80], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[81] = CreateDynamicObject(18762, 833.6149, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[81], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[82] = CreateDynamicObject(18762, 830.6135, -1753.1993, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[82], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[83] = CreateDynamicObject(18762, 827.1655, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[83], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[84] = CreateDynamicObject(18762, 823.7133, -1753.1993, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[84], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[85] = CreateDynamicObject(18762, 820.7453, -1753.1997, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[85], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[86] = CreateDynamicObject(18762, 827.6132, -1753.1988, 12.9308, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[86], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[87] = CreateDynamicObject(18762, 820.7435, -1750.2093, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[87], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[88] = CreateDynamicObject(18762, 820.7453, -1747.2099, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[88], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[89] = CreateDynamicObject(18762, 820.7435, -1744.2198, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[89], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[90] = CreateDynamicObject(18762, 820.7453, -1741.2301, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[90], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[91] = CreateDynamicObject(18762, 820.7435, -1738.2397, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[91], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[92] = CreateDynamicObject(18762, 820.7453, -1735.2602, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[92], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[93] = CreateDynamicObject(18762, 820.7435, -1732.2899, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[93], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[94] = CreateDynamicObject(18762, 820.7453, -1729.3103, 13.0207, 0.0000, 0.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[94], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[95] = CreateDynamicObject(18762, 820.7479, -1728.3099, 12.9308, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[95], 0, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	noob_Object[96] = CreateDynamicObject(19454, 820.7924, -1747.8752, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[96], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[97] = CreateDynamicObject(19454, 820.7924, -1738.2749, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[97], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[98] = CreateDynamicObject(19454, 820.7924, -1730.5738, 13.6927, 0.0000, 0.0000, 0.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[98], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[99] = CreateDynamicObject(19454, 826.0421, -1753.1955, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[99], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[100] = CreateDynamicObject(19454, 829.2531, -1753.1955, 13.6927, 0.0000, 0.0000, 90.0000); //wall094
+	SetDynamicObjectMaterial(noob_Object[100], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[101] = CreateDynamicObject(19360, 833.6729, -1757.0732, 13.6927, 0.0000, 0.0000, 0.0000); //wall008
+	SetDynamicObjectMaterial(noob_Object[101], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[102] = CreateDynamicObject(19360, 833.6729, -1755.1628, 13.6927, 0.0000, 0.0000, 0.0000); //wall008
+	SetDynamicObjectMaterial(noob_Object[102], 0, 10442, "graveyard_sfs", "ws_graveydfence", 0x00000000);
+	noob_Object[103] = CreateDynamicObject(18766, 825.2454, -1755.9056, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[103], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
+	noob_Object[104] = CreateDynamicObject(18766, 828.4357, -1755.9056, 12.0698, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[104], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
+	noob_Object[105] = CreateDynamicObject(18766, 825.2454, -1757.1561, 12.0710, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[105], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
 	noob_Object[106] = CreateDynamicObject(19893, 833.2271, -1751.3620, 13.3275, 0.0000, 0.0000, -115.0000); //LaptopSAMP1
-	noob_Object[107] = CreateObject(19449, 834.1936, -1754.8509, 10.9238, 0.0000, 0.0000, 0.0000); //wall089
-	SetObjectMaterial(noob_Object[107], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
-	noob_Object[108] = CreateObject(18762, 846.1832, -1734.0566, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[108], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[107] = CreateDynamicObject(19449, 834.1936, -1754.8509, 10.9238, 0.0000, 0.0000, 0.0000); //wall089
+	SetDynamicObjectMaterial(noob_Object[107], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
+	noob_Object[108] = CreateDynamicObject(18762, 846.1832, -1734.0566, 16.9717, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[108], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
 	noob_Object[109] = CreateDynamicObject(19466, 836.6259, -1741.0559, 16.0058, 0.0000, 0.0000, 90.0000); //window001
 	noob_Object[110] = CreateDynamicObject(2001, 845.2301, -1731.4520, 12.5212, 0.0000, 0.0000, 0.0000); //nu_plant_ofc
-	noob_Object[111] = CreateObject(18766, 832.1405, -1733.7041, 16.9720, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[111], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[111] = CreateDynamicObject(18766, 832.1405, -1733.7041, 16.9720, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[111], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
 	noob_Object[112] = CreateDynamicObject(2714, 833.8062, -1726.7347, 14.6892, 0.0000, 0.0000, 0.0000); //CJ_OPEN_SIGN_2
-	noob_Object[113] = CreateObject(18766, 841.3809, -1733.7041, 16.9734, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[113], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[114] = CreateObject(18766, 841.3809, -1728.7158, 16.9729, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[114], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[115] = CreateObject(18762, 836.6035, -1740.0517, 16.9720, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[115], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[116] = CreateObject(18762, 836.6035, -1739.1120, 16.9722, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[116], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[117] = CreateObject(18762, 836.6035, -1738.2125, 16.9724, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[117], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[118] = CreateObject(18762, 836.6035, -1737.3226, 16.9726, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[118], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[119] = CreateObject(18762, 836.6035, -1736.6124, 16.9724, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[119], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[120] = CreateObject(18762, 844.2841, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[120], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[121] = CreateObject(18762, 838.6900, -1739.1108, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[121], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[122] = CreateObject(18762, 834.5194, -1739.1108, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[122], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[123] = CreateObject(18762, 836.6035, -1741.1108, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[123], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[124] = CreateObject(18762, 846.2808, -1733.2209, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[124], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[125] = CreateObject(18762, 846.2808, -1728.3115, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[125], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[126] = CreateObject(18762, 827.1699, -1728.3115, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[126], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[127] = CreateObject(18762, 827.1699, -1733.2209, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[127], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[128] = CreateObject(18762, 829.1724, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[128], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[129] = CreateObject(18762, 832.5230, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[129], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
-	noob_Object[130] = CreateObject(18762, 830.2335, -1736.0555, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
-	SetObjectMaterial(noob_Object[130], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[131] = CreateObject(3521, 841.7186, -1755.8120, 14.0565, 0.0000, 0.0000, -136.6000); //vgsn_RBStiff
-	SetObjectMaterial(noob_Object[131], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
-	SetObjectMaterial(noob_Object[131], 1, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	SetObjectMaterial(noob_Object[131], 2, 3979, "civic01_lan", "crazy paving", 0x00000000);
-	SetObjectMaterial(noob_Object[131], 3, 1381, "cranes_dyn2", "ws_sheetsteel", 0x00000000);
-	SetObjectMaterial(noob_Object[131], 4, 1381, "cranes_dyn2", "ws_sheetsteel", 0x00000000);
-	noob_Object[132] = CreateObject(19172, 841.9765, -1755.4079, 14.1506, 0.0000, 0.0000, -136.6000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[132], "_________________", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 39, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[132], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[113] = CreateDynamicObject(18766, 841.3809, -1733.7041, 16.9734, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[113], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[114] = CreateDynamicObject(18766, 841.3809, -1728.7158, 16.9729, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[114], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[115] = CreateDynamicObject(18762, 836.6035, -1740.0517, 16.9720, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[115], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[116] = CreateDynamicObject(18762, 836.6035, -1739.1120, 16.9722, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[116], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[117] = CreateDynamicObject(18762, 836.6035, -1738.2125, 16.9724, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[117], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[118] = CreateDynamicObject(18762, 836.6035, -1737.3226, 16.9726, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[118], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[119] = CreateDynamicObject(18762, 836.6035, -1736.6124, 16.9724, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[119], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[120] = CreateDynamicObject(18762, 844.2841, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[120], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[121] = CreateDynamicObject(18762, 838.6900, -1739.1108, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[121], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[122] = CreateDynamicObject(18762, 834.5194, -1739.1108, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[122], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[123] = CreateDynamicObject(18762, 836.6035, -1741.1108, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[123], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[124] = CreateDynamicObject(18762, 846.2808, -1733.2209, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[124], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[125] = CreateDynamicObject(18762, 846.2808, -1728.3115, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[125], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[126] = CreateDynamicObject(18762, 827.1699, -1728.3115, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[126], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[127] = CreateDynamicObject(18762, 827.1699, -1733.2209, 17.1016, 0.0000, 90.0000, 90.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[127], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[128] = CreateDynamicObject(18762, 829.1724, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[128], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[129] = CreateDynamicObject(18762, 832.5230, -1736.1308, 17.1016, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[129], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF696969);
+	noob_Object[130] = CreateDynamicObject(18762, 830.2335, -1736.0555, 16.9717, 0.0000, 90.0000, 0.0000); //Concrete1mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[130], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[131] = CreateDynamicObject(3521, 841.7186, -1755.8120, 14.0565, 0.0000, 0.0000, -136.6000); //vgsn_RBStiff
+	SetDynamicObjectMaterial(noob_Object[131], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
+	SetDynamicObjectMaterial(noob_Object[131], 1, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	SetDynamicObjectMaterial(noob_Object[131], 2, 3979, "civic01_lan", "crazy paving", 0x00000000);
+	SetDynamicObjectMaterial(noob_Object[131], 3, 1381, "cranes_dyn2", "ws_sheetsteel", 0x00000000);
+	SetDynamicObjectMaterial(noob_Object[131], 4, 1381, "cranes_dyn2", "ws_sheetsteel", 0x00000000);
+	noob_Object[132] = CreateDynamicObject(19172, 841.9765, -1755.4079, 14.1506, 0.0000, 0.0000, -136.6000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[132], 0, "_________________", OBJECT_MATERIAL_SIZE_256x128, "Arial", 39, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[132], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
 	noob_Object[133] = CreateDynamicObject(669, 848.4824, -1755.3159, 12.6990, 0.0000, 0.0000, 0.0000); //sm_venoob_tree4
 	noob_Object[134] = CreateDynamicObject(2011, 838.2365, -1741.9366, 12.5528, 0.0000, 0.0000, 0.0000); //nu_plant2_ofc
 	noob_Object[135] = CreateDynamicObject(647, 848.7218, -1728.4599, 13.3297, 0.0000, 0.0000, 0.0000); //new_bushsm
-	noob_Object[136] = CreateObject(19449, 834.1936, -1746.3100, 10.9238, 0.0000, 0.0000, 0.0000); //wall089
-	SetObjectMaterial(noob_Object[136], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
-	noob_Object[137] = CreateObject(2599, 833.4616, -1748.3736, 13.0059, 0.0000, 0.0000, -44.9000); //CJ_SEX_SHOP_SIGN
-	SetObjectMaterial(noob_Object[137], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF0000CD);
-	noob_Object[138] = CreateObject(3861, 832.7359, -1750.6483, 13.6976, 0.0000, 0.0000, 90.0000); //marketstall01_SFXRF
-	SetObjectMaterial(noob_Object[138], 0, 14789, "ab_sfgymmain", "ab_wood02", 0x00000000);
-	SetObjectMaterial(noob_Object[138], 1, 14786, "ab_sfgymbeams", "knot_wood128", 0x00000000);
-	noob_Object[139] = CreateObject(19172, 833.6333, -1748.2381, 12.9181, -17.3999, 0.3998, 134.9996); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[139], "Verleih", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 19, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[139], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
-	noob_Object[140] = CreateObject(1251, 829.8767, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
-	SetObjectMaterial(noob_Object[140], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
-	noob_Object[141] = CreateObject(19172, 841.9765, -1755.4127, 14.3704, 0.0000, 0.0000, -136.6000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[141], "RosaLife Reloaded", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 35, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[141], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[136] = CreateDynamicObject(19449, 834.1936, -1746.3100, 10.9238, 0.0000, 0.0000, 0.0000); //wall089
+	SetDynamicObjectMaterial(noob_Object[136], 0, 10765, "airportgnd_sfse", "white", 0x00000000);
+	noob_Object[137] = CreateDynamicObject(2599, 833.4616, -1748.3736, 13.0059, 0.0000, 0.0000, -44.9000); //CJ_SEX_SHOP_SIGN
+	SetDynamicObjectMaterial(noob_Object[137], 0, 16093, "a51_ext", "ws_whitewall2_top", 0xFF0000CD);
+	noob_Object[138] = CreateDynamicObject(3861, 832.7359, -1750.6483, 13.6976, 0.0000, 0.0000, 90.0000); //marketstall01_SFXRF
+	SetDynamicObjectMaterial(noob_Object[138], 0, 14789, "ab_sfgymmain", "ab_wood02", 0x00000000);
+	SetDynamicObjectMaterial(noob_Object[138], 1, 14786, "ab_sfgymbeams", "knot_wood128", 0x00000000);
+	noob_Object[139] = CreateDynamicObject(19172, 833.6333, -1748.2381, 12.9181, -17.3999, 0.3998, 134.9996); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[139], 0, "Verleih", OBJECT_MATERIAL_SIZE_256x128, "Arial", 19, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[139], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[140] = CreateDynamicObject(1251, 829.8767, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
+	SetDynamicObjectMaterial(noob_Object[140], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
+	noob_Object[141] = CreateDynamicObject(19172, 841.9765, -1755.4127, 14.3704, 0.0000, 0.0000, -136.6000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[141], 0, "RosaLife Reloaded", OBJECT_MATERIAL_SIZE_256x128, "Arial", 35, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[141], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
 	noob_Object[142] = CreateDynamicObject(1232, 833.6416, -1759.1488, 13.0247, 0.0000, 0.0000, 0.0000); //Streetlamp1
 	noob_Object[143] = CreateDynamicObject(1232, 833.6416, -1753.1883, 13.0247, 0.0000, 0.0000, 0.0000); //Streetlamp1
 	noob_Object[144] = CreateDynamicObject(1232, 820.7813, -1753.1883, 13.0247, 0.0000, 0.0000, 0.0000); //Streetlamp1
 	noob_Object[145] = CreateDynamicObject(1232, 820.7813, -1726.1579, 13.0247, 0.0000, 0.0000, 0.0000); //Streetlamp1
 	noob_Object[146] = CreateDynamicObject(1232, 852.7517, -1726.1579, 13.0247, 0.0000, 0.0000, 0.0000); //Streetlamp1
-	noob_Object[147] = CreateObject(19174, 828.2672, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
-	SetObjectMaterialText(noob_Object[147], "P", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[147], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
-	noob_Object[148] = CreateObject(1251, 833.0274, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
-	SetObjectMaterial(noob_Object[148], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
-	noob_Object[149] = CreateObject(1251, 826.6668, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
-	SetObjectMaterial(noob_Object[149], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
-	noob_Object[150] = CreateObject(1251, 823.4865, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
-	SetObjectMaterial(noob_Object[150], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
-	noob_Object[151] = CreateObject(1251, 820.3565, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
-	SetObjectMaterial(noob_Object[151], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
-	noob_Object[152] = CreateObject(1251, 823.8466, -1753.7823, 12.5101, 0.0000, 90.0000, 90.0000); //smashbar
-	SetObjectMaterial(noob_Object[152], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
-	noob_Object[153] = CreateObject(1251, 829.6572, -1753.7823, 12.5101, 0.0000, 90.0000, 90.0000); //smashbar
-	SetObjectMaterial(noob_Object[153], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
-	noob_Object[154] = CreateObject(19172, 841.9765, -1755.4127, 15.0305, 0.0000, 0.0000, -136.6000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[154], "Willkommen auf", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 39, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[154], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
-	noob_Object[155] = CreateObject(19174, 831.5874, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
-	SetObjectMaterialText(noob_Object[155], "P", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[155], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
-	noob_Object[156] = CreateObject(19174, 825.0673, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
-	SetObjectMaterialText(noob_Object[156], "P", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[156], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
-	noob_Object[157] = CreateObject(19174, 821.9876, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
-	SetObjectMaterialText(noob_Object[157], "P", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[157], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
-	noob_Object[158] = CreateObject(19087, 837.4370, -1741.0589, 15.0495, 0.0000, 90.0000, 0.0000); //Rope1
-	SetObjectMaterial(noob_Object[158], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
-	noob_Object[159] = CreateObject(19172, 836.5457, -1741.5998, 17.1273, 0.0000, 0.0000, 0.0000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[159], "Neulings-Spawn", 0, OBJECT_MATERIAL_SIZE_256x256, "Arial", 38, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[159], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[147] = CreateDynamicObject(19174, 828.2672, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
+	SetDynamicObjectMaterialText(noob_Object[147], 0, "P", OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[147], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[148] = CreateDynamicObject(1251, 833.0274, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
+	SetDynamicObjectMaterial(noob_Object[148], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
+	noob_Object[149] = CreateDynamicObject(1251, 826.6668, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
+	SetDynamicObjectMaterial(noob_Object[149], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
+	noob_Object[150] = CreateDynamicObject(1251, 823.4865, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
+	SetDynamicObjectMaterial(noob_Object[150], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
+	noob_Object[151] = CreateDynamicObject(1251, 820.3565, -1756.2220, 12.5101, 0.0000, 90.0000, 0.0000); //smashbar
+	SetDynamicObjectMaterial(noob_Object[151], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
+	noob_Object[152] = CreateDynamicObject(1251, 823.8466, -1753.7823, 12.5101, 0.0000, 90.0000, 90.0000); //smashbar
+	SetDynamicObjectMaterial(noob_Object[152], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
+	noob_Object[153] = CreateDynamicObject(1251, 829.6572, -1753.7823, 12.5101, 0.0000, 90.0000, 90.0000); //smashbar
+	SetDynamicObjectMaterial(noob_Object[153], 0, 10765, "airportgnd_sfse", "white", 0xFFFFFFFF);
+	noob_Object[154] = CreateDynamicObject(19172, 841.9765, -1755.4127, 15.0305, 0.0000, 0.0000, -136.6000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[154], 0, "Willkommen auf", OBJECT_MATERIAL_SIZE_256x128, "Arial", 39, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[154], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[155] = CreateDynamicObject(19174, 831.5874, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
+	SetDynamicObjectMaterialText(noob_Object[155], 0, "P", OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[155], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[156] = CreateDynamicObject(19174, 825.0673, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
+	SetDynamicObjectMaterialText(noob_Object[156], 0, "P", OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[156], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[157] = CreateDynamicObject(19174, 821.9876, -1755.7735, 12.5783, 270.0000, 0.0000, 0.0000); //SAMPPicture3
+	SetDynamicObjectMaterialText(noob_Object[157], 0, "P", OBJECT_MATERIAL_SIZE_256x128, "Arial", 90, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[157], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[158] = CreateDynamicObject(19087, 837.4370, -1741.0589, 15.0495, 0.0000, 90.0000, 0.0000); //Rope1
+	SetDynamicObjectMaterial(noob_Object[158], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
+	noob_Object[159] = CreateDynamicObject(19172, 836.5457, -1741.5998, 17.1273, 0.0000, 0.0000, 0.0000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[159], 0, "Neulings-Spawn", OBJECT_MATERIAL_SIZE_256x256, "Arial", 38, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[159], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
 	noob_Object[160] = CreateDynamicObject(671, 843.1372, -1739.4000, 12.4586, 0.0000, 0.0000, 0.0000); //sm_bushytree
 	noob_Object[161] = CreateDynamicObject(673, 849.4301, -1732.6363, 12.0078, 0.0000, 0.0000, 0.0000); //sm_bevhiltree
 	noob_Object[162] = CreateDynamicObject(1280, 838.7213, -1745.1617, 12.9497, 0.0000, 0.0000, 0.0000); //parkbench1
@@ -1281,56 +1263,56 @@ public OnFilterScriptInit()
 	noob_Object[169] = CreateDynamicObject(2964, 829.9741, -1733.5316, 12.5389, 0.0000, 0.0000, 0.0000); //k_pooltablesm
 	noob_Object[170] = CreateDynamicObject(1281, 830.0993, -1739.4045, 13.3218, 0.0000, 0.0000, 22.0000); //parktable1
 	noob_Object[171] = CreateDynamicObject(2942, 835.1901, -1740.1793, 13.2145, 0.0000, 0.0000, 180.0000); //kmb_atm1
-	noob_Object[172] = CreateObject(1340, 844.5407, -1745.5461, 13.6625, 0.0000, 0.0000, -150.5000); //chillidogcart
-	SetObjectMaterial(noob_Object[172], 5, 19853, "mihouse1", "window1edited", 0x00000000);
-	SetObjectMaterial(noob_Object[172], 6, -1, "none", "none", 0xFFFFFAFA);
-	noob_Object[173] = CreateObject(18763, 844.5999, -1745.4858, 10.0899, 0.0000, 0.0000, 28.6998); //Concrete3mx3mx5m
-	SetObjectMaterial(noob_Object[173], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
-	noob_Object[174] = CreateObject(19087, 837.6439, -1741.0589, 16.7187, 0.0000, 46.5998, 0.0000); //Rope1
-	SetObjectMaterial(noob_Object[174], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
-	noob_Object[175] = CreateObject(19172, 833.5581, -1748.3109, 13.2523, -17.3999, 0.3998, 134.9996); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[175], "Roller", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 24, false, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[175], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
-	noob_Object[176] = CreateObject(19172, 845.6873, -1729.1667, 14.4897, 0.0000, 0.0000, 270.0000); //SAMPPicture1
-	SetObjectMaterial(noob_Object[176], 0, 1414, "break_street1", "CJ_TV_SCREEN", 0x00000000);
-	noob_Object[177] = CreateObject(19087, 835.8461, -1741.0589, 16.5200, 0.0000, 46.5998, 180.0000); //Rope1
-	SetObjectMaterial(noob_Object[177], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
-	noob_Object[178] = CreateObject(19172, 845.6873, -1733.9272, 14.4897, 0.0000, 0.0000, 270.0000); //SAMPPicture1
-	SetObjectMaterial(noob_Object[178], 0, 1414, "break_street1", "CJ_TV_SCREEN", 0x00000000);
-	noob_Object[179] = CreateObject(19172, 845.6699, -1733.9270, 14.2496, 0.0000, 0.0000, 270.0000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[179], "www.rosalife.de", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 23, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[179], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	noob_Object[180] = CreateObject(19172, 845.6699, -1733.0560, 14.7594, 0.0000, 0.0000, 270.0000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[180], "Forum:", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 30, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[180], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	noob_Object[181] = CreateObject(18766, 832.1405, -1728.7143, 16.9710, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[181], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
-	noob_Object[182] = CreateObject(19172, 845.6699, -1729.1771, 14.2496, 0.0000, 0.0000, 270.0000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[182], "ts.rosalife.de", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 23, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[182], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	noob_Object[183] = CreateObject(19172, 845.6699, -1729.1466, 14.7594, 0.0000, 0.0000, 270.0000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[183], "Teamspeak:", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 30, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[183], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	noob_Object[184] = CreateObject(1703, 845.1762, -1728.1793, 12.5334, 0.0000, 0.0000, 270.0000); //kb_couch02
-	SetObjectMaterial(noob_Object[184], 0, 18010, "genintrestrest2", "kbsofa333c", 0xFF696969);
-	noob_Object[185] = CreateObject(1703, 845.1762, -1732.9293, 12.5334, 0.0000, 0.0000, 270.0000); //kb_couch02
-	SetObjectMaterial(noob_Object[185], 0, 18010, "genintrestrest2", "kbsofa333c", 0xFF696969);
+	noob_Object[172] = CreateDynamicObject(1340, 844.5407, -1745.5461, 13.6625, 0.0000, 0.0000, -150.5000); //chillidogcart
+	SetDynamicObjectMaterial(noob_Object[172], 5, 19853, "mihouse1", "window1edited", 0x00000000);
+	SetDynamicObjectMaterial(noob_Object[172], 6, -1, "none", "none", 0xFFFFFAFA);
+	noob_Object[173] = CreateDynamicObject(18763, 844.5999, -1745.4858, 10.0899, 0.0000, 0.0000, 28.6998); //Concrete3mx3mx5m
+	SetDynamicObjectMaterial(noob_Object[173], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
+	noob_Object[174] = CreateDynamicObject(19087, 837.6439, -1741.0589, 16.7187, 0.0000, 46.5998, 0.0000); //Rope1
+	SetDynamicObjectMaterial(noob_Object[174], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
+	noob_Object[175] = CreateDynamicObject(19172, 833.5581, -1748.3109, 13.2523, -17.3999, 0.3998, 134.9996); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[175], 0, "Roller", OBJECT_MATERIAL_SIZE_256x128, "Arial", 24, false, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[175], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_LEFT);
+	noob_Object[176] = CreateDynamicObject(19172, 845.6873, -1729.1667, 14.4897, 0.0000, 0.0000, 270.0000); //SAMPPicture1
+	SetDynamicObjectMaterial(noob_Object[176], 0, 1414, "break_street1", "CJ_TV_SCREEN", 0x00000000);
+	noob_Object[177] = CreateDynamicObject(19087, 835.8461, -1741.0589, 16.5200, 0.0000, 46.5998, 180.0000); //Rope1
+	SetDynamicObjectMaterial(noob_Object[177], 0, 3980, "cityhall_lan", "man_cellarfloor128", 0x00000000);
+	noob_Object[178] = CreateDynamicObject(19172, 845.6873, -1733.9272, 14.4897, 0.0000, 0.0000, 270.0000); //SAMPPicture1
+	SetDynamicObjectMaterial(noob_Object[178], 0, 1414, "break_street1", "CJ_TV_SCREEN", 0x00000000);
+	noob_Object[179] = CreateDynamicObject(19172, 845.6699, -1733.9270, 14.2496, 0.0000, 0.0000, 270.0000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[179], 0, "www.rosalife.de", OBJECT_MATERIAL_SIZE_256x128, "Arial", 23, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[179], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	noob_Object[180] = CreateDynamicObject(19172, 845.6699, -1733.0560, 14.7594, 0.0000, 0.0000, 270.0000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[180], 0, "Forum:", OBJECT_MATERIAL_SIZE_256x128, "Arial", 30, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[180], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	noob_Object[181] = CreateDynamicObject(18766, 832.1405, -1728.7143, 16.9710, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[181], 0, 4552, "ammu_lan2", "sl_lavicdtwall1", 0x00000000);
+	noob_Object[182] = CreateDynamicObject(19172, 845.6699, -1729.1771, 14.2496, 0.0000, 0.0000, 270.0000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[182], 0, "ts.rosalife.de", OBJECT_MATERIAL_SIZE_256x128, "Arial", 23, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[182], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	noob_Object[183] = CreateDynamicObject(19172, 845.6699, -1729.1466, 14.7594, 0.0000, 0.0000, 270.0000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[183], 0, "Teamspeak:", OBJECT_MATERIAL_SIZE_256x128, "Arial", 30, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[183], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	noob_Object[184] = CreateDynamicObject(1703, 845.1762, -1728.1793, 12.5334, 0.0000, 0.0000, 270.0000); //kb_couch02
+	SetDynamicObjectMaterial(noob_Object[184], 0, 18010, "genintrestrest2", "kbsofa333c", 0xFF696969);
+	noob_Object[185] = CreateDynamicObject(1703, 845.1762, -1732.9293, 12.5334, 0.0000, 0.0000, 270.0000); //kb_couch02
+	SetDynamicObjectMaterial(noob_Object[185], 0, 18010, "genintrestrest2", "kbsofa333c", 0xFF696969);
 	noob_Object[186] = CreateDynamicObject(1775, 839.7736, -1727.0985, 13.6541, 0.0000, 0.0000, 0.0000); //CJ_SPRUNK1
 	noob_Object[187] = CreateDynamicObject(18075, 831.9030, -1729.1313, 16.5114, 0.0000, 0.0000, 0.0000); //lightD
-	noob_Object[188] = CreateObject(19172, 842.5999, -1726.7556, 14.2496, 0.0000, 0.0000, 0.0000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[188], "/support", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 23, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[188], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	noob_Object[188] = CreateDynamicObject(19172, 842.5999, -1726.7556, 14.2496, 0.0000, 0.0000, 0.0000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[188], 0, "/support", OBJECT_MATERIAL_SIZE_256x128, "Arial", 23, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[188], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 	noob_Object[189] = CreateDynamicObject(18075, 841.2432, -1729.1313, 16.5200, 0.0000, 0.0000, 0.0000); //lightD
-	noob_Object[190] = CreateObject(13649, 841.6815, -1731.4952, 11.9658, 0.0000, 0.0000, 0.0000); //ramplandpad01
-	SetObjectMaterial(noob_Object[190], 0, 14415, "carter_block_2", "mp_motel_carpet1", 0xFF1E90FF);
-	SetObjectMaterial(noob_Object[190], 1, 17933, "carter_mainmap", "mp_carter_carpet", 0xFFFFFF00);
-	noob_Object[191] = CreateObject(19172, 842.6101, -1726.7458, 14.7594, 0.0000, 0.0000, 0.0000); //SAMPPicture1
-	SetObjectMaterialText(noob_Object[191], "Hilfe ben?tigt ?", 0, OBJECT_MATERIAL_SIZE_256x128, "Arial", 30, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	SetObjectMaterialText(noob_Object[191], ".", 1, OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
-	noob_Object[192] = CreateObject(19172, 842.5972, -1726.7259, 14.4897, 0.0000, 0.0000, 0.0000); //SAMPPicture1
-	SetObjectMaterial(noob_Object[192], 0, 1414, "break_street1", "CJ_TV_SCREEN", 0x00000000);
-	noob_Object[193] = CreateObject(1703, 841.5562, -1727.1988, 12.5334, 0.0000, 0.0000, 0.0000); //kb_couch02
-	SetObjectMaterial(noob_Object[193], 0, 18010, "genintrestrest2", "kbsofa333c", 0xFF696969);
+	noob_Object[190] = CreateDynamicObject(13649, 841.6815, -1731.4952, 11.9658, 0.0000, 0.0000, 0.0000); //ramplandpad01
+	SetDynamicObjectMaterial(noob_Object[190], 0, 14415, "carter_block_2", "mp_motel_carpet1", 0xFF1E90FF);
+	SetDynamicObjectMaterial(noob_Object[190], 1, 17933, "carter_mainmap", "mp_carter_carpet", 0xFFFFFF00);
+	noob_Object[191] = CreateDynamicObject(19172, 842.6101, -1726.7458, 14.7594, 0.0000, 0.0000, 0.0000); //SAMPPicture1
+	SetDynamicObjectMaterialText(noob_Object[191], 0, "Hilfe ben?tigt ?", OBJECT_MATERIAL_SIZE_256x128, "Arial", 30, true, 0xFF000000, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetDynamicObjectMaterialText(noob_Object[191], 1, ".", OBJECT_MATERIAL_SIZE_256x128, "Arial", 1, true, 0xFFFFFFFF, 0x00000000, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	noob_Object[192] = CreateDynamicObject(19172, 842.5972, -1726.7259, 14.4897, 0.0000, 0.0000, 0.0000); //SAMPPicture1
+	SetDynamicObjectMaterial(noob_Object[192], 0, 1414, "break_street1", "CJ_TV_SCREEN", 0x00000000);
+	noob_Object[193] = CreateDynamicObject(1703, 841.5562, -1727.1988, 12.5334, 0.0000, 0.0000, 0.0000); //kb_couch02
+	SetDynamicObjectMaterial(noob_Object[193], 0, 18010, "genintrestrest2", "kbsofa333c", 0xFF696969);
 	noob_Object[194] = CreateDynamicObject(2069, 844.8237, -1727.2480, 12.6070, 0.0000, 0.0000, 0.0000); //CJ_MLIGHT7
 	noob_Object[195] = CreateDynamicObject(16151, 831.9995, -1727.7215, 12.8865, 0.0000, 0.0000, 90.0000); //ufo_bar
 	noob_Object[196] = CreateDynamicObject(2011, 838.6004, -1735.1916, 12.5396, 0.0000, 0.0000, 0.0000); //nu_plant2_ofc
@@ -1343,18 +1325,18 @@ public OnFilterScriptInit()
 	noob_Object[203] = CreateDynamicObject(672, 824.0717, -1733.1291, 13.2517, 0.0000, 0.0000, 0.0000); //sm_venoob_tree5
 	noob_Object[204] = CreateDynamicObject(1569, 835.9060, -1741.4543, 12.5635, -0.3998, 0.0000, -113.5000); //ADAM_V_DOOR
 	noob_Object[205] = CreateDynamicObject(19825, 827.7919, -1731.0921, 15.2882, 0.0000, 0.0000, 90.0000); //SprunkClock1
-	noob_Object[206] = CreateObject(13649, 833.0510, -1732.1252, 11.9658, 0.0000, 0.0000, 0.0000); //ramplandpad01
-	SetObjectMaterial(noob_Object[206], 0, 14415, "carter_block_2", "mp_motel_carpet1", 0xFF1E90FF);
-	SetObjectMaterial(noob_Object[206], 1, 17933, "carter_mainmap", "mp_carter_carpet", 0xFFFFFF00);
-	noob_Object[207] = CreateObject(949, 837.0299, -1726.9864, 13.1647, 0.0000, 0.0000, 0.0000); //Plant_Pot_4
-	SetObjectMaterial(noob_Object[207], 1, 10850, "bakerybit2_sfse", "GB_truckdepot29", 0x00000000);
+	noob_Object[206] = CreateDynamicObject(13649, 833.0510, -1732.1252, 11.9658, 0.0000, 0.0000, 0.0000); //ramplandpad01
+	SetDynamicObjectMaterial(noob_Object[206], 0, 14415, "carter_block_2", "mp_motel_carpet1", 0xFF1E90FF);
+	SetDynamicObjectMaterial(noob_Object[206], 1, 17933, "carter_mainmap", "mp_carter_carpet", 0xFFFFFF00);
+	noob_Object[207] = CreateDynamicObject(949, 837.0299, -1726.9864, 13.1647, 0.0000, 0.0000, 0.0000); //Plant_Pot_4
+	SetDynamicObjectMaterial(noob_Object[207], 1, 10850, "bakerybit2_sfse", "GB_truckdepot29", 0x00000000);
 	noob_Object[208] = CreateDynamicObject(2596, 832.2843, -1735.2513, 15.2896, 0.0000, 0.0000, 179.6999); //CJ_SEX_TV
-	noob_Object[209] = CreateObject(18766, 828.1964, -1757.1561, 12.0710, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
-	SetObjectMaterial(noob_Object[209], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
+	noob_Object[209] = CreateDynamicObject(18766, 828.1964, -1757.1561, 12.0710, 90.0000, 0.0000, 0.0000); //Concrete10mx1mx5m
+	SetDynamicObjectMaterial(noob_Object[209], 0, 10755, "airportrminl_sfse", "ws_rotten_concrete1", 0xFF696969);
 	noob_Object[210] = CreateDynamicObject(1886, 827.6672, -1727.2496, 16.5458, 13.8999, 0.0000, 40.3000); //shop_sec_cam
 	noob_Object[211] = CreateDynamicObject(2076, 836.6375, -1738.2923, 15.8757, 0.0000, 0.0000, 0.0000); //CJ_MLIGHT10
-	noob_Object[212] = CreateObject(19173, 837.0431, -1726.7075, 14.8297, 0.0000, 0.0000, 0.0000); //SAMPPicture2
-	SetObjectMaterial(noob_Object[212], 0, 2266, "picture_frame", "CJ_PAINTING29", 0x00000000);
+	noob_Object[212] = CreateDynamicObject(19173, 837.0431, -1726.7075, 14.8297, 0.0000, 0.0000, 0.0000); //SAMPPicture2
+	SetDynamicObjectMaterial(noob_Object[212], 0, 2266, "picture_frame", "CJ_PAINTING29", 0x00000000);
 	noob_Object[213] = CreateDynamicObject(1744, 828.9903, -1726.5294, 14.8230, 0.0000, 0.0000, 0.0000); //MED_SHELF
 	noob_Object[214] = CreateDynamicObject(19821, 828.7973, -1726.8995, 15.1531, 0.0000, 0.0000, 0.0000); //AlcoholBottle2
 	noob_Object[215] = CreateDynamicObject(19824, 829.1979, -1726.8129, 15.1513, 0.0000, 0.0000, 0.0000); //AlcoholBottle5
@@ -1362,28 +1344,23 @@ public OnFilterScriptInit()
 	noob_Object[217] = CreateDynamicObject(19822, 829.9561, -1726.8050, 15.1631, 0.0000, 0.0000, 0.0000); //AlcoholBottle3
 	noob_Object[218] = CreateDynamicObject(16779, 841.7773, -1731.3812, 16.6351, 0.0000, 0.0000, 0.0000); //ufo_light02
 	noob_Object[219] = CreateDynamicObject(16779, 833.0792, -1732.1442, 16.6551, 0.0000, 0.0000, 0.0000); //ufo_light02
-	noob_Object[220] = CreateObject(19089, 845.6896, -1726.7141, 16.8998, 0.0000, 0.0000, 0.0000); //Rope3
-	SetObjectMaterial(noob_Object[220], 0, -1, "none", "none", 0xFF000000);
-	noob_Object[221] = CreateObject(19089, 827.1598, -1726.7141, 16.8998, 0.0000, 0.0000, 0.0000); //Rope3
-	SetObjectMaterial(noob_Object[221], 0, -1, "none", "none", 0xFF000000);
-	noob_Object[222] = CreateObject(19089, 834.5203, -1726.7141, 16.4498, 0.0000, 90.0000, 0.0000); //Rope3
-	SetObjectMaterial(noob_Object[222], 0, -1, "none", "none", 0xFF000000);
-	noob_Object[223] = CreateObject(19089, 841.8903, -1726.7141, 16.4498, 0.0000, 90.0000, 0.0000); //Rope3
-	SetObjectMaterial(noob_Object[223], 0, -1, "none", "none", 0xFF000000);
-	noob_Object[224] = CreateObject(19089, 845.7705, -1726.7141, 16.4498, 0.0000, 90.0000, 0.0000); //Rope3
-	SetObjectMaterial(noob_Object[224], 0, -1, "none", "none", 0xFF000000);
-	noob_Object[225] = CreateObject(19089, 845.6705, -1728.8449, 16.4498, 0.0000, 90.0000, 90.0000); //Rope3
-	SetObjectMaterial(noob_Object[225], 0, -1, "none", "none", 0xFF000000);
-	noob_Object[226] = CreateObject(19089, 845.6705, -1725.5936, 16.4498, 0.0000, 90.0000, 90.0000); //Rope3
-	SetObjectMaterial(noob_Object[226], 0, -1, "none", "none", 0xFF000000);
+	noob_Object[220] = CreateDynamicObject(19089, 845.6896, -1726.7141, 16.8998, 0.0000, 0.0000, 0.0000); //Rope3
+	SetDynamicObjectMaterial(noob_Object[220], 0, -1, "none", "none", 0xFF000000);
+	noob_Object[221] = CreateDynamicObject(19089, 827.1598, -1726.7141, 16.8998, 0.0000, 0.0000, 0.0000); //Rope3
+	SetDynamicObjectMaterial(noob_Object[221], 0, -1, "none", "none", 0xFF000000);
+	noob_Object[222] = CreateDynamicObject(19089, 834.5203, -1726.7141, 16.4498, 0.0000, 90.0000, 0.0000); //Rope3
+	SetDynamicObjectMaterial(noob_Object[222], 0, -1, "none", "none", 0xFF000000);
+	noob_Object[223] = CreateDynamicObject(19089, 841.8903, -1726.7141, 16.4498, 0.0000, 90.0000, 0.0000); //Rope3
+	SetDynamicObjectMaterial(noob_Object[223], 0, -1, "none", "none", 0xFF000000);
+	noob_Object[224] = CreateDynamicObject(19089, 845.7705, -1726.7141, 16.4498, 0.0000, 90.0000, 0.0000); //Rope3
+	SetDynamicObjectMaterial(noob_Object[224], 0, -1, "none", "none", 0xFF000000);
+	noob_Object[225] = CreateDynamicObject(19089, 845.6705, -1728.8449, 16.4498, 0.0000, 90.0000, 90.0000); //Rope3
+	SetDynamicObjectMaterial(noob_Object[225], 0, -1, "none", "none", 0xFF000000);
+	noob_Object[226] = CreateDynamicObject(19089, 845.6705, -1725.5936, 16.4498, 0.0000, 90.0000, 90.0000); //Rope3
+	SetDynamicObjectMaterial(noob_Object[226], 0, -1, "none", "none", 0xFF000000);
 	noob_Actor[0] = CreateActor(20, 832.3812, -1750.7093, 13.3781, -90.1996); //Rich Guy (Madd Dogg'
 	noob_Actor[1] = CreateActor(209, 845.3703, -1745.1035, 13.5500, 124.2995); //Oriental Noodle stan
 	noob_Actor[2] = CreateActor(1, 844.7000, -1728.6965, 13.7496, 87.6996); //The Truth
-	ApplyActorAnimation(noob_Actor[2], "PED", "SEAT_IDLE", 4.0998, true, false, false, true, 1);
-	noob_Actor[3] = CreateActor(11, 831.6901, -1728.0538, 13.5698, 178.8999); //Casino croupier
-	noob_Actor[0] = CreateActor(20, 832.3812, -1750.7093, 13.3781, -90.1996); //Rich Guy (Madd Dogg'
-	noob_Actor[1] = CreateActor(209, 845.3703, -1745.1035, 13.5500, 124.2997); //Oriental Noodle stan
-	noob_Actor[2] = CreateActor(1, 844.7000, -1728.6965, 13.7497, 87.6998); //The Truth
 	ApplyActorAnimation(noob_Actor[2], "PED", "SEAT_IDLE", 4.0998, true, false, false, true, 1);
 	noob_Actor[3] = CreateActor(11, 831.6901, -1728.0538, 13.5698, 178.8999); //Casino croupier
 
@@ -1527,7 +1504,6 @@ public OnFilterScriptInit()
 	CreateDynamicObject(984, 2477.95532, -8533.07324, 13.26710,   0.00000, 0.00000, 90.00000);
 	CreateDynamicObject(19913, 2321.52197, -8334.84570, 18.08790,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(19913, 2271.67798, -8334.84570, 18.08790,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(19913, 2321.52197, -8334.84570, 18.08790,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(19913, 2246.62915, -8334.84570, 18.08790,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(19913, 2246.62915, -8272.57129, 18.08790,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(19913, 2271.67798, -8272.57129, 18.08790,   0.00000, 0.00000, 0.00000);
@@ -3003,8 +2979,6 @@ public OnFilterScriptInit()
 	SetDynamicObjectMaterial(tmpobjjid, 0, 19325, "lsmall_shops", "lsmall_window01", 0x00000000);
 	tmpobjjid = CreateDynamicObject(3440, 1408.787719, -15.244038, 1011.709777, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjjid, 0, 14651, "ab_trukstpd", "Bow_bar_flooring", 0xFFFFFFFF);
-	tmpobjjid = CreateDynamicObject(3440, 1408.787719, -15.244038, 1011.709777, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjjid, 0, 14651, "ab_trukstpd", "Bow_bar_flooring", 0xFFFFFFFF);
 	tmpobjjid = CreateDynamicObject(19379, 1406.938842, -11.672415, 1009.273498, 0.000000, 90.000000, 0.000000, -1, -1, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjjid, 0, 16640, "a51", "ws_stationfloor", 0x00000000);
 	tmpobjjid = CreateDynamicObject(19450, 1396.621582, -19.731176, 1010.919433, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00);
@@ -4308,7 +4282,6 @@ public OnFilterScriptInit()
 	CreateDynamicObject(970, -1554.20093, 1151.26599, 6.68380,   0.00000, 0.00000, 90.00000);
 	CreateDynamicObject(1361, -1554.10852, 1153.82129, 6.90960,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(672, -1550.85400, 1155.35303, 6.98470,   0.00000, 0.00000, 180.00000);
-	CreateDynamicObject(672, -1550.85400, 1155.35303, 6.98470,   0.00000, 0.00000, 180.00000);
 	CreateDynamicObject(672, -1550.51685, 1181.91003, 6.98470,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(14469, -1536.92065, 1180.78247, 5.90860,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(14469, -1537.21631, 1185.01770, 5.90860,   0.00000, 0.00000, 0.00000);
@@ -4455,7 +4428,6 @@ public OnFilterScriptInit()
 	CreateDynamicObject(19454, 2427.50000, 2844.50830, -47.98530,   90.00000, 0.00000, 0.00000);
 	CreateDynamicObject(19454, 2427.50000, 2847.99390, -47.98530,   90.00000, 0.00000, 0.00000);
 	CreateDynamicObject(19454, 2402.95923, 2815.00000, -47.98530,   90.00000, 90.00000, 0.00000);
-	CreateDynamicObject(19454, 2849.14966, -47.98530, -47.98530,   90.00000, 90.00000, 0.00000);
 	CreateDynamicObject(19454, 2406.45215, 2815.00000, -47.98530,   90.00000, 90.00000, 0.00000);
 	CreateDynamicObject(19454, 2409.95044, 2815.00000, -47.98530,   90.00000, 90.00000, 0.00000);
 	CreateDynamicObject(19454, 2420.40454, 2815.00000, -47.85660,   90.00000, 90.00000, 0.00000);
@@ -5405,152 +5377,9 @@ public OnFilterScriptInit()
 	CreateDynamicObject(19454, 1496.68945, -2366.80005, 12.45800,   0.00000, 90.00000, 90.00000);
 	CreateDynamicObject(19454, 1489.57141, -2366.80005, 12.45800,   0.00000, 90.00000, 90.00000);
 	//
-	CreateDynamicObject(982, 1538.25000, -2309.30005, 13.20000,   0.00000, 0.00000, 0.10000);
-	CreateDynamicObject(982, 1525.40002, -2340.10010, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(984, 1538.29004, -2328.50000, 13.16000,   0.00000, 0.00000, 0.10000);
-	CreateDynamicObject(983, 1538.30005, -2336.50000, 13.20000,   0.00000, 0.00000, 0.10000);
-	CreateDynamicObject(982, 1576.50000, -2368.25000, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(982, 1550.90002, -2368.22998, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(982, 1525.30005, -2368.19995, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(982, 1499.69995, -2368.19995, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(982, 1484.37000, -2355.30005, 13.20000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(983, 1500.30005, -2340.19995, 13.20000,   0.00000, 0.00000, 272.00000);
-	CreateDynamicObject(983, 1487.59998, -2341.80005, 13.20000,   0.00000, 0.00000, 279.00000);
-	CreateDynamicObject(983, 1493.90002, -2340.80005, 13.20000,   0.00000, 0.00000, 278.99799);
-	CreateDynamicObject(983, 1511.00000, -2340.09961, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(983, 1506.20020, -2340.09961, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(983, 1488.50000, -2368.19995, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(1361, 1484.80005, -2368.00000, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(1361, 1484.40002, -2342.30005, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(1361, 1538.40002, -2340.10010, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(983, 1562.90002, -2296.50000, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(983, 1556.50000, -2296.50000, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(982, 1566.09998, -2309.30005, 13.20000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(982, 1566.09998, -2323.69995, 13.20000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(982, 1579.00000, -2337.35010, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(1361, 1566.30005, -2337.00000, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(6296, 1526.59998, -2328.60010, 14.80000,   0.00000, 0.00000, 322.00000);
-	CreateDynamicObject(10183, 1454.79395, -2446.03125, 12.46998,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(983, 1535.00000, -2296.50000, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(983, 1533.40002, -2296.50000, 13.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(983, 1529.90002, -2299.60010, 13.20000,   0.00000, 0.00000, 354.00000);
-	CreateDynamicObject(983, 1529.30005, -2304.39990, 13.20000,   0.00000, 0.00000, 351.99600);
-	CreateDynamicObject(983, 1527.80005, -2310.60010, 13.20000,   0.00000, 0.00000, 339.79999);
-	CreateDynamicObject(984, 1504.30005, -2337.30005, 13.20000,   0.00000, 0.00000, 295.79999);
-	CreateDynamicObject(983, 1512.50000, -2332.39990, 13.20000,   0.00000, 0.00000, 311.00000);
-	CreateDynamicObject(983, 1526.69995, -2313.60010, 13.20000,   0.00000, 0.00000, 339.79999);
-	CreateDynamicObject(1361, 1525.00000, -2317.00000, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(1361, 1515.40002, -2330.00000, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1501.50000, -2339.80005, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1515.19995, -2339.60010, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1536.50000, -2338.69995, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1537.30005, -2332.50000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1529.09998, -2339.39990, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1537.50000, -2325.50000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1537.40002, -2318.60010, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1537.00000, -2311.80005, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1537.09998, -2304.80005, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1537.30005, -2297.50000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1522.09998, -2339.50000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1508.59998, -2339.50000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1531.30005, -2297.50000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(9833, 1518.50000, -2336.39990, 15.70000,   0.00000, 0.00000, 48.00000);
-	CreateDynamicObject(9833, 1531.90002, -2319.69995, 15.70000,   0.00000, 0.00000, 337.99701);
-	CreateDynamicObject(3660, 1535.09998, -2307.80005, 15.20000,   0.00000, 0.00000, 268.00000);
-	CreateDynamicObject(1368, 1533.59998, -2299.19995, 13.20000,   0.00000, 0.00000, 268.00000);
-	CreateDynamicObject(1368, 1533.40002, -2304.69995, 13.20000,   0.00000, 0.00000, 268.00000);
-	CreateDynamicObject(1368, 1533.19995, -2310.39990, 13.20000,   0.00000, 0.00000, 268.00000);
-	CreateDynamicObject(1368, 1533.00000, -2316.00000, 13.20000,   0.00000, 0.00000, 268.00000);
-	CreateDynamicObject(1360, 1533.40002, -2302.00000, 13.30000,   0.00000, 0.00000, 358.00000);
-	CreateDynamicObject(1360, 1533.19995, -2307.60010, 13.30000,   0.00000, 0.00000, 357.99500);
-	CreateDynamicObject(1360, 1533.09998, -2313.19995, 13.30000,   0.00000, 0.00000, 357.99500);
 	CreateDynamicObject(869, 1515.69995, -2333.30005, 13.00000,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(869, 1511.09998, -2337.89990, 13.00000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1517.30005, -2335.69995, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1513.59998, -2334.30005, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1515.90002, -2338.19995, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1506.80005, -2338.30005, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(870, 1515.59998, -2336.19995, 12.80000,   0.00000, 0.00000, 298.00000);
-	CreateDynamicObject(870, 1508.30005, -2337.80005, 12.80000,   0.00000, 0.00000, 7.99900);
-	CreateDynamicObject(870, 1512.19995, -2335.50000, 12.80000,   0.00000, 0.00000, 315.99799);
-	CreateDynamicObject(859, 1513.59998, -2338.89990, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1514.09998, -2336.00000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1515.69995, -2334.89990, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1515.69995, -2332.10010, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1510.59998, -2336.30005, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1509.69995, -2336.50000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1507.09998, -2339.00000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1504.50000, -2339.30005, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1510.19995, -2338.00000, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(859, 1517.69995, -2334.30005, 12.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(817, 1513.90002, -2337.39990, 13.00000,   0.00000, 0.00000, 280.00000);
-	CreateDynamicObject(817, 1505.69995, -2338.19995, 13.00000,   0.00000, 0.00000, 279.99799);
-	CreateDynamicObject(817, 1517.69995, -2337.80005, 13.00000,   0.00000, 0.00000, 279.99799);
-	CreateDynamicObject(817, 1511.69995, -2335.39990, 13.00000,   0.00000, 0.00000, 259.99799);
-	CreateDynamicObject(817, 1514.50000, -2333.19995, 13.00000,   0.00000, 0.00000, 259.99701);
-	CreateDynamicObject(871, 1509.80005, -2336.50000, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1512.09998, -2334.50000, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1515.19995, -2332.00000, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(1361, 1516.59998, -2330.30005, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1503.50000, -2338.89990, 12.80000,   0.00000, 0.00000, 90.00000);
-	CreateDynamicObject(871, 1513.59998, -2338.89990, 12.80000,   0.00000, 0.00000, 90.00000);
-	CreateDynamicObject(870, 1505.09998, -2338.89990, 12.80000,   0.00000, 0.00000, 110.00000);
-	CreateDynamicObject(869, 1519.80005, -2337.39990, 13.00000,   0.00000, 0.00000, 328.50000);
-	CreateDynamicObject(870, 1519.19995, -2335.39990, 12.80000,   0.00000, 0.00000, 60.00000);
-	CreateDynamicObject(871, 1517.80005, -2333.50000, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1519.30005, -2338.69995, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1521.50000, -2337.30005, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(1343, 1535.09998, -2297.50000, 13.30000,   0.00000, 0.00000, 90.00000);
-	CreateDynamicObject(982, 1566.12000, -2350.30005, 13.20000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(984, 1566.11951, -2361.50000, 13.16000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(1361, 1566.09998, -2368.10010, 13.30000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(983, 1539.80005, -2296.50000, 13.20000,   0.00000, 0.00000, 270.00000);
 	CreateDynamicObject(8843, 1545.00000, -2308.19995, 12.60000,   0.00000, 0.00000, 180.00000);
-	CreateDynamicObject(3660, 1586.80005, -2353.19995, 15.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(3660, 1569.15002, -2352.89990, 15.20000,   0.00000, 0.00000, 270.00000);
-	CreateDynamicObject(3660, 1577.69995, -2364.00000, 15.20000,   0.00000, 0.00000, 180.00000);
-	CreateDynamicObject(983, 1574.69995, -2347.30005, 13.20000,   0.00000, 0.00000, 300.00000);
-	CreateDynamicObject(983, 1571.90002, -2352.10010, 13.20000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(983, 1571.90002, -2353.69995, 13.20000,   0.00000, 0.00000, 359.99500);
-	CreateDynamicObject(983, 1574.69995, -2358.50000, 13.20000,   0.00000, 0.00000, 59.99500);
-	CreateDynamicObject(983, 1580.30005, -2347.30005, 13.20000,   0.00000, 0.00000, 59.99100);
-	CreateDynamicObject(983, 1580.30005, -2358.50000, 13.20000,   0.00000, 0.00000, 300.00000);
-	CreateDynamicObject(983, 1583.09998, -2352.10010, 13.20000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(983, 1583.09998, -2353.69995, 13.20000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(6965, 1577.69995, -2352.89990, 15.50000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(869, 1574.40002, -2350.30005, 13.00000,   0.00000, 0.00000, 352.00000);
-	CreateDynamicObject(869, 1579.40002, -2356.69995, 13.00000,   0.00000, 0.00000, 21.99600);
-	CreateDynamicObject(870, 1576.90002, -2347.80005, 12.80000,   0.00000, 0.00000, 340.00000);
-	CreateDynamicObject(870, 1574.19995, -2353.00000, 12.80000,   0.00000, 0.00000, 309.99899);
-	CreateDynamicObject(870, 1576.69995, -2357.30005, 12.80000,   0.00000, 0.00000, 39.99600);
-	CreateDynamicObject(870, 1581.19995, -2355.00000, 12.80000,   0.00000, 0.00000, 79.99600);
-	CreateDynamicObject(871, 1574.30005, -2355.80005, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1581.90002, -2353.10010, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1578.90002, -2348.60010, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(869, 1580.69995, -2350.69995, 13.00000,   0.00000, 0.00000, 280.00000);
-	CreateDynamicObject(869, 1574.69995, -2355.60010, 13.00000,   0.00000, 0.00000, 290.00000);
-	CreateDynamicObject(870, 1578.59998, -2348.80005, 12.80000,   0.00000, 0.00000, 300.00000);
-	CreateDynamicObject(759, 1577.00000, -2351.00000, 12.60000,   0.00000, 0.00000, 326.00000);
-	CreateDynamicObject(759, 1577.09998, -2354.89990, 12.60000,   0.00000, 0.00000, 85.99700);
-	CreateDynamicObject(759, 1579.69995, -2352.89990, 12.60000,   0.00000, 0.00000, 207.99500);
-	CreateDynamicObject(759, 1575.59998, -2352.69995, 12.60000,   0.00000, 0.00000, 207.99300);
-	CreateDynamicObject(759, 1579.09998, -2351.30005, 12.60000,   0.00000, 0.00000, 40.00000);
-	CreateDynamicObject(759, 1578.80005, -2354.60010, 12.60000,   0.00000, 0.00000, 329.99600);
-	CreateDynamicObject(673, 1582.50000, -2345.60010, 12.60000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1582.50000, -2360.39990, 12.60000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1572.30005, -2345.80005, 12.60000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(673, 1572.40002, -2360.50000, 12.60000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1574.80005, -2348.80005, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1575.80005, -2357.89990, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1577.59998, -2358.19995, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1581.80005, -2356.10010, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1582.00000, -2350.00000, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(871, 1574.09998, -2352.30005, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(870, 1575.59998, -2350.10010, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(870, 1581.50000, -2351.80005, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(870, 1579.30005, -2356.39990, 12.80000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(869, 1577.09998, -2348.19995, 13.00000,   0.00000, 0.00000, 0.00000);
-	CreateDynamicObject(869, 1574.59998, -2353.30005, 13.00000,   0.00000, 0.00000, 0.00000);
 
 	//new GTA V LSPD Interior - Map by GangstaSunny
 	static lspdinttmpobjid21;
@@ -6028,10 +5857,6 @@ public OnFilterScriptInit()
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.189,1823.585,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid21 = CreateDynamicObject(19089,336.179,1823.585,2244.783,0.000,0.000,0.000,-1,-1,-1);
-	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid21 = CreateDynamicObject(19089,336.257,1823.585,2244.783,0.000,0.000,0.000,-1,-1,-1);
-	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.281,1823.585,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.311,1823.585,2244.783,0.000,0.000,0.000,-1,-1,-1);
@@ -6040,19 +5865,13 @@ public OnFilterScriptInit()
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.190,1825.106,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid21 = CreateDynamicObject(19089,336.179,1825.106,2244.783,0.000,0.000,0.000,-1,-1,-1);
-	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.279,1825.106,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.299,1825.106,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid21 = CreateDynamicObject(19089,336.317,1825.106,2244.783,0.000,0.000,0.000,-1,-1,-1);
-	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.212,1826.647,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.272,1826.647,2244.783,0.000,0.000,0.000,-1,-1,-1);
-	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid21 = CreateDynamicObject(19089,336.292,1826.647,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(19089,336.312,1826.647,2244.783,0.000,0.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 10765, "airportgnd_sfse", "white", 0);
@@ -6089,20 +5908,15 @@ public OnFilterScriptInit()
 	lspdinttmpobjid21 = CreateDynamicObject(1547,322.854,1840.050,2242.674,90.000,0.000,90.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 18646, "matcolours", "orange", 0);
 	SetDynamicObjectMaterialText(lspdinttmpobjid21, 0, "{000000}Aufzug", OBJECT_MATERIAL_SIZE_256x128, "Arial", 42, 0, 0, 0xBEBEBEFF, 1);
-	lspdinttmpobjid21 = CreateDynamicObject(1547,335.569,1829.005,2242.072,90.000,0.000,180.000,-1,-1,-1);
 	lspdinttmpobjid21 = CreateDynamicObject(1547,322.854,1840.050,2242.374,90.000,0.000,90.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 18646, "matcolours", "orange", 0);
 	SetDynamicObjectMaterialText(lspdinttmpobjid21, 0, "{000000}zum", OBJECT_MATERIAL_SIZE_256x128, "Arial", 42, 0, 0, 0xBEBEBEFF, 1);
-	lspdinttmpobjid21 = CreateDynamicObject(1547,335.569,1829.005,2242.072,90.000,0.000,180.000,-1,-1,-1);
 	lspdinttmpobjid21 = CreateDynamicObject(1547,322.854,1840.050,2242.074,90.000,0.000,90.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 18646, "matcolours", "orange", 0);
 	SetDynamicObjectMaterialText(lspdinttmpobjid21, 0, "{000000}Dach", OBJECT_MATERIAL_SIZE_256x128, "Arial", 42, 0, 0, 0xBEBEBEFF, 1);
 	lspdinttmpobjid21 = CreateDynamicObject(1547,335.569,1829.005,2242.342,90.000,0.000,180.000,-1,-1,-1);//schild
 	//SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 18646, "matcolours", "orange", 0);
 	SetDynamicObjectMaterialText(lspdinttmpobjid21, 0, "{000000}Sam", OBJECT_MATERIAL_SIZE_256x128, "Arial", 42, 0, 0, 0xBEBEBEFF, 1);
-	lspdinttmpobjid21 = CreateDynamicObject(1547,335.569,1829.005,2242.072,90.000,0.000,180.000,-1,-1,-1);
-	//SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 18646, "matcolours", "orange", 0);
-	SetDynamicObjectMaterialText(lspdinttmpobjid21, 0, "{000000}Winchester", OBJECT_MATERIAL_SIZE_256x128, "Arial", 42, 0, 0, 0xBEBEBEFF, 1);
 	lspdinttmpobjid21 = CreateDynamicObject(19381,331.079,1824.182,2244.075,0.000,90.000,0.000,-1,-1,-1);
 	SetDynamicObjectMaterial(lspdinttmpobjid21, 0, 19597, "lsbeachside", "ceilingtiles4-128x128", 0);
 	lspdinttmpobjid21 = CreateDynamicObject(2189,343.894,1842.426,2242.807,0.000,90.000,-90.000,-1,-1,-1);
@@ -8444,7 +8258,6 @@ public OnFilterScriptInit()
 	lspdinttmpobjid = CreateDynamicObject(2773,1876.4696,-1591.2604,13.1158,0.0000,0.0000,-60.0600,-1,-1,-100);
 	lspdinttmpobjid = CreateDynamicObject(2773,1878.9636,-1595.5678,13.1158,0.0000,0.0000,-60.0600,-1,-1,-100);
 	lspdinttmpobjid = CreateDynamicObject(2773,1884.3909,-1590.2590,13.1158,0.0000,0.0000,-59.7000,-1,-1,-100);
-	lspdinttmpobjid = CreateDynamicObject(2773,1878.9636,-1595.5678,13.1158,0.0000,0.0000,-60.0600,-1,-1,-100);
 	lspdinttmpobjid = CreateDynamicObject(2773,1887.4125,-1595.1804,13.1158,0.0000,0.0000,-59.7000,-1,-1,-100);
 	lspdinttmpobjid = CreateDynamicObject(2773,1893.3764,-1589.5999,13.1158,0.0000,0.0000,-59.1599,-1,-1,-100);
 	lspdinttmpobjid = CreateDynamicObject(2773,1896.8342,-1595.4459,13.1158,0.0000,0.0000,-59.1599,-1,-1,-100);
@@ -9169,685 +8982,6 @@ public OnFilterScriptInit()
 	CreateDynamicObject(8843, 1410.24011, -1650.55054, 12.39320,   0.00000, 0.00000, 270.71320);
 	CreateDynamicObject(8843, 1386.42358, -1646.53247, 12.39320,   0.00000, 0.00000, 89.49600);
 
-	//Los Santos Bank
-	lspdinttmpobjid = CreateObject(8661,1764.545,-1707.245,12.543,0.000,0.000,90.000);
-	SetObjectMaterial(lspdinttmpobjid, 0, 10388, "scum2_sfs", "ws_carparkmanky1", 0);
-	lspdinttmpobjid = CreateObject(8661,1764.545,-1702.258,12.539,0.000,0.000,90.000);
-	SetObjectMaterial(lspdinttmpobjid, 0, 10388, "scum2_sfs", "ws_carparkmanky1", 0);
-	lspdinttmpobjid = CreateObject(8661,1784.525,-1702.498,12.539,0.000,0.000,90.000);
-	SetObjectMaterial(lspdinttmpobjid, 0, 10388, "scum2_sfs", "ws_carparkmanky1", 0);
-	lspdinttmpobjid = CreateObject(8661,1802.156,-1707.249,12.543,0.000,0.000,90.000);
-	SetObjectMaterial(lspdinttmpobjid, 0, 10388, "scum2_sfs", "ws_carparkmanky1", 0);
-	lspdinttmpobjid = CreateObject(8661,1804.495,-1702.258,12.539,0.000,0.000,90.000);
-	SetObjectMaterial(lspdinttmpobjid, 0, 10388, "scum2_sfs", "ws_carparkmanky1", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1788.175,-1716.235,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1809.251,-1709.160,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1805.901,-1717.284,14.036,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1804.744,-1713.709,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1808.137,-1715.050,14.036,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1809.251,-1702.744,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1806.275,-1693.472,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1804.744,-1704.079,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1804.744,-1695.004,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1804.748,-1697.929,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1804.744,-1713.709,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1808.137,-1715.050,17.533,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1805.901,-1717.284,17.533,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1809.251,-1709.160,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1809.251,-1702.744,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1804.744,-1695.004,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1804.744,-1704.079,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1804.748,-1697.929,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1794.429,-1713.789,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1793.310,-1717.389,17.533,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1788.175,-1716.235,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1793.310,-1717.389,14.036,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1794.429,-1713.789,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1794.429,-1704.160,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1793.896,-1698.842,14.036,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1788.582,-1698.298,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1778.956,-1698.298,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1769.335,-1698.298,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1761.232,-1703.680,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1763.765,-1697.525,14.036,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1761.578,-1697.489,14.036,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1761.558,-1699.644,14.036,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1772.369,-1716.235,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1777.943,-1716.288,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(1491,1778.012,-1716.250,12.500,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4830, "airport2", "sanairtex3", 0);
-	lspdinttmpobjid = CreateDynamicObject(1491,1781.026,-1716.232,12.500,0.000,0.000,180.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4830, "airport2", "sanairtex3", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1781.094,-1716.288,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1784.279,-1716.288,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1782.681,-1716.990,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1776.275,-1716.990,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1774.738,-1716.288,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1781.094,-1716.288,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1782.681,-1716.990,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1784.279,-1716.288,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1774.738,-1716.288,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1772.369,-1716.235,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1777.943,-1716.288,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1776.275,-1716.990,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1779.563,-1716.218,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19366,1779.501,-1718.028,15.722,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(3498,1782.880,-1719.434,11.289,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 14569, "traidman", "darkgrey_carpet_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(3498,1776.269,-1719.480,11.289,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 14569, "traidman", "darkgrey_carpet_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1794.429,-1704.160,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1761.232,-1703.680,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1761.578,-1697.489,17.533,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1761.558,-1699.644,17.533,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1763.765,-1697.525,17.533,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1761.236,-1711.504,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1763.048,-1716.982,14.036,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1760.886,-1714.813,14.036,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1760.899,-1716.967,14.036,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1765.945,-1716.235,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1762.742,-1716.235,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1761.236,-1711.504,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1760.886,-1714.813,17.533,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1763.048,-1716.982,17.533,0.000,0.000,-45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1760.899,-1716.947,17.533,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1765.945,-1716.235,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1762.742,-1716.235,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(3660,1808.610,-1692.264,15.091,0.000,0.000,-90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(3660,1799.520,-1681.261,15.091,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(3660,1779.908,-1681.261,15.091,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(3660,1764.355,-1681.263,15.093,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(19437,1793.896,-1698.842,17.533,0.000,0.000,45.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1788.582,-1698.298,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1778.956,-1698.298,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1769.335,-1698.298,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19442,1796.114,-1718.486,18.459,90.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19442,1799.594,-1718.486,18.459,90.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19442,1803.074,-1718.486,18.459,90.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19442,1796.114,-1699.417,18.459,90.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19442,1799.594,-1699.417,18.459,90.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19442,1803.074,-1699.417,18.459,90.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19379,1789.098,-1711.403,12.463,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19375,1778.603,-1711.403,12.463,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19379,1768.097,-1711.155,12.463,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19375,1767.170,-1703.077,12.465,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14710, "vgshm3int2", "HSV_3carpet2", 0);
-	lspdinttmpobjid = CreateDynamicObject(19379,1777.664,-1703.077,12.465,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19379,1788.158,-1703.077,12.465,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19366,1781.598,-1718.028,15.726,0.000,90.000,89.940);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19366,1777.530,-1718.028,15.726,0.000,90.000,89.940);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19370,1776.276,-1714.084,12.467,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19370,1772.788,-1714.084,12.467,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19370,1776.276,-1708.512,12.467,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19370,1772.788,-1708.512,12.467,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19370,1782.752,-1714.728,12.467,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19370,1782.766,-1709.132,12.467,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 15041, "bigsfsave", "AH_flroortile9", 0);
-	lspdinttmpobjid = CreateDynamicObject(19360,1776.434,-1714.671,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19360,1773.207,-1714.657,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1777.957,-1715.379,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1781.082,-1715.365,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19360,1782.627,-1714.651,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1789.050,-1714.651,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1793.735,-1709.838,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1766.810,-1714.651,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1765.355,-1710.959,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1793.166,-1703.184,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1788.763,-1698.553,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1779.117,-1698.553,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1769.497,-1698.553,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19383,1787.744,-1711.967,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19426,1787.744,-1714.376,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1789.296,-1708.000,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19426,1787.744,-1709.560,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1792.501,-1708.000,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19383,1787.744,-1705.546,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19426,1787.744,-1707.955,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1792.903,-1701.235,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1787.744,-1702.337,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19426,1791.390,-1700.501,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19426,1787.730,-1699.945,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1789.263,-1699.991,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1792.472,-1699.991,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19452,1768.010,-1708.020,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19360,1772.748,-1706.500,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1784.626,-1711.916,12.475,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1785.828,-1711.916,12.477,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1785.988,-1711.936,12.472,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1785.835,-1708.421,12.477,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1785.828,-1704.926,12.477,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1784.626,-1704.926,12.475,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1784.626,-1708.421,12.475,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1785.988,-1705.526,12.472,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19450,1779.850,-1703.088,11.727,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1778.838,-1704.903,12.475,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1780.217,-1704.903,12.477,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1780.217,-1708.393,12.477,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1778.838,-1708.393,12.475,0.000,90.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 14803, "bdupsnew", "Bdup2_carpet", 0);
-	lspdinttmpobjid = CreateDynamicObject(19358,1773.780,-1704.693,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19431,1775.297,-1703.814,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19360,1772.748,-1703.299,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19431,1786.950,-1703.088,11.727,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(1491,1784.643,-1703.114,10.967,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 17588, "lae2coast_alpha", "plainglass", 0);
-	lspdinttmpobjid = CreateDynamicObject(19431,1775.117,-1703.814,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1809.261,-1698.208,14.036,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1807.706,-1693.485,14.036,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1807.706,-1693.485,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19364,1806.275,-1693.472,17.533,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 6871, "vegascourtbld", "marbletilewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19456,1809.261,-1698.208,17.533,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4593, "buildblk55", "sl_plazatile01", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1771.668,-1708.622,12.550,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1770.266,-1708.622,12.550,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1772.698,-1714.039,12.550,0.000,0.000,180.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1771.291,-1714.039,12.550,0.000,0.000,180.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1765.568,-1709.544,13.409,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 1975, "texttest", "kb_blue", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1765.568,-1711.175,13.409,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 1975, "texttest", "kb_blue", 0);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(19429,1765.568,-1712.837,13.409,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 1975, "texttest", "kb_blue", 0);
-	lspdinttmpobjid = CreateDynamicObject(19431,1775.822,-1703.098,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(1723,1786.232,-1714.048,12.550,0.000,0.000,180.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(19360,1772.628,-1700.188,16.892,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(2773,1780.995,-1704.219,12.985,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(2773,1779.475,-1704.219,12.985,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(2773,1778.031,-1704.219,12.985,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1786.526,-1699.203,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1787.222,-1699.974,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1787.564,-1699.930,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19360,1787.564,-1702.337,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19386,1787.564,-1705.546,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1787.564,-1707.955,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1787.564,-1709.560,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19386,1787.564,-1711.962,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19433,1787.564,-1714.368,14.272,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 13694, "lahillstxd1a", "glasswindow2_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1789.296,-1714.496,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(19353,1792.510,-1714.478,14.272,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 8419, "vgsbldng1", "buildng01wind_128", 0);
-	lspdinttmpobjid = CreateDynamicObject(1491,1787.695,-1712.710,12.520,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 3484, "vegashse5", "vegashousewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(1491,1787.695,-1706.290,12.520,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 3484, "vegashse5", "vegashousewal1_256", 0);
-	lspdinttmpobjid = CreateDynamicObject(1723,1773.383,-1708.626,12.550,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1723,1786.963,-1707.730,12.550,0.000,0.000,-90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightblue2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1789.958,-1709.813,12.551,0.000,0.000,78.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightyellow2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1790.587,-1712.478,12.551,0.000,0.000,124.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightgreen2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1789.726,-1703.971,12.551,0.000,0.000,25.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightyellow2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1724,1791.720,-1703.443,12.551,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightgreen2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(1723,1788.558,-1700.625,12.550,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 1, 7650, "vgnusedcar", "lightpurple2_32", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1804.872,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1800.477,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1796.338,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1792.094,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1788.045,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1783.809,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1779.748,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1775.467,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1771.082,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1766.789,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1762.365,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1757.988,-1683.996,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1759.385,-1700.394,11.764,0.000,0.000,40.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1760.227,-1703.940,11.764,0.000,0.000,40.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1760.050,-1708.439,11.764,0.000,0.000,40.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1760.007,-1713.319,11.764,0.000,0.000,40.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(19435,1772.870,-1716.558,12.584,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4829, "airport_las", "sjmlahus28", 0);
-	lspdinttmpobjid = CreateDynamicObject(19435,1769.376,-1716.558,12.584,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4829, "airport_las", "sjmlahus28", 0);
-	lspdinttmpobjid = CreateDynamicObject(19435,1765.887,-1716.558,12.584,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4829, "airport_las", "sjmlahus28", 0);
-	lspdinttmpobjid = CreateDynamicObject(19435,1762.966,-1716.558,12.587,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4829, "airport_las", "sjmlahus28", 0);
-	lspdinttmpobjid = CreateDynamicObject(19366,1785.859,-1717.392,10.937,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(19366,1789.056,-1717.392,10.937,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(19366,1792.259,-1717.392,10.937,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(19439,1784.269,-1716.691,10.931,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4821, "union_las", "lasunion995", 0);
-	lspdinttmpobjid = CreateDynamicObject(19435,1786.059,-1716.558,12.584,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4829, "airport_las", "sjmlahus28", 0);
-	lspdinttmpobjid = CreateDynamicObject(19435,1789.556,-1716.558,12.584,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4829, "airport_las", "sjmlahus28", 0);
-	lspdinttmpobjid = CreateDynamicObject(19435,1792.744,-1716.558,12.587,0.000,90.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 4829, "airport_las", "sjmlahus28", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1799.534,-1713.359,11.762,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1799.532,-1718.241,11.764,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 16640, "a51", "ws_carparkwall2", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1799.534,-1704.580,11.764,0.000,0.000,90.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 10765, "airportgnd_sfse", "white", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1799.568,-1699.623,11.762,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 16640, "a51", "ws_carparkwall2", 0);
-	lspdinttmpobjid = CreateDynamicObject(3578,1799.532,-1727.092,11.770,0.000,0.000,0.000);
-	SetDynamicObjectMaterial(lspdinttmpobjid, 0, 16640, "a51", "ws_carparkwall2", 0);
-
-	CreateDynamicObject(19364,1809.2510000,-1699.5350000,17.5330000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19377,1799.6100000,-1713.7730000,17.5940000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19364,1776.2750000,-1715.5560000,14.0360000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19364,1782.6810000,-1715.5560000,14.0360000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19364,1782.6810000,-1715.5560000,17.5330000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19364,1776.2750000,-1715.5560000,17.5330000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19442,1779.5440000,-1716.2130000,15.7950000,90.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19459,1754.6410000,-1687.0580000,10.7960000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19459,1754.6410000,-1696.6910000,10.7960000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19459,1754.6410000,-1706.3130000,10.7960000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19459,1754.6410000,-1715.9420000,10.7960000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19377,1799.6100000,-1704.1390000,17.5940000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1799.6100000,-1704.1390000,19.2140000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1799.6200000,-1713.7550000,19.2140000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19452,1764.9860000,-1703.0370000,14.0360000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19360,1763.4070000,-1707.5830000,14.0360000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19451,1765.9350000,-1703.0420000,14.2720000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19451,1767.7490000,-1698.5710000,14.2720000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19451,1767.9650000,-1706.9940000,14.2720000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19359,1772.1480000,-1703.2990000,14.2720000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19359,1772.1480000,-1706.4900000,14.2720000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19377,1804.0810000,-1704.1390000,19.2170000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1804.0810000,-1709.1500000,19.2070000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19362,1806.9070000,-1713.8750000,19.1940000,0.0000000,90.0000000,45.0000000); //
-	CreateDynamicObject(19362,1804.8280000,-1716.0220000,19.1740000,0.0000000,90.0000000,45.0000000); //
-	CreateDynamicObject(19362,1807.5890000,-1695.0130000,19.2140000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19362,1807.5890000,-1698.2150000,19.2140000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19362,1806.4100000,-1695.0130000,19.2160000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19362,1806.4100000,-1698.2150000,19.2160000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(2634,1772.4470000,-1699.5130000,13.8070000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2634,1772.5390000,-1701.5130000,13.8460000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2634,1772.3080000,-1701.4750000,13.8460000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(19359,1772.4480000,-1700.1880000,16.8920000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19359,1772.2680000,-1700.1880000,16.8920000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19377,1768.0970000,-1711.1550000,15.9410000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1767.1700000,-1703.0770000,15.9430000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1777.6640000,-1703.0770000,15.9430000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1778.6030000,-1711.4030000,15.9410000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1786.0610000,-1703.1190000,15.9450000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(3280,1792.0970000,-1706.2310000,15.9460000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19435,1792.1080000,-1700.2110000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(19435,1792.1080000,-1703.6590000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(19435,1792.1080000,-1708.7340000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(19377,1786.0610000,-1711.4030000,15.9430000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(3280,1792.0970000,-1711.3080000,15.9460000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19435,1792.1080000,-1713.8400000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(19435,1793.7110000,-1712.8570000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(19435,1793.7110000,-1709.3760000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(19435,1793.7110000,-1705.8740000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(19435,1793.7110000,-1702.3690000,15.9410000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(2008,1778.7940000,-1702.4670000,12.5340000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2008,1780.7830000,-1702.4670000,12.5340000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(1671,1780.6470000,-1701.4620000,13.0500000,0.0000000,0.0000000,-8.0000000); //
-	CreateDynamicObject(1671,1777.9660000,-1701.4470000,13.0500000,0.0000000,0.0000000,26.0000000); //
-	CreateDynamicObject(2186,1774.4290000,-1704.0730000,12.5530000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2000,1786.1740000,-1699.1540000,12.5520000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2000,1785.6740000,-1699.1540000,12.5520000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2000,1785.1540000,-1699.1540000,12.5520000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2002,1784.3910000,-1699.0800000,12.5530000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2000,1786.9550000,-1700.3110000,12.5520000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2000,1786.9550000,-1700.8310000,12.5520000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2000,1786.9550000,-1701.3510000,12.5520000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2000,1786.9550000,-1701.8710000,12.5520000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2333,1782.3900000,-1699.8660000,12.3700000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2333,1780.4920000,-1699.8660000,12.3700000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2886,1772.6580000,-1700.7890000,13.9950000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2921,1787.7240000,-1702.6140000,14.9060000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2921,1775.1380000,-1703.1350000,14.9060000,0.0000000,0.0000000,-10.0000000); //
-	CreateDynamicObject(2921,1772.8830000,-1706.1540000,14.9060000,0.0000000,6.0000000,158.0000000); //
-	CreateDynamicObject(2921,1787.5730000,-1714.0860000,14.9060000,0.0000000,12.0000000,-19.0000000); //
-	CreateDynamicObject(631,1773.2120000,-1705.2140000,13.4450000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2194,1783.1050000,-1698.9000000,13.5920000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2196,1780.8330000,-1698.6470000,13.3300000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2257,1778.7770000,-1698.6610000,14.3310000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2258,1785.2470000,-1714.5220000,14.6750000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2261,1776.1510000,-1714.0830000,14.1380000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2262,1769.4670000,-1714.0810000,14.6340000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2267,1768.8350000,-1708.1270000,14.8210000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2256,1787.4680000,-1708.7790000,14.4910000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(631,1775.8920000,-1703.7210000,13.4450000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(631,1787.1150000,-1703.6640000,13.4450000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(1714,1793.2650000,-1710.5260000,12.5510000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2165,1791.9490000,-1711.1010000,12.5520000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2000,1793.1180000,-1714.1280000,12.5520000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2000,1793.1180000,-1713.6480000,12.5520000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(631,1788.3670000,-1713.9860000,13.4450000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(632,1789.4600000,-1709.0170000,12.8510000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2264,1793.1430000,-1712.2320000,14.4510000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2265,1793.1500000,-1711.2910000,14.8310000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2165,1791.4420000,-1705.5930000,12.5520000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(1714,1792.1510000,-1706.8610000,12.5510000,0.0000000,0.0000000,-130.0000000); //
-	CreateDynamicObject(631,1788.3260000,-1707.4600000,13.4450000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(630,1792.8340000,-1701.7340000,13.4450000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2000,1789.1460000,-1707.4200000,12.5520000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2000,1789.6550000,-1707.4200000,12.5520000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2269,1792.5960000,-1705.9280000,14.5580000,0.0000000,0.0000000,-90.0000000); //
-	CreateDynamicObject(2271,1791.7310000,-1707.4260000,14.5580000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2270,1789.5740000,-1700.5730000,14.5980000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2003,1771.5910000,-1706.5750000,12.9980000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1771.5910000,-1706.5750000,13.9120000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2003,1771.5910000,-1706.5750000,14.7920000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(1829,1770.7400000,-1706.3550000,12.9980000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1769.8810000,-1706.5750000,12.9980000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1769.0200000,-1706.5750000,12.9980000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2003,1768.1780000,-1706.5750000,12.9980000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1767.3200000,-1706.5750000,12.9980000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2003,1766.4470000,-1706.5760000,12.9980000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1770.7400000,-1706.5750000,13.9120000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1769.8810000,-1706.5750000,13.9120000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2003,1769.0200000,-1706.5750000,13.9120000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(1829,1768.1780000,-1706.3550000,13.9120000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1767.3200000,-1706.5750000,13.9120000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2003,1766.4470000,-1706.5760000,13.9120000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(1829,1769.8810000,-1706.3550000,14.7920000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1770.7400000,-1706.5750000,14.7920000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2003,1769.0200000,-1706.5750000,14.7920000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1768.1780000,-1706.5750000,14.7920000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(1829,1767.3200000,-1706.3550000,14.7920000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2332,1766.4470000,-1706.5760000,14.7920000,0.0000000,0.0000000,180.0000000); //
-	CreateDynamicObject(2003,1766.4580000,-1699.0920000,12.9980000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1699.8990000,12.9980000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1700.7380000,12.9980000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1701.5410000,12.9980000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2003,1766.4580000,-1702.3620000,12.9980000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1703.1640000,12.9980000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2003,1766.4580000,-1703.1640000,13.9120000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1702.3620000,13.9120000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1701.5410000,13.9120000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1829,1766.5780000,-1700.7380000,13.9120000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1829,1766.5780000,-1699.9260000,13.9120000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1699.0920000,13.9120000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1703.1640000,14.7920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1829,1766.5780000,-1702.3620000,14.7920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4580000,-1701.5410000,14.7920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1829,1766.5780000,-1700.7380000,14.7920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(2332,1766.4670000,-1699.9260000,14.7920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1829,1766.5970000,-1699.0850000,14.7920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19457,1789.6580000,-1705.2350000,17.6130000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19457,1789.6580000,-1707.1410000,17.6130000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19457,1782.4650000,-1704.2430000,17.6130000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19365,1784.7520000,-1703.7170000,17.6130000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19365,1784.7520000,-1700.5060000,17.6130000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19365,1783.6890000,-1699.8780000,17.6130000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19457,1789.6580000,-1710.2440000,17.6130000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19457,1789.6580000,-1712.4480000,17.6130000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19365,1784.7520000,-1708.6880000,17.6130000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19365,1782.4450000,-1710.6850000,17.6130000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19365,1783.6280000,-1712.1980000,17.6130000,0.0000000,0.0000000,80.0000000); //
-	CreateDynamicObject(3280,1783.6420000,-1700.7830000,19.3470000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19377,1785.9470000,-1706.3860000,19.3540000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1789.7010000,-1704.1500000,19.3140000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1789.2490000,-1711.5000000,19.2940000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1778.7600000,-1711.4820000,19.3140000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1777.6230000,-1703.1650000,19.3340000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1767.2400000,-1703.1650000,19.3340000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1768.2800000,-1711.4900000,19.3140000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1766.4130000,-1704.1660000,19.2740000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19377,1766.3970000,-1711.4890000,19.2940000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19362,1762.0950000,-1715.7850000,19.3220000,0.0000000,90.0000000,45.0000000); //
-	CreateDynamicObject(19362,1762.5940000,-1698.5670000,19.3220000,0.0000000,90.0000000,45.0000000); //
-	CreateDynamicObject(19362,1776.3200000,-1715.4840000,19.3220000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19362,1782.6750000,-1715.5000000,19.3220000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(19362,1794.4990000,-1716.2440000,19.3220000,0.0000000,90.0000000,45.0000000); //
-	CreateDynamicObject(19362,1793.2830000,-1700.5930000,19.3220000,0.0000000,90.0000000,45.0000000); //
-	CreateDynamicObject(19454,1789.2770000,-1700.1430000,19.2740000,0.0000000,90.0000000,90.0000000); //
-	CreateDynamicObject(2921,1793.9140000,-1698.5500000,19.2600000,0.0000000,-18.0000000,-55.0000000); //
-	CreateDynamicObject(19435,1783.9880000,-1699.1620000,19.3080000,0.0000000,90.0000000,0.0000000); //
-	CreateDynamicObject(934,1788.7050000,-1704.2340000,20.7200000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(1420,1779.5940000,-1700.6170000,19.3780000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(1420,1778.0690000,-1700.6170000,19.3780000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(1420,1776.5010000,-1700.6170000,19.3780000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(943,1785.4440000,-1713.1220000,20.1680000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(929,1769.8380000,-1711.3520000,20.1680000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(943,1770.6930000,-1703.6050000,20.1680000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(929,1806.4130000,-1707.8160000,20.1680000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(1420,1806.6330000,-1696.4910000,19.3780000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1420,1806.6330000,-1698.4680000,19.3780000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1420,1806.6330000,-1700.7440000,19.3780000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1687,1764.2720000,-1707.5990000,20.0180000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1687,1792.2280000,-1712.6960000,20.0180000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(1687,1805.1790000,-1714.3110000,19.9580000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1783.6250000,-1699.3330000,19.8920000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1781.5540000,-1701.3640000,19.8920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(970,1785.6850000,-1701.3850000,19.8920000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19458,1766.6930000,-1717.3920000,10.9370000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19366,1773.1100000,-1717.3920000,10.9370000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(19439,1774.6390000,-1716.6750000,10.9310000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(860,1764.8570000,-1716.8000000,12.6180000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(861,1766.6200000,-1716.8810000,12.6430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(860,1768.4810000,-1716.8610000,12.6430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(859,1771.9840000,-1716.7810000,12.6430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(862,1770.3640000,-1716.8410000,12.6240000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(861,1773.6260000,-1716.8130000,12.6430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(859,1785.5000000,-1716.7750000,12.6430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(859,1788.3240000,-1716.7840000,12.6430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(859,1791.4320000,-1716.7270000,12.6430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(861,1789.8650000,-1716.8710000,12.6030000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(862,1786.8540000,-1716.8000000,12.5430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(700,1810.2040000,-1684.1610000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(700,1810.2390000,-1688.3510000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(700,1810.2270000,-1692.9000000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(700,1810.3840000,-1697.6470000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(700,1810.5650000,-1702.3790000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(700,1810.5440000,-1707.8760000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(700,1810.6980000,-1713.7580000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(868,1810.0980000,-1716.9330000,12.6230000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(869,1791.2460000,-1716.0740000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(867,1807.7260000,-1720.5950000,12.5430000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(869,1773.0690000,-1716.0630000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(869,1789.6310000,-1716.1370000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(869,1786.8500000,-1716.1950000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(869,1789.6310000,-1716.1370000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(869,1770.8100000,-1716.1490000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(869,1767.9670000,-1716.1970000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(869,1765.4260000,-1716.2210000,12.6030000,0.0000000,0.0000000,-20.0000000); //
-	CreateDynamicObject(647,1809.1590000,-1719.8020000,12.9940000,356.8580000,0.0000000,-0.8720000); //
-	CreateDynamicObject(2000,1776.9870000,-1699.1530000,12.5520000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2000,1776.4860000,-1699.1530000,12.5520000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(2000,1775.9950000,-1699.1530000,12.5520000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19457,1794.1970000,-1707.6030000,17.6130000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19459,1754.6410000,-1722.4390000,10.7990000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(19459,1759.3730000,-1727.2010000,10.7960000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(700,1755.3030000,-1726.3920000,12.7290000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1756.7150000,-1727.2170000,13.0230000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1754.6300000,-1725.0960000,13.0230000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(970,1765.1450000,-1727.1520000,13.0230000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1772.9420000,-1727.1520000,13.0230000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1780.1560000,-1727.1520000,13.0230000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1787.5410000,-1727.1520000,13.0230000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1809.6250000,-1722.3720000,13.0230000,0.0000000,0.0000000,0.0000000); //
-	CreateDynamicObject(970,1811.7020000,-1720.2670000,13.0230000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(970,1754.6190000,-1684.7040000,13.0230000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(970,1754.6190000,-1688.8310000,13.0230000,0.0000000,0.0000000,90.0000000); //
-	CreateDynamicObject(3934,1799.6120000,-1708.2780000,19.2960000,0.0000000,0.0000000,90.0000000); //
-
 	//San NewsReporter
 	CreateDynamicObject(1569, 732.08728, -1350.03113, 12.49790,   0.00000, 0.00000, 90.00000);
 	CreateDynamicObject(1569, 732.07648, -1347.04688, 12.49790,   0.00000, 0.00000, 270.00000);
@@ -9955,8 +9089,7 @@ public OnFilterScriptInit()
     CreateDynamicObject(2140, 670.87878, -1351.73792, 1694.34766,   0.00000, 0.00000, 269.95999);
 
 
-	new objects;
-	printf("%i Gemappte Objecte Geladen",objects);
+	printf("%i Gemappte Objecte Geladen", CountDynamicObjects());
 	return 1;
 }
 stock RemoveBuildings(playerid)

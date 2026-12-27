@@ -2,7 +2,7 @@ CMD:givegangfight(playerid,params[])
 {
 	if(SpielerInfo[playerid][sFV] < 1 && SpielerInfo[playerid][sAdmin] < 4)return NichtBerechtigt
 	new Zone, Fraktion, Punkte;
-	if(sscanf(params,"iii",Zone,Fraktion,Punkte))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/giveganfight [ZonenID] [FraktionsID] [Punkte]");
+	if(sscanf(params,"iii",Zone,Fraktion,Punkte))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/givegangfight [ZonenID] [FraktionsID] [Punkte]");
 	{
 	    if(GangZoneInfo[Zone][gzFightTime] < 0)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}In diesem Gebiet wird zurzeit nicht gekämpft.");
 	    if(GangZoneInfo[Zone][gzOwner] != Fraktion && GangZoneInfo[Zone][gzAttacker] != Fraktion)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Diese Fraktion nimmt nicht an diesem Gangfight teil.");
@@ -145,8 +145,8 @@ CMD:makefv(playerid, params[])
     new pID, fvid, string[128];
     if(SpielerInfo[playerid][sAdmin] < 4)return SendClientMessage(playerid, COLOR_RED, NoRights);
     if(sscanf(params, "ui", pID, fvid))return SendClientMessage(playerid, COLOR_BLUE, INFO_STRING"/Makefv [SpielerID/Name] [Rank]");
-    if(!IsPlayerConnected(playerid))return SendClientMessage(playerid, COLOR_RED, "Der Spieler ist nicht online. (Benutze /offmakefv)");
-    if(fvid >= 0 || fvid <= 2)
+    if(!IsPlayerConnected(pID))return SendClientMessage(playerid, COLOR_RED, "Der Spieler ist nicht online. (Benutze /offmakefv)");
+    if(fvid >= 0 && fvid <= 2)
     {
         new fvname[30];
         if(fvid == 0){ fvname="Normalen Spieler";}
@@ -155,7 +155,7 @@ CMD:makefv(playerid, params[])
         SpielerInfo[pID][sFV] = fvid;
         format(string, sizeof(string), "%s %s hat %s zum %s ernannt.", AdminName(playerid), SpielerInfo[playerid][sName], SpielerInfo[pID][sName], fvname);
         SendAdminMessage(COLOR_RED, string);
-        SaveAccount(playerid);
+        SaveAccount(pID);
     }
     return 1;
 }
@@ -165,17 +165,15 @@ CMD:offmakefv(playerid, params[]){
     if (SpielerInfo[playerid][sAdmin] < 4) return SendClientMessage(playerid, COLOR_WHITE, ERROR_ADMIN);
     if (sscanf(params, "s[24]i", pID, admid)) return SendClientMessage(playerid, COLOR_BLUE, INFO_STRING" /Offmakefv [Name] [0-2]");
     if (!sscanf(pID, "u", id) && IsPlayerConnected(id)) return SendClientMessage(playerid, COLOR_RED, "[FRAKTIONSVERWALTUNG] {FFFFFF}Der Spieler ist zurzeit online. Benutze /makefv.");
-    if(admid == 0 || admid == 1) {
-        new str[24];
-        format(str, sizeof(str), "%s", pID);
-        SetPVarString(playerid, "MAKEADMINNAME", str);
-        SetPVarInt(playerid, "MAKEADMINRANK", admid);
+    if(admid >= 0 && admid <= 2) {
         new query[256];
-        mysql_format(sqlHandle, query, sizeof(query), "UPDATE `Name` FROM `accounts` WHERE `Name` = '%s' LIMIT 1", pID);
-    	mysql_tquery(sqlHandle, query);
+        mysql_format(sqlHandle, query, sizeof(query), "UPDATE `accounts` SET `FV` = '%d' WHERE `Name` = '%e' LIMIT 1", admid, pID);
+        mysql_tquery(sqlHandle, query);
+        format(query, sizeof(query), "[FRAKTIONSVERWALTUNG] {FFFFFF}Der FV-Rang von %s wurde auf %d gesetzt.", pID, admid);
+        SendClientMessage(playerid, COLOR_SUPER, query);
         return 1;
     }
-    return SendClientMessage(playerid, COLOR_RED, "[FRAKTIONSVERWALTUNG] {FFFFFF}Der Rank muss zwischen 0 und 1 liegen.");
+    return SendClientMessage(playerid, COLOR_RED, "[FRAKTIONSVERWALTUNG] {FFFFFF}Der Rank muss zwischen 0 und 2 liegen.");
 }
 
 CMD:makeleader(playerid,params[])

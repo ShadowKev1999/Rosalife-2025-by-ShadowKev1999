@@ -4,7 +4,7 @@ stock SaveAmmunations()
 	for(new mf=1;mf<MAX_AMMUS;mf++)
     {
         if(AmmunationInfo[mf][amErstellt] == false)continue;
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `ammunation` SET `Besitzer`='%s', `Preis`='%d', `Armour`='%d', `Schlagring`='%d', `Messer`='%d' WHERE `ID`='%d'",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `ammunation` SET `Besitzer`='%e', `Preis`='%d', `Armour`='%d', `Schlagring`='%d', `Messer`='%d' WHERE `ID`='%d'",
 	    AmmunationInfo[mf][amBesitzer],AmmunationInfo[mf][amPreis],AmmunationInfo[mf][amArmour],AmmunationInfo[mf][amSchlagring],AmmunationInfo[mf][amMesser],mf);
 		mysql_tquery(sqlHandle, query);
 
@@ -19,7 +19,7 @@ stock SaveAmmunationById(mf) {
 	new query[364];
 	
 	if(AmmunationInfo[mf][amErstellt] == false) return 1;
-	mysql_format(sqlHandle, query,sizeof query,"UPDATE `ammunation` SET `Besitzer`='%s', `Preis`='%d', `Armour`='%d', `Schlagring`='%d', `Messer`='%d' WHERE `ID`='%d'",
+	mysql_format(sqlHandle, query,sizeof query,"UPDATE `ammunation` SET `Besitzer`='%e', `Preis`='%d', `Armour`='%d', `Schlagring`='%d', `Messer`='%d' WHERE `ID`='%d'",
 	AmmunationInfo[mf][amBesitzer],AmmunationInfo[mf][amPreis],AmmunationInfo[mf][amArmour],AmmunationInfo[mf][amSchlagring],AmmunationInfo[mf][amMesser],mf);
 	mysql_tquery(sqlHandle, query);
 
@@ -33,6 +33,7 @@ stock AnAmmunation(playerid)
 {
 	for(new ts = 1;ts<MAX_AMMUS;ts++)
     {
+		if(AmmunationInfo[ts][amErstellt] == false)continue;
 		if(IsPlayerInRangeOfPoint(playerid, 3.0, AmmunationInfo[ts][amPos_X], AmmunationInfo[ts][amPos_Y], AmmunationInfo[ts][amPos_Z]))
 		{
  	    	return 1;
@@ -45,6 +46,7 @@ stock GetNearAmmunationID(playerid)
 {
 	for(new ts = 1;ts<MAX_AMMUS;ts++)
     {
+		if(AmmunationInfo[ts][amErstellt] == false)continue;
 		if(IsPlayerInRangeOfPoint(playerid, 3.0, AmmunationInfo[ts][amPos_X], AmmunationInfo[ts][amPos_Y], AmmunationInfo[ts][amPos_Z]))return ts;
 	}
 	return -1;
@@ -52,11 +54,16 @@ stock GetNearAmmunationID(playerid)
 
 forward onLoadAmmunations();
 public onLoadAmmunations() {
-	new rows, an = 1, Text[224];
+	new rows, geladen, an = 1, Text[224];
 	cache_get_row_count(rows);
 	if(rows) {
 		for(new i = 0; i < rows; i++) {
 			cache_get_value_name_int(i, "ID", an);
+			if(an < 1 || an >= MAX_AMMUS)
+			{
+				printf("Ammunation mit ID %d wurde uebersprungen (hoechste erlaubte ID: %d).", an, MAX_AMMUS-1);
+				continue;
+			}
 			cache_get_value_name(i, "Besitzer",AmmunationInfo[an][amBesitzer]);
 			cache_get_value_name_int(i, "Preis", AmmunationInfo[an][amPreis]);
 			cache_get_value_name_int(i, "Kasse", AmmunationInfo[an][amKasse]); 
@@ -85,6 +92,7 @@ public onLoadAmmunations() {
 			}
 			AmmunationInfo[an][amText] = CreateDynamic3DTextLabel(Text, COLOR_WHITE, AmmunationInfo[an][amPos_X], AmmunationInfo[an][amPos_Y], AmmunationInfo[an][amPos_Z], 10.0);
 			AmmunationInfo[an][amErstellt] = true;
+			geladen++;
 
 			if(AmmunationInfo[an][amErstellt] == true)
 			{
@@ -92,7 +100,7 @@ public onLoadAmmunations() {
 			}
 		}
 	}
-	printf("Es wurden %d Ammunations erfolgreich geladen und erstellt.", rows);
+	printf("Es wurden %d Ammunations erfolgreich geladen und erstellt.", geladen);
 	return 1;
 }
 

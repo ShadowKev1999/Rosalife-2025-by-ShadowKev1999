@@ -25,7 +25,7 @@ public onCheckGroupNumberplate(playerid, const inputtext[]) {
 
         format(query, 144, "Du hast die Gruppe %s erfolgreich gegründet.", GruppenName);
         SendClientMessage(playerid,COLOR_SUPER,query);
-        mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `gruppen` (`ID`, `Name`, `Kennzeichen`, `Kasse`) VALUES ('%d', '%s', '%s', '200000')", mf, GruppenName, inputtext);
+        mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `gruppen` (`ID`, `Name`, `Kennzeichen`, `Kasse`) VALUES ('%d', '%e', '%e', '200000')", mf, GruppenName, inputtext);
         mysql_tquery(sqlHandle, query);
 
         mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `grangnamen` (`gid`) VALUES ('%d')", mf);

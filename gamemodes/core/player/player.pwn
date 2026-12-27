@@ -5,11 +5,11 @@ stock CreateAccount(playerid, pass[])
     getdate(Year, Month, Day);
 	if(Day < 10){format(DaTum,sizeof(DaTum),"0%d.%02d.%02d",Day, Month, Year);}
 	else if(Day > 9){format(DaTum,sizeof(DaTum),"%d.%02d.%02d",Day, Month, Year);}
- 	mysql_format(sqlHandle, query, sizeof(query), "DELETE FROM `accounts` WHERE `Name` = '%s'", Name);
+ 	mysql_format(sqlHandle, query, sizeof(query), "DELETE FROM `accounts` WHERE `Name` = '%e'", Name);
 	mysql_tquery(sqlHandle, query);
-    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accounts` (`Name`, `Passwort`, `Registerdatum`, `IP-Adresse`) VALUES ('%s', '%s', '%s', '%s')", Name, pass, DaTum, SpielerInfo[playerid][sIPAdresse]);
+    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accounts` (`Name`, `Passwort`, `Registerdatum`, `IP-Adresse`) VALUES ('%e', '%e', '%e', '%e')", Name, pass, DaTum, SpielerInfo[playerid][sIPAdresse]);
     mysql_tquery(sqlHandle, query, "onPlayerAccountCreated", "i", playerid);
-	mysql_format(sqlHandle, query,sizeof(query),"UPDATE `accounts` SET `Connected` = NOW(), `Kampfstyle` = '1' WHERE `Name` = '%s'",Name);
+	mysql_format(sqlHandle, query,sizeof(query),"UPDATE `accounts` SET `Connected` = NOW(), `Kampfstyle` = '1' WHERE `Name` = '%e'",Name);
 	mysql_tquery(sqlHandle, query);
 	SetPlayerScore(playerid,1);
 	SpielerInfo[playerid][sEXPNeeded] = 400;
@@ -188,7 +188,7 @@ stock ResetPlayerMoneyEx(playerid)
 {
 	if(!IsPlayerConnectedEx(playerid))return 1;
 	AnticheatInfo[playerid][sBargeld] = 0;
-	setMoneyDraw(playerid, 0;
+	setMoneyDraw(playerid, 0);
 	return ResetPlayerMoney(playerid);
 }
 
@@ -326,7 +326,7 @@ stock SaveAccount(playerid)
 
 		GetPlayerPos(playerid,SpielerInfo[playerid][sPosX],SpielerInfo[playerid][sPosY],SpielerInfo[playerid][sPosZ]);
 		GetPlayerFacingAngle(playerid,SpielerInfo[playerid][sPosA]);
-		mysql_format(sqlHandle, query1,sizeof(query1),"UPDATE `accounts` SET `Connected` = NOW(), `Datum` = '%s', `Uhrzeit` = '%s' WHERE `Name` = '%s'",datum,uhrzeit,SpielerInfo[playerid][sName]);
+		mysql_format(sqlHandle, query1,sizeof(query1),"UPDATE `accounts` SET `Connected` = NOW(), `Datum` = '%e', `Uhrzeit` = '%e' WHERE `Name` = '%e'",datum,uhrzeit,SpielerInfo[playerid][sName]);
 		mysql_tquery(sqlHandle, query1);
 
 
@@ -403,7 +403,7 @@ stock SaveAccount(playerid)
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
 
-		mysql_format(sqlHandle, query,sizeof query,"`Wanteds`='%d', `Knastzeit`='%d', `Zelle`='%d', `EXP`='%d', `Verwarnungen`='%d', `Mutezeit`='%d', `WerbungSperre`='%d', `Badword`='%d', `IP-Adresse`='%s', `Bargeld`='%d', `Perso`='%d', `Stadtplan`='%d' WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"`Wanteds`='%d', `Knastzeit`='%d', `Zelle`='%d', `EXP`='%d', `Verwarnungen`='%d', `Mutezeit`='%d', `WerbungSperre`='%d', `Badword`='%d', `IP-Adresse`='%e', `Bargeld`='%d', `Perso`='%d', `Stadtplan`='%d' WHERE `Name`='%e'",
 	    GetPlayerWantedLevelEx(playerid),SpielerInfo[playerid][sKnast],SpielerInfo[playerid][sZelle],SpielerInfo[playerid][sEXP],SpielerInfo[playerid][sWarns],
 		SpielerInfo[playerid][sMuted],SpielerInfo[playerid][sADSperre],SpielerInfo[playerid][sBadword],SpielerInfo[playerid][sIPAdresse],GetPlayerMoneyEx(playerid),SpielerInfo[playerid][sPerso],SpielerInfo[playerid][sStadtplan],SpielerInfo[playerid][sName]);
 		strcat(stringzusammen,query);
@@ -418,7 +418,7 @@ stock SaveAccount(playerid)
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
 
-		mysql_format(sqlHandle, query,sizeof query,"`Krankenhaus`='%d', `Wiederbeleben`='%d', `Tot_X`='%f', `Tot_Y`='%f', `Tot_Z`='%f', `Tot_Int`='%d', `Tot_World`='%d', `Paket`='%d', `Ammunation`='%d', `Store`='%d', `Haus`='%d', `Gruppenhaus`='%d', `Mieter`='%d', `PayDay`='%d', `Navi`='%d' WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"`Krankenhaus`='%d', `Wiederbeleben`='%d', `Tot_X`='%f', `Tot_Y`='%f', `Tot_Z`='%f', `Tot_Int`='%d', `Tot_World`='%d', `Paket`='%d', `Ammunation`='%d', `Store`='%d', `Haus`='%d', `Gruppenhaus`='%d', `Mieter`='%d', `PayDay`='%d', `Navi`='%d' WHERE `Name`='%e'",
 		SpielerInfo[playerid][sKrankenhaus],SpielerInfo[playerid][sWiederbeleben],Tot_X[playerid],Tot_Y[playerid],Tot_Z[playerid],Tot_Int[playerid],Tot_World[playerid],SpielerInfo[playerid][sPaket],
 		SpielerInfo[playerid][sAmmunation],SpielerInfo[playerid][sStore],SpielerInfo[playerid][sHaus],SpielerInfo[playerid][sGHaus],SpielerInfo[playerid][sMieter],SpielerInfo[playerid][sPayDay],SpielerInfo[playerid][sNavi],SpielerInfo[playerid][sName]);
 		strcat(stringzusammen,query);
@@ -433,7 +433,7 @@ stock SaveAccount(playerid)
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
 
-		mysql_format(sqlHandle, query,sizeof query,"`icpNachrichten`='%d', `icpHitsound`='%d', `icpOChat`='%d', `icpCamera`='%d', `icpHandy`='%d', `icpBlinker`='%d', `stvoAutoschein`='%d', `stvoMotorradschein`='%d', `stvoFlugschein`='%d', `stvoTruckschein`='%d', `stvoBootschein`='%d', `TicketsBearbeitet`='%d', `PayDayGeld`='%d' WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"`icpNachrichten`='%d', `icpHitsound`='%d', `icpOChat`='%d', `icpCamera`='%d', `icpHandy`='%d', `icpBlinker`='%d', `stvoAutoschein`='%d', `stvoMotorradschein`='%d', `stvoFlugschein`='%d', `stvoTruckschein`='%d', `stvoBootschein`='%d', `TicketsBearbeitet`='%d', `PayDayGeld`='%d' WHERE `Name`='%e'",
 		SpielerInfo[playerid][icpNachrichten],SpielerInfo[playerid][icpHitsound],SpielerInfo[playerid][icpOChat],SpielerInfo[playerid][icpCamera],SpielerInfo[playerid][icpHandy],SpielerInfo[playerid][icpBlinker],SpielerInfo[playerid][stvoCarLic],SpielerInfo[playerid][stvoBikeLic],SpielerInfo[playerid][stvoFlugLic],SpielerInfo[playerid][stvoTruckLic],SpielerInfo[playerid][stvoBootLic],
 		SpielerInfo[playerid][sTicketsBearbeitet],SpielerInfo[playerid][sPayDayGeld],SpielerInfo[playerid][sName]);
 		strcat(stringzusammen,query);
@@ -448,7 +448,7 @@ stock SaveAccount(playerid)
 		strcat(stringzusammen,query);
 		strdel(query,0,sizeof(query));
 
-		mysql_format(sqlHandle, query,sizeof query,"`Gruppe`='%d', `GLeader`='%d', `GRank`='%d', `VIP`='%d', `Garage`='%d', `GMieter`='%d', `Materialien`='%d', `Kurrier`='%d', `Bombe`='%d', `Pfandflaschen`='%d', `Beutel`='%d', `Kampfstyle`='%d', `Helm`='%d', `Kicks`='%d', `Timebans`='%d', `Prisons`='%d', `Feuerzeug`='%d', `Bombe`='%d', `Obstkorb`='%d', `Orangen`='%d' WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"`Gruppe`='%d', `GLeader`='%d', `GRank`='%d', `VIP`='%d', `Garage`='%d', `GMieter`='%d', `Materialien`='%d', `Kurrier`='%d', `Bombe`='%d', `Pfandflaschen`='%d', `Beutel`='%d', `Kampfstyle`='%d', `Helm`='%d', `Kicks`='%d', `Timebans`='%d', `Prisons`='%d', `Feuerzeug`='%d', `Bombe`='%d', `Obstkorb`='%d', `Orangen`='%d' WHERE `Name`='%e'",
 		SpielerInfo[playerid][sGruppe],SpielerInfo[playerid][sGLeader],SpielerInfo[playerid][sGRank],SpielerInfo[playerid][sVIP],SpielerInfo[playerid][sGarage],
 		SpielerInfo[playerid][sGMieter],SpielerInfo[playerid][sMaterialien],SpielerInfo[playerid][sKurrier],SpielerInfo[playerid][sBombe],SpielerInfo[playerid][sPfandflaschen],SpielerInfo[playerid][sBeutel],SpielerInfo[playerid][sKampfstyle],
 		SpielerInfo[playerid][sHelm],SpielerInfo[playerid][sKicks],SpielerInfo[playerid][sTimebans],SpielerInfo[playerid][sPrisons],SpielerInfo[playerid][sFeuerzeug],SpielerInfo[playerid][sBombe],SpielerInfo[playerid][sObstkorb],SpielerInfo[playerid][sOrangen],SpielerInfo[playerid][sName]);
@@ -458,7 +458,7 @@ stock SaveAccount(playerid)
 		strdel(query,0,sizeof(query));
 		strdel(stringzusammen,0,sizeof(stringzusammen));
 
-		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `PrisonCP`='%d', `Prison`='%d', `Tagesbelohnung`='%d', `LastTagesbelohnung`='%d', `Mission1`='%d', `Mission2`='%d', `Mission3`='%d', `Mission4`='%d', `Mission5`='%d', `Mission6`='%d', `Kongress`='%d', `Senator`='%d', `Kanister`='%d', `PayBackCard`='%d', `PayBackPunkte`='%d', `ZweitKey`='%d', `LegBroken`='%d' WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `PrisonCP`='%d', `Prison`='%d', `Tagesbelohnung`='%d', `LastTagesbelohnung`='%d', `Mission1`='%d', `Mission2`='%d', `Mission3`='%d', `Mission4`='%d', `Mission5`='%d', `Mission6`='%d', `Kongress`='%d', `Senator`='%d', `Kanister`='%d', `PayBackCard`='%d', `PayBackPunkte`='%d', `ZweitKey`='%d', `LegBroken`='%d' WHERE `Name`='%e'",
 		SpielerInfo[playerid][sPrisonCP],SpielerInfo[playerid][sPrison],SpielerInfo[playerid][sTagesbelohnung],SpielerInfo[playerid][sLastTagesbelohnung],SpielerInfo[playerid][sMissionSolved][1],SpielerInfo[playerid][sMissionSolved][2],
 		SpielerInfo[playerid][sMissionSolved][3],SpielerInfo[playerid][sMissionSolved][4],SpielerInfo[playerid][sMissionSolved][5],SpielerInfo[playerid][sMissionSolved][6],SpielerInfo[playerid][sKongress],SpielerInfo[playerid][sSenator],SpielerInfo[playerid][sKanister],SpielerInfo[playerid][sPayBackCard],SpielerInfo[playerid][sPayBackPunkte],SpielerInfo[playerid][sZweitKey],SpielerInfo[playerid][sLegBroken],SpielerInfo[playerid][sName]);
 		strcat(stringzusammen,query);
@@ -467,7 +467,7 @@ stock SaveAccount(playerid)
 		strdel(query,0,sizeof(query));
 		strdel(stringzusammen,0,sizeof(stringzusammen));
 
-		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `VictimBrille`='%d', `VictimBrilleF`='%d', `VictimCap`='%d', `VictimCapF`='%d', `VictimBandana`='%d', `VictimBandanaF`='%d', `PDSwat`='%d', `BankAngelegt`='%d', `BankAngelegtMoney`='%d', `ICPCarlock`='%d', `ICPFlock`='%d', `ICPMotor`='%d', `ICPLicht`='%d' WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `VictimBrille`='%d', `VictimBrilleF`='%d', `VictimCap`='%d', `VictimCapF`='%d', `VictimBandana`='%d', `VictimBandanaF`='%d', `PDSwat`='%d', `BankAngelegt`='%d', `BankAngelegtMoney`='%d', `ICPCarlock`='%d', `ICPFlock`='%d', `ICPMotor`='%d', `ICPLicht`='%d' WHERE `Name`='%e'",
 		SpielerInfo[playerid][sVictimBrille],SpielerInfo[playerid][sVictimBrilleF],SpielerInfo[playerid][sVictimCap],SpielerInfo[playerid][sVictimCapF],SpielerInfo[playerid][sVictimBandana],SpielerInfo[playerid][sVictimBandanaF],SpielerInfo[playerid][sPDSwat],SpielerInfo[playerid][sBankAngelegt],SpielerInfo[playerid][sBankAngelegtMoney],
 		SpielerInfo[playerid][sICPTasteCarlock],SpielerInfo[playerid][sICPTasteFlock],SpielerInfo[playerid][sICPTasteMotor],SpielerInfo[playerid][sICPTasteLicht],SpielerInfo[playerid][sName]);
 		strcat(stringzusammen,query);
@@ -477,7 +477,7 @@ stock SaveAccount(playerid)
 		strdel(stringzusammen,0,sizeof(stringzusammen));
 
 		//Achivements
-		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `AchivLeader`='%d', `AchivMillion`='%d', `AchivAuto`='%d', `AchivJobGehalt`='%d', `AchivFlugLic`='%d', `AchivPfand`='%d', `AchivVIP`='%d', `AchivPaintball`='%d', `AchivPerso`='%d', `FischGewicht`='%d', `PlayerObjects` = %d WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `AchivLeader`='%d', `AchivMillion`='%d', `AchivAuto`='%d', `AchivJobGehalt`='%d', `AchivFlugLic`='%d', `AchivPfand`='%d', `AchivVIP`='%d', `AchivPaintball`='%d', `AchivPerso`='%d', `FischGewicht`='%d', `PlayerObjects` = %d WHERE `Name`='%e'",
 		SpielerInfo[playerid][sAchivLeader],SpielerInfo[playerid][sAchivMillion],SpielerInfo[playerid][sAchivAuto],SpielerInfo[playerid][sAchivJobGehalt],SpielerInfo[playerid][sAchivFlugLic],SpielerInfo[playerid][sAchivPfand],SpielerInfo[playerid][sAchivVIP],SpielerInfo[playerid][sAchivPB],SpielerInfo[playerid][sAchivPerso],SpielerInfo[playerid][sFischGewicht],SpielerInfo[playerid][sPlayerObjects], SpielerInfo[playerid][sName]);
 		strcat(stringzusammen,query);
 		mysql_tquery(sqlHandle, stringzusammen);
@@ -485,7 +485,7 @@ stock SaveAccount(playerid)
 		strdel(query,0,sizeof(query));
 		strdel(stringzusammen,0,sizeof(stringzusammen));
 
-		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `healthInsurance`='%d', `healthInsuranceTime`='%d' WHERE `Name`='%s'",
+		mysql_format(sqlHandle, query,sizeof query,"UPDATE `accounts` SET `healthInsurance`='%d', `healthInsuranceTime`='%d' WHERE `Name`='%e'",
 		SpielerInfo[playerid][sHealthInsurance], SpielerInfo[playerid][sHealthInsuranceTime], SpielerInfo[playerid][sName]);
 		strcat(stringzusammen,query);
 		mysql_tquery(sqlHandle, stringzusammen);
@@ -509,13 +509,13 @@ stock LoadAccount(playerid)
   		SetPVarInt(playerid,"NoPAYBACK",1);
 	    new string[1024], pname[24];
 	    GetPlayerName(playerid, pname, sizeof(pname));
-		mysql_format(sqlHandle, string,sizeof(string),"UPDATE `accounts` SET `Online`='1' WHERE `Name`='%s'", pname);
+		mysql_format(sqlHandle, string,sizeof(string),"UPDATE `accounts` SET `Online`='1' WHERE `Name`='%e'", pname);
 		mysql_tquery(sqlHandle, string);
 
-		mysql_format(sqlHandle, string, sizeof(string), "UPDATE `accounts` SET `Connected` = NOW() WHERE `Name` = '%s'", pname);
+		mysql_format(sqlHandle, string, sizeof(string), "UPDATE `accounts` SET `Connected` = NOW() WHERE `Name` = '%e'", pname);
 		mysql_tquery(sqlHandle, string);
 
-	    mysql_format(sqlHandle, string, sizeof(string),"SELECT * FROM `accounts` WHERE `Name` = '%s'", pname);
+	    mysql_format(sqlHandle, string, sizeof(string),"SELECT * FROM `accounts` WHERE `Name` = '%e'", pname);
 	    mysql_tquery(sqlHandle, string, "onLoadAccount", "i", playerid);
 	}
 	return 1;

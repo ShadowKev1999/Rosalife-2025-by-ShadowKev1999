@@ -356,7 +356,7 @@ stock DynamicRobberyDialog(playerid, dialogid, response, const inputtext[])
 
             new query[256];
             mysql_format(sqlHandle, query, sizeof(query),
-            "INSERT INTO `robberies` (id, name, posx, posy, posz, interiorid, virtualworld, amount, requiredtime, safetimer) VALUES (%d, '%s', %f, %f, %f, %d, %d, %d, %d, %d)",
+            "INSERT INTO `robberies` (id, name, posx, posy, posz, interiorid, virtualworld, amount, requiredtime, safetimer) VALUES (%d, '%e', %f, %f, %f, %d, %d, %d, %d, %d)",
             id, RobberyData[id][rName], x, y, z, intid, vwid, RobberyData[id][Amount], RobberyData[id][ReqTime], RobberyData[id][SafeTime]);
             mysql_tquery(sqlHandle, query);    
         
@@ -486,7 +486,7 @@ public Robbery(playerid, id)
                     GivePlayerMoneyEx(playerid, floatround(PlayerRobberyData[playerid][MoneyStolen] * 0.15));
                     
                     new query[128];
-                    mysql_format(sqlHandle, query, sizeof(query), "UPDATE `robberies` SET `recamount` = %d, `recby` = '%s' WHERE `id` = %d",
+                    mysql_format(sqlHandle, query, sizeof(query), "UPDATE `robberies` SET `recamount` = %d, `recby` = '%e' WHERE `id` = %d",
                     RobberyData[id][RecordAmount], RobberyData[id][RecordBy], id);
                     mysql_tquery(sqlHandle, query);
                 }

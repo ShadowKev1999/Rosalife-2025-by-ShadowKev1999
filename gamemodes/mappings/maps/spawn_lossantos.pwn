@@ -1,6 +1,6 @@
 NoobSpawn_LosSantos_Init() {
     //Noobspawn von Mr.M.
- 	static /*noob_Object[227],*/ noob_Actor[4];
+ 	static /*noob_Object[227],*/ noob_Actor[2];
 	/*noob_Object[0] = CreateObjectEx(18981, 832.7542, -1722.2347, 12.0500, 0.0000, 90.0000, 0.0000, .Kommentar = "Noobspawn LS"); //Concrete1mx25mx25m
 	SetObjectMaterialEx(noob_Object[0], 0, 4829, "airport_las", "Grass_128HV", 0x00000000);
 	noob_Object[1] = CreateObjectEx(18762, 852.6339, -1759.1695, 13.0207, 0.0000, 0.0000, 0.0000, .Kommentar = "Noobspawn LS"); //Concrete1mx1mx5m
@@ -421,11 +421,12 @@ NoobSpawn_LosSantos_Init() {
 	SetObjectMaterialEx(noob_Object[225], 0, -1, "none", "none", 0xFF000000);
 	noob_Object[226] = CreateObjectEx(19089, 845.6705, -1725.5936, 16.4498, 0.0000, 90.0000, 90.0000, .Kommentar = "Noobspawn LS"); //Rope3
 	SetObjectMaterialEx(noob_Object[226], 0, -1, "none", "none", 0xFF000000);*/
-	noob_Actor[0] = CreateActor(20, 832.3812, -1750.7093, 13.3781, -90.1996); //Rich Guy (Madd Dogg'
-	noob_Actor[1] = CreateActor(209, 845.3703, -1745.1035, 13.5500, 124.2995); //Oriental Noodle stan
-	noob_Actor[2] = CreateActor(1, 844.7000, -1728.6965, 13.7496, 87.6996); //The Truth
-	ApplyActorAnimation(noob_Actor[2], "PED", "SEAT_IDLE", 4.0998, true, false, false, true, 1);
-	noob_Actor[3] = CreateActor(11, 831.6901, -1728.0538, 13.5698, 178.8999); //Casino croupier
+	//Rollerverleih und Hotdogstand am Bahnhof Los Santos
+	CreateDynamicObject(3861, 1763.0, -1902.0, 13.73, 0.0, 0.0, 90.0); //Rollerverleih Stand
+	CreateDynamicObject(1340, 1763.65, -1888.0, 13.66, 0.0, 0.0, 355.2); //Hotdogwagen
+	noob_Actor[0] = CreateActor(20, 1762.64, -1902.06, 13.55, 270.0); //Rollerverleih
+	noob_Actor[1] = CreateActor(209, 1762.5, -1888.0, 13.55, 270.0); //Hotdogverkaeufer
+	//Die Figuren am alten Spawn erstellt filterscript/samplife-mapps
 	/*noob_Actor[0] = CreateActor(20, 832.3812, -1750.7093, 13.3781, -90.1996, .Kommentar = "Noobspawn LS"); //Rich Guy (Madd Dogg'
 	noob_Actor[1] = CreateActor(209, 845.3703, -1745.1035, 13.5500, 124.2997, .Kommentar = "Noobspawn LS"); //Oriental Noodle stan
 	noob_Actor[2] = CreateActor(1, 844.7000, -1728.6965, 13.7497, 87.6998, .Kommentar = "Noobspawn LS"); //The Truth

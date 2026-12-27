@@ -4,7 +4,7 @@ stock SaveGarage()
 	for(new mf=1;mf<MAX_GARAGEN;mf++)
     {
         if(GaragenInfo[mf][giErstellt] == false)continue;
-   		mysql_format(sqlHandle, query,sizeof(query),"UPDATE `garagen` SET `Besitzer`='%s', `Preis`='%d', `Ort`='%d', `Locked`='%d', `Mietbar`='%d', `Miete`='%d', `Fahrzeug1`='%d', `Fahrzeug2`='%d', `Fahrzeug3`='%d' WHERE `ID`='%d'",
+   		mysql_format(sqlHandle, query,sizeof(query),"UPDATE `garagen` SET `Besitzer`='%e', `Preis`='%d', `Ort`='%d', `Locked`='%d', `Mietbar`='%d', `Miete`='%d', `Fahrzeug1`='%d', `Fahrzeug2`='%d', `Fahrzeug3`='%d' WHERE `ID`='%d'",
 	    GaragenInfo[mf][giBesitzer],GaragenInfo[mf][giPreis],GaragenInfo[mf][giOrt],GaragenInfo[mf][giLocked],GaragenInfo[mf][giMietbar],GaragenInfo[mf][giMiete],GaragenInfo[mf][giFahrzeug][0],GaragenInfo[mf][giFahrzeug][1],GaragenInfo[mf][giFahrzeug][2],mf);
 		mysql_tquery(sqlHandle, query);
 

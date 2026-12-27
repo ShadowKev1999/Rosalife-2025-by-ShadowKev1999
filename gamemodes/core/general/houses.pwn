@@ -4,7 +4,7 @@ stock SaveHauser()
 	for(new mf=1;mf<MAX_HAUSER;mf++)
     {
         if(HausInfo[mf][hsErstellt] == false)continue;
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `hauser` SET `Besitzer`='%s', `Preis`='%d', `Ort`='%d', `Typ`='%d', `Interior`='%d', `Locked`='%d', `Mietbar`='%d', `Miete`='%d', `Health`='%d' WHERE `ID`='%d'",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `hauser` SET `Besitzer`='%e', `Preis`='%d', `Ort`='%d', `Typ`='%d', `Interior`='%d', `Locked`='%d', `Mietbar`='%d', `Miete`='%d', `Health`='%d' WHERE `ID`='%d'",
 	    HausInfo[mf][hsBesitzer],HausInfo[mf][hsPreis],HausInfo[mf][hsOrt],HausInfo[mf][hsTyp],HausInfo[mf][hsInterior],HausInfo[mf][hsLocked],HausInfo[mf][hsMietbar],HausInfo[mf][hsMiete],HausInfo[mf][hsHealth],mf);
 		mysql_tquery(sqlHandle, query);
 	}
@@ -14,7 +14,7 @@ stock SaveHauser()
 stock SaveHouseById(mf) {
 	new query[364];
 	if(HausInfo[mf][hsErstellt] == false) return 1;
-	mysql_format(sqlHandle, query,sizeof query,"UPDATE `hauser` SET `Besitzer`='%s', `Preis`='%d', `Ort`='%d', `Typ`='%d', `Interior`='%d', `Locked`='%d', `Mietbar`='%d', `Miete`='%d', `Health`='%d' WHERE `ID`='%d'",
+	mysql_format(sqlHandle, query,sizeof query,"UPDATE `hauser` SET `Besitzer`='%e', `Preis`='%d', `Ort`='%d', `Typ`='%d', `Interior`='%d', `Locked`='%d', `Mietbar`='%d', `Miete`='%d', `Health`='%d' WHERE `ID`='%d'",
 	HausInfo[mf][hsBesitzer],HausInfo[mf][hsPreis],HausInfo[mf][hsOrt],HausInfo[mf][hsTyp],HausInfo[mf][hsInterior],HausInfo[mf][hsLocked],HausInfo[mf][hsMietbar],HausInfo[mf][hsMiete],HausInfo[mf][hsHealth],mf);
 	mysql_tquery(sqlHandle, query);
 	return 1;

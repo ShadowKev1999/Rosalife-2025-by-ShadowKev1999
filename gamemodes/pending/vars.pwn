@@ -21,7 +21,7 @@ new SkinordnungRussia = mS_INVALID_LISTID;
 new SkinsBoy = mS_INVALID_LISTID;
 new SkinsGirl = mS_INVALID_LISTID;
 
-new DrogenTimer[MAX_PLAYERS];
+
 
 //Admins
 new gPlayerLogged[MAX_PLAYERS];

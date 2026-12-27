@@ -71,7 +71,7 @@ enum E_ROULETTE_DATA
 	E_OBJECT, 					E_SPINNER_OBJECT, 				E_SPINNING_TIMER,
 	bool: E_NO_MORE_BETS,		E_WORLD,						E_ACTOR,
 
-	E_MAX_BET,
+	E_MAX_BET,					E_MIN_BET,
 
 	Float: E_X, 				Float: E_Y, 					Float: E_Z,
 	Float: E_ROTATION
@@ -196,7 +196,7 @@ Roulette_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 					return SendClientMessage( playerid, COLOR_RED, "Du hast nicht genügend Geld, um Roulette zu spielen." );
 
 				// deduct money
-				GivePlayerMoneyEx( playerid, -totalBet );
+				Casino_TakeMoney( playerid, totalBet );
 
 				// lock the player in
 				p_rouletteBetLocked{ playerid } = true;
@@ -236,10 +236,10 @@ Roulette_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 			// decrease bet
 			if ( PRESSED( KEY_WALK ) )
 			{
-				if ( ( p_rouletteBetValue[ playerid ] /= 2 ) < 1000 )
-					p_rouletteBetValue[ playerid ] = 1000;
+				if ( ( p_rouletteBetValue[ playerid ] /= 2 ) < g_rouletteTableData[ rouletteid ] [ E_MIN_BET ] )
+					p_rouletteBetValue[ playerid ] = g_rouletteTableData[ rouletteid ] [ E_MIN_BET ];
 
-				SendServerMessage( playerid, "Du hast %s gesetzt, Spiel verantwortungsbewusst!", cash_format( p_rouletteBetValue[ playerid ] ) );
+				SendServerMessage( playerid, "Ein Chip ist jetzt %s wert. Spiel verantwortungsbewusst!", cash_format( p_rouletteBetValue[ playerid ] ) );
 			}
 
 			// increase bet
@@ -248,7 +248,7 @@ Roulette_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 				if ( ( p_rouletteBetValue[ playerid ] *= 2 ) > g_rouletteTableData[ rouletteid ] [ E_MAX_BET ] )
 					p_rouletteBetValue[ playerid ] = g_rouletteTableData[ rouletteid ] [ E_MAX_BET ];
 
-				SendServerMessage( playerid, "Du hast %s gesetzt, Spiel verantwortungsbewusst!", cash_format( p_rouletteBetValue[ playerid ] ) );
+				SendServerMessage( playerid, "Ein Chip ist jetzt %s wert. Spiel verantwortungsbewusst!", cash_format( p_rouletteBetValue[ playerid ] ) );
 			}
 
 			// Cancel Bets
@@ -284,7 +284,7 @@ Roulette_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 						totalBet = GetPlayerTotalRouletteBet( playerid );
 
 					// Check if the player has even money
-					if ( totalBet > GetPlayerMoneyEx( playerid ) ) {
+					if ( totalBet + p_rouletteBetValue[ playerid ] > GetPlayerMoneyEx( playerid ) ) {
 						return SendClientMessage( playerid, COLOR_RED, "Du hast nicht genügend Geld!" );
 					}
 
@@ -357,7 +357,10 @@ Roulette_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 			if ( p_RouletteTable[ playerid ] != -1 )
 				return RemovePlayerFromRoulette( playerid );
 
-			foreach(new id : roulettetables) if ( GetPlayerVirtualWorld( playerid ) == g_rouletteTableData[ id ] [ E_WORLD ] )
+			// den naechsten Tisch nehmen
+			new id = GetClosestRouletteTable( playerid );
+
+			if ( id != -1 )
 			{
 				if ( IsPlayerInRangeOfPoint( playerid, 3.1, g_rouletteTableData[ id ] [ E_X ], g_rouletteTableData[ id ] [ E_Y ], g_rouletteTableData[ id ] [ E_Z ] ) ) {
 
@@ -390,9 +393,9 @@ Roulette_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 					p_RouletteMarker[ playerid ] = CreateDynamicObject( 2992, X + offsetX, Y + offsetY, Z - 0.17, 0.00000, 0.00000, 0.0, .worldid = g_rouletteTableData[ id ] [ E_WORLD ], .playerid = playerid, .priority = 9999, .drawdistance = 10.0, .streamdistance = 12.0 );
 
 					// starting bet
-					p_rouletteBetValue[ playerid ] = 1000;
+					p_rouletteBetValue[ playerid ] = g_rouletteTableData[ id ] [ E_MIN_BET ];
 					g_rouletteChipColor[ playerid ] = makeColor( RandomEx( 128, 255 ), RandomEx( 128, 255 ), RandomEx( 128, 255 ), 0xFF );
-					SendServerMessage( playerid, "Dein Startbudget ist $1,000 für diesen Tisch. {%06x}Das ist unsere Chip-Farbe.", g_rouletteChipColor[ playerid ] >>> 8 );
+					SendServerMessage( playerid, "Ein Chip ist an diesem Tisch %s wert. {%06x}Das ist deine Chip-Farbe.", cash_format( p_rouletteBetValue[ playerid ] ), g_rouletteChipColor[ playerid ] >>> 8 );
 
 					ApplyAnimation( playerid, "DEALER", "DEALER_IDLE", 4.1, true, true, true, true, 0, SYNC_ALL );
 
@@ -413,7 +416,21 @@ Roulette_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 }
 
 /* ** Functions ** */
-stock CreateRouletteTable( Float: X, Float: Y, Float: Z, Float: Angle, world, maxbet = 100000 )
+stock GetClosestRouletteTable( playerid )
+{
+	new
+		closest = -1, Float: distance = FLOAT_INFINITY, Float: tmp, world = GetPlayerVirtualWorld( playerid );
+
+	foreach(new id : roulettetables) if ( world == g_rouletteTableData[ id ] [ E_WORLD ] )
+	{
+		tmp = GetDistanceFromPlayerSquared( playerid, g_rouletteTableData[ id ] [ E_X ], g_rouletteTableData[ id ] [ E_Y ], g_rouletteTableData[ id ] [ E_Z ] );
+		if ( tmp < distance )
+			distance = tmp, closest = id;
+	}
+	return closest;
+}
+
+stock CreateRouletteTable( Float: X, Float: Y, Float: Z, Float: Angle, world, maxbet = 100000, minbet = 1000 )
 {
 	new
 		id = Iter_Free(roulettetables);
@@ -426,6 +443,7 @@ stock CreateRouletteTable( Float: X, Float: Y, Float: Z, Float: Angle, world, ma
 		g_rouletteTableData[ id ] [ E_ROTATION ] = Angle;
 		g_rouletteTableData[ id ] [ E_WORLD ] = world;
 		g_rouletteTableData[ id ] [ E_MAX_BET ] = maxbet;
+		g_rouletteTableData[ id ] [ E_MIN_BET ] = minbet;
 
 		g_rouletteTableData[ id ] [ E_SPINNING_TIMER ] = -1;
 
@@ -434,7 +452,7 @@ stock CreateRouletteTable( Float: X, Float: Y, Float: Z, Float: Angle, world, ma
 		X += 1.365 * floatcos( Angle + 98.0, degrees );
 		Y += 1.365 * floatsin( Angle + 98.0, degrees );
 
-		CreateDynamic3DTextLabel( sprintf( "Drücke ENTER um Roulette zu spielen\n"COL_WHITE"%s Max.", cash_format( maxbet ) ), COLOR_GREY, X, Y, Z + 0.02, 15.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, .worldid = world, .testlos = 0 );
+		CreateDynamic3DTextLabel( sprintf( "Drücke ENTER um Roulette zu spielen\n"COL_WHITE"%s bis %s", cash_format( minbet ), cash_format( maxbet ) ), COLOR_GREY, X, Y, Z + 0.02, 15.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, .worldid = world, .testlos = 0 );
 
 		new Float: a_x = g_rouletteTableData[ id ] [ E_X ] + 1.4 * floatcos( Angle + 29.0, degrees );
 		new Float: a_y = g_rouletteTableData[ id ] [ E_Y ] + 1.4 * floatsin( Angle + 29.0, degrees );
@@ -515,7 +533,7 @@ stock GetPlayerTotalRouletteBet( playerid ) {
 	new
 		bet = 0;
 
-	for ( new chipid = 0; chipid < sizeof( g_rouletteChipValue[ ] ); chipid ++ ) if ( g_rouletteChipValue[ playerid ] [ chipid ] >= 100 ) {
+	for ( new chipid = 0; chipid < sizeof( g_rouletteChipValue[ ] ); chipid ++ ) if ( g_rouletteChipValue[ playerid ] [ chipid ] > 0 ) {
 		bet += g_rouletteChipValue[ playerid ] [ chipid ];
 	}
 	return bet;
@@ -523,8 +541,6 @@ stock GetPlayerTotalRouletteBet( playerid ) {
 
 public OnRouletteWheelStop( rouletteid, winner )
 {
-	new
-		globalWaged = 0, globalWon = 0;
 
 	// printf ( "OnRouletteWheelStop( %d, %d )", rouletteid, winner );
 	foreach(new playerid : Player) if ( p_RouletteTable[ playerid ] == rouletteid && p_rouletteBetLocked{ playerid } )
@@ -571,7 +587,7 @@ public OnRouletteWheelStop( rouletteid, winner )
 
 				// even
 				case 222: {
-					if ( winner % 2 == 0 )
+					if ( winner % 2 == 0 && winner != 0 )
 						won += winValue * 2;
 				}
 
@@ -632,9 +648,6 @@ public OnRouletteWheelStop( rouletteid, winner )
 				DestroyDynamic3DTextLabel( g_rouletteChipLabel[ playerid ] [ chipid ] ), g_rouletteChipLabel[ playerid ] [ chipid ] = Text3D: -1;
 			}
 
-			// track
-			globalWaged += waged;
-			globalWon += won;
 		}
 
 		// bet unlocked and paid
@@ -645,7 +658,7 @@ public OnRouletteWheelStop( rouletteid, winner )
 			profit = won - waged;
 
 		// inform users
-		if ( profit >= 10000 ) {
+		if ( profit >= CASINO_NEWS_MIN ) {
 			foreach ( new i : Player ) {
 				SendClientMessage( i, -1, ""COL_GREY"[CASINO]{FFFFFF} %s(%d) hat "COL_GOLD"%s"COL_WHITE" beim Roulette gewonnen.", ReturnPlayerName( playerid ), playerid, cash_format( profit ) );
 			}
@@ -654,11 +667,14 @@ public OnRouletteWheelStop( rouletteid, winner )
 		// gametext
 		if ( profit > 0 )  {
 		 	GameTextForPlayer( playerid, sprintf( "~n~~n~~g~%s gewonnen!", cash_format( profit ) ), 4000, 3 );
-			SendClientMessage( playerid, -1, ""COL_GREY"[ROULETTE]"COL_WHITE" Du hast %s gesetzt und erhälst %s! (Gewinner No %d)", cash_format( waged ), cash_format( profit ), winner );
+			SendClientMessage( playerid, -1, ""COL_GREY"[ROULETTE]"COL_WHITE" Du hast %s gesetzt und %s Gewinn gemacht! (Zahl: %d)", cash_format( waged ), cash_format( profit ), winner );
+		} else if ( profit == 0 ) {
+		 	GameTextForPlayer( playerid, "~n~~n~~y~Einsatz zurueck", 4000, 3 );
+			SendClientMessage( playerid, -1, ""COL_GREY"[ROULETTE]"COL_WHITE" Du hast %s gesetzt und genau deinen Einsatz zurück. (Zahl: %d)", cash_format( waged ), winner );
 		} else {
 			profit *= -1; // to improve the client message
 		 	GameTextForPlayer( playerid, "~n~~n~~r~Verloren!", 4000, 3 );
-			SendClientMessage( playerid, -1, ""COL_GREY"[ROULETTE]"COL_WHITE" Du hast %s gesetzt und verlierst %s! (Gewinner No %d)", cash_format( waged ), cash_format( profit ), winner );
+			SendClientMessage( playerid, -1, ""COL_GREY"[ROULETTE]"COL_WHITE" Du hast %s gesetzt und verlierst %s! (Zahl: %d)", cash_format( waged ), cash_format( profit ), winner );
 		}
 	}
 
@@ -823,6 +839,10 @@ public OnRouletteMarkerUpdate( playerid )
 stock RemovePlayerFromRoulette( playerid )
 {
 	if ( ! ( 0 <= playerid < MAX_PLAYERS ) )
+		return 0;
+
+	// wird bei jedem Tod und Disconnect aufgerufen, auch wenn der Spieler nie gespielt hat
+	if ( p_RouletteTable[ playerid ] == -1 )
 		return 0;
 
 	// remove chips

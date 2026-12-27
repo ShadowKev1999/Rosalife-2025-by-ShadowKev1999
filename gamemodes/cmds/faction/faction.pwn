@@ -266,7 +266,7 @@ CMD:fpark(playerid, params[])
 
 CMD:fcarsell(playerid, params[])
 {
-	new string[64], tmpcar = GetPlayerVehicleID(playerid);
+	new string[144], tmpcar = GetPlayerVehicleID(playerid);
  	if(SpielerInfo[playerid][sFraktion] == 0)return NichtBerechtigt
   	if(SpielerInfo[playerid][sRank] < 6)return NichtBerechtigt
    	if(!IsPlayerInAnyVehicle(playerid))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du sitzt in keinem Fahrzeug.");

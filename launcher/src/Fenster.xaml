@@ -1,0 +1,77 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rosalife Launcher" Width="880" Height="540" WindowStyle="None" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="#1D0D20" Foreground="#FBE9EE"
+        FontFamily="Segoe UI" FontSize="15" UseLayoutRounding="True">
+  <Window.Resources>
+    <Geometry x:Key="Palme">F1 M-7 0C-3-120 2-230 14-330l12 2C16-225 11-115 11 0z M20-330c-40-40-95-38-120 4 38-22 80-22 120-4zM20-330c-30-60-80-78-118-58 45 4 82 26 118 58zM20-330c0-60 32-98 76-96-34 22-56 52-76 96zM20-330c36-40 90-40 116 0-38-18-76-18-116 0zM20-330c40-10 82 14 92 60-26-32-56-50-92-60zM20-330c-40-2-74 26-78 70 20-34 44-56 78-70z </Geometry>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#FF8FB0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="2" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#4D2B50"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#FBE9EE"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="430"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+    <Viewbox Stretch="UniformToFill" VerticalAlignment="Bottom" ClipToBounds="True">
+      <Canvas Width="900" Height="1000" ClipToBounds="True">
+        <Path Data="M0 0h900v1000H0z"><Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#5B1A5E"/><GradientStop Offset=".45" Color="#D23A72"/><GradientStop Offset=".8" Color="#FF9A76"/></LinearGradientBrush></Path.Fill></Path>
+        <Ellipse Canvas.Left="370" Canvas.Top="410" Width="300" Height="300"><Ellipse.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#FFF0C2"/><GradientStop Offset="1" Color="#FF8F6B"/></LinearGradientBrush></Ellipse.Fill></Ellipse>
+        <Path Fill="#B83A72" Data="M0 640c120-70 210-90 330-40s190-50 300-60 190 40 270 20v240H0z"/>
+        <Path Fill="#7D2463" Data="M60 760V560h70v-60h50v260zM210 760V470l45-30 45 30v290zM330 760V600h80v160zM440 760V420h22v-70h10v70h38v340zM540 760V540h90v220zM650 760V480h60v-40h36v320zM770 760V590h90v170z"/>
+        <Path Fill="#FFC48A" Data="M75 610h9v14h-9zM75 645h9v14h-9zM75 680h9v14h-9zM75 715h9v14h-9zM100 610h9v14h-9zM100 645h9v14h-9zM100 680h9v14h-9zM100 715h9v14h-9zM225 610h9v14h-9zM225 645h9v14h-9zM225 680h9v14h-9zM225 715h9v14h-9zM250 610h9v14h-9zM250 645h9v14h-9zM250 680h9v14h-9zM250 715h9v14h-9zM275 610h9v14h-9zM275 645h9v14h-9zM275 680h9v14h-9zM275 715h9v14h-9zM455 610h9v14h-9zM455 645h9v14h-9zM455 680h9v14h-9zM455 715h9v14h-9zM485 610h9v14h-9zM485 645h9v14h-9zM485 680h9v14h-9zM485 715h9v14h-9zM560 610h9v14h-9zM560 645h9v14h-9zM560 680h9v14h-9zM560 715h9v14h-9zM585 610h9v14h-9zM585 645h9v14h-9zM585 680h9v14h-9zM585 715h9v14h-9zM610 610h9v14h-9zM610 645h9v14h-9zM610 680h9v14h-9zM610 715h9v14h-9zM665 610h9v14h-9zM665 645h9v14h-9zM665 680h9v14h-9zM665 715h9v14h-9zM695 610h9v14h-9zM695 645h9v14h-9zM695 680h9v14h-9zM695 715h9v14h-9zM720 610h9v14h-9zM720 645h9v14h-9zM720 680h9v14h-9zM720 715h9v14h-9zM790 610h9v14h-9zM790 645h9v14h-9zM790 680h9v14h-9zM790 715h9v14h-9zM820 610h9v14h-9zM820 645h9v14h-9zM820 680h9v14h-9zM820 715h9v14h-9z"/>
+        <Path Data="M0 755h900v245H0z"><Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#E2557C"/><GradientStop Offset="1" Color="#4C1650"/></LinearGradientBrush></Path.Fill></Path>
+        <Path Fill="#FFD9A0" Opacity=".75" Data="M430 780h180v6H430zM455 806h130v6H455zM410 836h200v7H410zM470 870h110v7H470zM440 908h150v8H440z"/>
+        <Path Fill="#2B0C33" Data="M0 930c150-50 330-40 460 0s300 40 440 0v70H0z"/>
+        <Path Fill="#2B0C33" Data="{StaticResource Palme}"><Path.RenderTransform><TransformGroup><ScaleTransform ScaleX="1.55" ScaleY="1.55"/><TranslateTransform X="130" Y="960"/></TransformGroup></Path.RenderTransform></Path>
+        <Path Fill="#2B0C33" Data="{StaticResource Palme}"><Path.RenderTransform><TransformGroup><ScaleTransform ScaleX="-1.2" ScaleY="1.2"/><TranslateTransform X="760" Y="965"/></TransformGroup></Path.RenderTransform></Path>
+        <Path Fill="#2B0C33" Data="{StaticResource Palme}"><Path.RenderTransform><TransformGroup><ScaleTransform ScaleX=".8" ScaleY=".8"/><TranslateTransform X="290" Y="965"/></TransformGroup></Path.RenderTransform></Path>
+      </Canvas>
+    </Viewbox>
+    <TextBlock Margin="32,32,20,0" FontSize="40" FontWeight="Bold" Foreground="White" LineHeight="44">RosaLife<LineBreak/>Reloaded</TextBlock>
+
+    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="6">
+      <Button x:Name="Minimieren" Width="40" Height="36" Padding="0" AutomationProperties.Name="Minimieren"><Path Data="M0 6H12" Stroke="#CFAAC2" StrokeThickness="1.5" Height="12"/></Button>
+      <Button x:Name="Schliessen" Width="40" Height="36" Padding="0" AutomationProperties.Name="Schließen"><Path Data="M0 0L11 11M11 0L0 11" Stroke="#CFAAC2" StrokeThickness="1.5"/></Button>
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Margin="40,64,40,24">
+      <StackPanel Orientation="Horizontal">
+        <Ellipse x:Name="Punkt" Width="11" Height="11" Fill="#CFAAC2" Margin="0,3,10,0"/>
+        <TextBlock x:Name="StatusText" FontSize="19" FontWeight="SemiBold" Text="Server wird geprüft …"/>
+      </StackPanel>
+      <TextBlock x:Name="StatusDetails" Margin="21,3,0,0" Foreground="#CFAAC2" Text=" "/>
+
+      <Label Target="{Binding ElementName=Spielername}" Content="Spielername" Padding="0" Margin="0,34,0,7" Foreground="#FBE9EE"/>
+      <TextBox x:Name="Spielername" MaxLength="20" Height="46" Padding="10,0" FontSize="17" VerticalContentAlignment="Center"
+               Background="#2F1733" Foreground="#FBE9EE" CaretBrush="#FBE9EE" BorderBrush="#CFAAC2" SelectionBrush="#FF8FB0"/>
+
+      <TextBlock Margin="0,20,0,2" Text="Spielordner"/>
+      <DockPanel>
+        <Button x:Name="OrdnerWaehlen" DockPanel.Dock="Right" Content="Ändern" Margin="8,0,-12,0" AutomationProperties.Name="Spielordner ändern"/>
+        <TextBlock x:Name="Ordner" VerticalAlignment="Center" Foreground="#CFAAC2" FontSize="13" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+
+      <Button x:Name="Spielen" IsDefault="True" Margin="0,20,0,0" Height="56" FontSize="19" FontWeight="SemiBold" Foreground="White" Background="#B91D5C" Content="Spielen"/>
+      <TextBlock x:Name="Meldung" Margin="0,12,0,0" MinHeight="44" TextWrapping="Wrap" FontSize="14" Foreground="#CFAAC2" AutomationProperties.LiveSetting="Assertive"/>
+      <Button x:Name="Ucp" HorizontalAlignment="Left" Margin="-12,0,0,0" Content="UCP öffnen"/>
+    </StackPanel>
+  </Grid>
+</Window>

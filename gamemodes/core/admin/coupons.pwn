@@ -161,7 +161,7 @@ stock createCouponCar(playerid, modelid) {
 
     PutPlayerInVehicle(playerid,vehicleid,0);
 
-    mysql_format(sqlHandle, crstring,sizeof(crstring),"INSERT INTO `vehicles` (`ModelID`, `PositionX`, `PositionY`, `PositionZ`, `PositionA`, `Farbe1`, `Farbe2`, `Besitzer`, `Kennzeichen`, `Preis`) VALUES ('%d', '%f', '%f', '%f', '%f', '1', '1', '%s', '%s', '%d')"
+    mysql_format(sqlHandle, crstring,sizeof(crstring),"INSERT INTO `vehicles` (`ModelID`, `PositionX`, `PositionY`, `PositionZ`, `PositionA`, `Farbe1`, `Farbe2`, `Besitzer`, `Kennzeichen`, `Preis`) VALUES ('%d', '%f', '%f', '%f', '%f', '1', '1', '%e', '%e', '%d')"
     ,FahrzeugInfo[vehicleid][fModelID],FahrzeugInfo[vehicleid][fPosition][0],FahrzeugInfo[vehicleid][fPosition][1],FahrzeugInfo[vehicleid][fPosition][2],FahrzeugInfo[vehicleid][fPosition][3],
     SpielerInfo[playerid][sName],FahrzeugInfo[vehicleid][fKennzeichen],FahrzeugInfo[vehicleid][fPreis]);
     mysql_tquery(sqlHandle, crstring, "OnVehicleRegistered", "d", vehicleid);

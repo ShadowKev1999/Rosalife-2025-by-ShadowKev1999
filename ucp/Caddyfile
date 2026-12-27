@@ -1,0 +1,16 @@
+# Webserver des UCP (FrankenPHP). Er lauscht nur innerhalb des Containers.
+# Von außen führt allein der Cloudflare-Tunnel hierher, deshalb braucht es keinen offenen Port und kein eigenes Zertifikat.
+{
+	admin off
+	persist_config off
+	auto_https off
+	frankenphp
+}
+
+http://:8080 {
+	bind 127.0.0.1
+	root * public
+	@punktdateien path */.*
+	respond @punktdateien 404
+	php_server
+}

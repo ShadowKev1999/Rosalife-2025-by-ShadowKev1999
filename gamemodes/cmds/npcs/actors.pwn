@@ -32,7 +32,7 @@ CMD:createactor(playerid, params[]) {
     Iter_Add(IterServerActors, slot);
 
     new query[256];
-    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `server_actors` (`name`, `x`, `y`, `z`, `a`, `animation`, `skin`) VALUES ('%s', %f, %f, %f, %f, %i, %i)",
+    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `server_actors` (`name`, `x`, `y`, `z`, `a`, `animation`, `skin`) VALUES ('%e', %f, %f, %f, %f, %i, %i)",
     ServerActors[slot][actorName], ServerActors[slot][actorPos][0], ServerActors[slot][actorPos][1], ServerActors[slot][actorPos][2], ServerActors[slot][actorPos][3],
     ServerActors[slot][actorAnimation], ServerActors[slot][actorSkinId]);
     mysql_tquery(sqlHandle, query, "onActorInserted", "i", slot);

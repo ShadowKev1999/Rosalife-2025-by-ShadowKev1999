@@ -1,8 +1,17 @@
+//Zivi-Spawn: Bahnhof Los Santos (Unity Station), Boden liegt bei Z 12.55
+#define ZIVI_SPAWN_X	1765.0
+#define ZIVI_SPAWN_Y	-1895.0
+#define ZIVI_SPAWN_Z	13.55
+#define ZIVI_SPAWN_A	270.0
+#define HOTDOG_POS		1765.0,-1888.0,13.55
+#define ROLLER_POS		1764.8,-1902.0,13.03
+#define NEULING_TELE_POS	1772.0,-1895.0,13.57
+
 //server
-#define MYSQL_HOST 						"localhost"
+#define MYSQL_HOST 						"127.0.0.1"
 #define MYSQL_USER 						"root"
 #define MYSQL_PASS 						""
-#define MYSQL_DATA						"rosalife2025"
+#define MYSQL_DATA						"testdb"
 
 #define MYSQL_TABLE_DATA                "rosalife2025.sql"
 
@@ -28,9 +37,9 @@
 #define MAX_GRUPPEN                     (10)
 #define MAX_TACHOTIME                   (200)
 #define MAX_GANGZONES                   (10)
-#define MAX_TSTELLEN                    (30)
-#define MAX_AMMUS                       (15)
-#define MAX_STORES                      (15)
+#define MAX_TSTELLEN                    (60)
+#define MAX_AMMUS                       (30)
+#define MAX_STORES                      (60)
 #define MAX_HAUSER                      (150)
 #define MAX_DROGEN                      (25)
 #define MAX_GARAGEN                     (50)

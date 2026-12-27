@@ -1228,7 +1228,7 @@ CMD:akte(playerid,params[])
 			string,SpielerInfo[pID][sName],SpielerInfo[pID][stvoCarLic],SpielerInfo[pID][stvoBikeLic],SpielerInfo[pID][stvoFlugLic],SpielerInfo[pID][stvoTruckLic],SpielerInfo[pID][stvoBootLic]);
 
 			new query[400];
-            mysql_format(sqlHandle, query, sizeof(query),"SELECT `Akte` FROM `accounts` WHERE `Name` = '%s'", SpielerInfo[pID][sName]);
+            mysql_format(sqlHandle, query, sizeof(query),"SELECT `Akte` FROM `accounts` WHERE `Name` = '%e'", SpielerInfo[pID][sName]);
 	   	 	new Cache:result = mysql_query(sqlHandle, query);
 			new rows = cache_num_rows();
 			new var[255];
@@ -1263,7 +1263,7 @@ CMD:clearakte(playerid,params[])
 	        if(sscanf(params,"u",pID))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: /clearakte [SpielerID]");
 	        if(IsPlayerNPC(pID) || !IsPlayerConnected(pID))return SendClientMessage(playerid,COLOR_GREY,"[Dienst-Tablet]: StatusC=404NotFound - Es wurde keine Akte zu dieser ID gefunden.");
 			new string[128];
-			mysql_format(sqlHandle, string,sizeof(string),"UPDATE `accounts` SET `Akte`='Keine Einträge vorhanden.' WHERE `Name`='%s'",SpielerInfo[pID][sName]);
+			mysql_format(sqlHandle, string,sizeof(string),"UPDATE `accounts` SET `Akte`='Keine Einträge vorhanden.' WHERE `Name`='%e'",SpielerInfo[pID][sName]);
 			mysql_tquery(sqlHandle, string);
 			format(string,sizeof(string),"[Info]: {FFFFFF}Du hast die Akte von '%s' vernichtet.",SpielerInfo[pID][sName]);
 			SendClientMessage(playerid,COLOR_INFO,string);

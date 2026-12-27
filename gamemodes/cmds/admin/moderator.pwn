@@ -999,7 +999,7 @@ CMD:untimeban(playerid,params[])
 	if(sscanf(params,"s[24]s[64]",Name,Grund))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/untban [Name] [Grund]");
 	{
   		new query[128];
-	    mysql_format(sqlHandle, query,sizeof(query), "SELECT `Name` FROM `timebans` WHERE `Name` = '%s'", Name);
+	    mysql_format(sqlHandle, query,sizeof(query), "SELECT `Name` FROM `timebans` WHERE `Name` = '%e'", Name);
 	   	new Cache:result = mysql_query(sqlHandle, query);
    	
  		if(cache_num_rows() > 0)

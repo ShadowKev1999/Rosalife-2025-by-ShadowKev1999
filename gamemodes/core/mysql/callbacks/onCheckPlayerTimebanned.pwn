@@ -28,7 +28,7 @@ public onCheckPlayerTimebanned(playerid)
         }
         else
         {
-            mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "DELETE FROM `timebans` WHERE `Name` = '%s' ", SpielerInfo[playerid][sName]);
+            mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "DELETE FROM `timebans` WHERE `Name` = '%e' ", SpielerInfo[playerid][sName]);
             mysql_tquery(sqlHandle, sqlquery);
 
             new logingstring[340];
@@ -36,7 +36,7 @@ public onCheckPlayerTimebanned(playerid)
             ShowPlayerDialog(playerid,DIALOG_LOGIN,DIALOG_STYLE_PASSWORD,"{007DFF}"SERV_NAME"{FFFFFF} - Einloggen",logingstring,"Weiter","");
         }
     }
-    mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "SELECT `Name` FROM `vip` WHERE `Name` = '%s'", SpielerInfo[playerid][sName]);
+    mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "SELECT `Name` FROM `vip` WHERE `Name` = '%e'", SpielerInfo[playerid][sName]);
     mysql_tquery(sqlHandle, sqlquery, "onCheckPlayerVip", "i", playerid);
     return 1;
 }

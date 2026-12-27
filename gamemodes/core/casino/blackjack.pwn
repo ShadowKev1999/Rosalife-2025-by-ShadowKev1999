@@ -11,6 +11,8 @@
 #define BLACKJACK_STATE_STAND 		( 3 )
 #define BLACKJACK_STATE_WIN 		( 4 )
 
+forward bool: CheckForBlackjack( tableid );
+
 /* ** Constants ** */
 stock const g_cardTextdrawData[ 52 ] [ ] = {
     "LD_CARD:cd1c", // A Clubs - 0
@@ -164,7 +166,10 @@ Blackjack_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 				return RemovePlayerFromBlackjack( playerid, .reset_cam = 1 );
             }
 
-			foreach(new id : blackjacktables) if ( GetPlayerVirtualWorld( playerid ) == g_blackjackData[ id ] [ E_WORLD ] )
+			// die Tische stehen dicht zusammen, deshalb immer den naechsten nehmen
+			new id = GetClosestBlackjackTable( playerid );
+
+			if ( id != -1 )
 	        {
 	            if ( IsPlayerInRangeOfPoint( playerid, 3.0, g_blackjackData[ id ] [ E_X ], g_blackjackData[ id ] [ E_Y ], g_blackjackData[ id ] [ E_Z ] ) ) {
 
@@ -217,6 +222,9 @@ Blackjack_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 	                    new
 	                        gamerid = g_blackjackSlotData[ id ] [ player ];
 
+	                    if ( gamerid == -1 )
+	                        continue;
+
 	                    // deal only first two cards
 	                    for ( new c = 0; c < MAX_BLACKJACK_CARDS; c ++ )
 	                    {
@@ -226,7 +234,7 @@ Blackjack_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 	                        if ( c >= 2 )
 	                            continue;
 
-	                        for ( new p = 0; p < GetBlackjackPlayers( id ); p ++ ) {
+	                        for ( new p = 0; p < MAX_BLACKJACK_PLAYERS; p ++ ) if ( g_blackjackSlotData[ id ] [ p ] != -1 ) {
 	                            TextDrawShowForPlayer( gamerid, g_blackjackPlayerCards[ id ] [ c ] [ p ] );
 	                        }
 	                    }
@@ -246,6 +254,20 @@ Blackjack_OnPlayerKeyStateChange( playerid, KEY:newkeys, KEY:oldkeys )
 }
 
 /* ** Functions ** */
+stock GetClosestBlackjackTable( playerid )
+{
+	new
+		closest = -1, Float: distance = FLOAT_INFINITY, Float: tmp, world = GetPlayerVirtualWorld( playerid );
+
+	foreach(new id : blackjacktables) if ( world == g_blackjackData[ id ] [ E_WORLD ] )
+	{
+		tmp = GetDistanceFromPlayerSquared( playerid, g_blackjackData[ id ] [ E_X ], g_blackjackData[ id ] [ E_Y ], g_blackjackData[ id ] [ E_Z ] );
+		if ( tmp < distance )
+			distance = tmp, closest = id;
+	}
+	return closest;
+}
+
 stock CreateBlackjackTable( payout, Float: X, Float: Y, Float: Z, Float: Angle, world )
 {
     new
@@ -265,7 +287,7 @@ stock CreateBlackjackTable( payout, Float: X, Float: Y, Float: Z, Float: Angle, 
         g_blackjackData[ id ] [ E_PAYOUT ] = payout;
         g_blackjackData[ id ] [ E_OBJECT ] = CreateDynamicObject( 2188, X, Y, Z, 0.00000, 0.00000, Angle, .worldid = world, .priority = 9999 );
         g_blackjackData[ id ] [ E_ACTOR ] = CreateDynamicActor( 171, X - 0.4 * floatcos( Angle - 90.0, degrees ), Y - 0.4 * floatsin( Angle - 90.0, degrees ), Z, Angle + 180.0, .worldid = world );
-        g_blackjackData[ id ] [ E_DEALER_LABEL ] = CreateDynamic3DTextLabel( sprintf( "Drücke ENTER um Blackjack zu spielen\n"COL_WHITE"%s Min.", cash_format( payout ) ), COLOR_GREY, X, Y, Z + 0.25, 15.0, .testlos = 0, .worldid = world );
+        g_blackjackData[ id ] [ E_DEALER_LABEL ] = CreateDynamic3DTextLabel( sprintf( "Drücke ENTER um Blackjack zu spielen\n"COL_WHITE"%s Einsatz", cash_format( payout ) ), COLOR_GREY, X, Y, Z + 0.25, 15.0, .testlos = 0, .worldid = world );
 
         g_blackjackData[ id ] [ E_PLAYER_LABEL ] [ 0 ] = CreateDynamic3DTextLabel( "Spieler 0", 0, X + 0.7 * floatcos( Angle - 90.0, degrees ), Y + 0.7 * floatsin( Angle - 90.0, degrees ), Z + 0.05, 15.0, .testlos = 0, .worldid = world );
         g_blackjackData[ id ] [ E_PLAYER_LABEL ] [ 1 ] = CreateDynamic3DTextLabel( "Spieler 1", 0, X + 0.7 * floatcos( Angle - 90.0 - 22.5, degrees ), Y + 0.7 * floatsin( Angle - 90.0 - 22.5, degrees ), Z + 0.05, 15.0, .testlos = 0, .worldid = world );
@@ -302,8 +324,12 @@ stock CreateBlackjackTable( payout, Float: X, Float: Y, Float: Z, Float: Angle, 
 forward DrawPlayerBlackjackCard( tableid, jplayer_index );
 public DrawPlayerBlackjackCard( tableid, jplayer_index )
 {
+    // Platz leer oder Runde schon vorbei
+    if ( g_blackjackSlotData[ tableid ] [ jplayer_index ] == -1 || ! g_blackjackData[ tableid ] [ E_CARDS_DRAWN ] )
+        return -1;
+
     new
-        randomCard = random( sizeof( g_blackjackDealerCards ) );
+        randomCard = random( sizeof( g_cardTextdrawData ) );
 
     for ( new cardid = 0; cardid < MAX_BLACKJACK_CARDS; cardid ++ ) if ( g_blackjackPlayerCardIndex[ tableid ] [ cardid ] [ jplayer_index ] == -1 ) {
         TextDrawSetString( g_blackjackPlayerCards[ tableid ] [ cardid ] [ jplayer_index ], g_cardTextdrawData[ randomCard ] );
@@ -312,7 +338,13 @@ public DrawPlayerBlackjackCard( tableid, jplayer_index )
     		PlayerPlaySound( gamerid, 1145, 0.0, 0.0, 0.0 );
         }
         g_blackjackPlayerCardIndex[ tableid ] [ cardid ] [ jplayer_index ] = randomCard;
-        SetBlackjackPlayerLabelValue( tableid, jplayer_index, CalculatePlayerHand( tableid, jplayer_index ) );
+
+        new score = CalculatePlayerHand( tableid, jplayer_index );
+        SetBlackjackPlayerLabelValue( tableid, jplayer_index, score );
+
+        // mit 21 oder voller Hand gibt es nichts mehr zu ziehen
+        if ( ( score == 21 || ( cardid == MAX_BLACKJACK_CARDS - 1 && score < 21 ) ) && ( g_blackjackPlayerState[ tableid ] [ jplayer_index ] == BLACKJACK_STATE_NONE || g_blackjackPlayerState[ tableid ] [ jplayer_index ] == BLACKJACK_STATE_TURN ) )
+            g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_STAND;
         break;
     }
     return randomCard;
@@ -330,7 +362,7 @@ public BeginBlackJackTurn( tableid )
     }
 
     new
-        randomCard = random( sizeof( g_blackjackDealerCards ) );
+        randomCard = random( sizeof( g_cardTextdrawData ) );
 
     // dealer cards
     ApplyDynamicActorAnimation( g_blackjackData[ tableid ] [ E_ACTOR ], "CASINO", "dealone", 4.1, 0, 0, 0, 0, 0 );
@@ -340,15 +372,13 @@ public BeginBlackJackTurn( tableid )
     SetBlackjackDealerLabelValue( tableid, CalculateDealerHand( tableid ) );
 
     // noise
-    foreach (new gamerid : Player) if ( p_blackjackTable[ gamerid ] != -1 ) {
+    foreach (new gamerid : Player) if ( p_blackjackTable[ gamerid ] == tableid ) {
     	PlayerPlaySound( gamerid, 1145, 0.0, 0.0, 0.0 );
     }
 
     // deal player first card
     if ( cardid == 0 )
     {
-        new blackjack_players = GetBlackjackPlayers( tableid );
-    	new bet_amount = 0;
 
         for ( new jplayer_index = 0; jplayer_index < MAX_BLACKJACK_PLAYERS; jplayer_index ++ ) if ( g_blackjackSlotData[ tableid ] [ jplayer_index ] != -1 )
         {
@@ -358,12 +388,11 @@ public BeginBlackJackTurn( tableid )
             if ( GetPlayerMoneyEx( gamerid ) < g_blackjackData[ tableid ] [ E_PAYOUT ] ) {
                 SendError( gamerid, "Du hast nicht genügend Geld." );
                 RemovePlayerFromBlackjack( gamerid, .reset_cam = 1 );
-                if ( blackjack_players - 1 <= 0 ) return; // no point having an empty table
+                if ( GetBlackjackPlayers( tableid ) <= 0 ) return; // no point having an empty table
                 continue;
             }
 
-            bet_amount += g_blackjackData[ tableid ] [ E_PAYOUT ];
-            GivePlayerMoneyEx( gamerid, -g_blackjackData[ tableid ] [ E_PAYOUT ] );
+            Casino_TakeMoney( gamerid, g_blackjackData[ tableid ] [ E_PAYOUT ] );
 
             DrawPlayerBlackjackCard( tableid, jplayer_index );
             if ( cardid < 1 ) { // distribute first two cards to players
@@ -385,13 +414,13 @@ public BeginBlackJackTurn( tableid )
 
     // check for blackjack on players & bot
     new
-        dealer_score = CheckForBlackjack( tableid );
+        bool: dealer_done = CheckForBlackjack( tableid );
 
     // pull more cards
-    if ( cardid >= 1 && dealer_score < 17 )
+    if ( cardid >= 1 && ! dealer_done )
         g_blackjackData[ tableid ] [ E_GAME_TIMER ] = SetTimerEx( "BeginBlackJackTurn", BLACKJACK_DEALER_WAIT, false, "d", tableid );
 
-    if ( dealer_score >= 17 ) {
+    if ( dealer_done ) {
         SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" Der Tisch wird in 5 Sekunden zurückgesetzt, alle Spieler haben ihre Runde abgeschlossen." ));
         g_blackjackData[ tableid ] [ E_RESET_TIMER ] =  SetTimerEx( "ResetBlackjackTable", 5000, false, "d", tableid );
     }
@@ -430,6 +459,10 @@ public BlackjackPlayerTurn( tableid, playerid, seconds_left )
 
         if ( next_player == INVALID_PLAYER_ID )
         {
+            // Zeit abgelaufen: sonst koennte der Spieler noch ziehen, waehrend der Dealer schon aufdeckt
+            if ( jplayer_index != -1 && g_blackjackPlayerState[ tableid ] [ jplayer_index ] == BLACKJACK_STATE_TURN )
+                g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_STAND;
+
             TextDrawHideForAll( g_blackjackTurnTD[ tableid ] );
             g_blackjackData[ tableid ] [ E_GAME_TIMER ] = SetTimerEx( "BeginBlackJackTurn", BLACKJACK_DEALER_WAIT, false, "d", tableid );
         }
@@ -494,7 +527,7 @@ public ResetBlackjackTable( tableid )
                 if ( c >= 2 )
                     continue;
 
-                for ( new p = 0; p < GetBlackjackPlayers( tableid ); p ++ ) {
+                for ( new p = 0; p < MAX_BLACKJACK_PLAYERS; p ++ ) if ( g_blackjackSlotData[ tableid ] [ p ] != -1 ) {
                     TextDrawShowForPlayer( gamerid, g_blackjackPlayerCards[ tableid ] [ c ] [ p ] );
                 }
             }
@@ -503,15 +536,15 @@ public ResetBlackjackTable( tableid )
     }
 }
 
-stock CheckForBlackjack( tableid )
+// Wertet den Tisch aus. Ueberkaufte Spieler verlieren sofort, alle anderen erst, wenn der Dealer fertig ist
+// (ab 17 oder mit voller Hand). Gibt zurueck, ob der Dealer fertig ist.
+stock bool: CheckForBlackjack( tableid )
 {
     new
-        dealer_score = CalculateDealerHand( tableid );
+        dealer_score = CalculateDealerHand( tableid ),
+        bool: dealer_done = ( dealer_score >= 17 || g_blackjackData[ tableid ] [ E_CARDS_DRAWN ] >= MAX_BLACKJACK_CARDS ),
+        bool: dealer_natural = bool: IsDealerHandBlackjack( tableid, dealer_score );
 
-    //if ( g_blackjackData[ tableid ] [ E_CARDS_DRAWN ] <= 1 )
-    //    return dealer_score;
-
-    //printf("The Dealer score is %d", dealer_score );
     SetBlackjackDealerLabelValue( tableid, dealer_score );
 
     // calculate player score
@@ -525,66 +558,52 @@ stock CheckForBlackjack( tableid )
         if ( g_blackjackPlayerState[ tableid ] [ jplayer_index ] != BLACKJACK_STATE_BUST && g_blackjackPlayerState[ tableid ] [ jplayer_index ] != BLACKJACK_STATE_WIN  )
         {
             new
-                payout = floatround( float( g_blackjackData[ tableid ] [ E_PAYOUT ] ) * 2.0 );
+                payout = g_blackjackData[ tableid ] [ E_PAYOUT ] * 2,
+                bool: player_natural = bool: IsPlayerHandBlackjack( tableid, jplayer_index, player_score );
 
-            // check for win
-       		if ( dealer_score == player_score && dealer_score >= 17 ) {
+            if ( player_score > 21 ) {
+                g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_BUST;
+                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat sich überkauft und %s verloren.", ReturnPlayerName( playerid ), playerid, cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ) ));
+		 		GameTextForPlayer( playerid, "~n~~n~~r~Verloren!", 4000, 3 );
+            }
+            else if ( ! dealer_done ) {
+                continue;
+            }
+            else if ( dealer_score == player_score && player_natural == dealer_natural ) {
        			payout = g_blackjackData[ tableid ] [ E_PAYOUT ];
                 g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_WIN;
-                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s seinen Einsatz zurückerhalten.", ReturnPlayerName( playerid ), playerid, cash_format( payout ) ));
+                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat Gleichstand und bekommt %s Einsatz zurück.", ReturnPlayerName( playerid ), playerid, cash_format( payout ) ));
 		 		GameTextForPlayer( playerid, sprintf( "~n~~n~~y~%s zurück!", cash_format( payout ) ), 4000, 3 );
 
                 GivePlayerMoneyEx( playerid, payout );
             }
-            else if ( player_score == 21 ) {
+            else if ( dealer_score > 21 || player_score > dealer_score || player_natural ) {
                 g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_WIN;
-                if ( IsPlayerHandBlackjack( tableid, jplayer_index, player_score ) ) {
+                if ( player_natural ) {
 	                payout = floatround( float( g_blackjackData[ tableid ] [ E_PAYOUT ] ) * 2.5 );
 	                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" Blackjack! %s(%d) hat %s gewonnen!", ReturnPlayerName( playerid ), playerid, cash_format( payout ) ));
                 } else {
-	                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s mit einer Kartenanzahl 21 gewonnen!", ReturnPlayerName( playerid ), playerid, cash_format( payout ) ));
+	                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat mit %d gegen den Dealer %s gewonnen!", ReturnPlayerName( playerid ), playerid, player_score, cash_format( payout ) ));
                 }
 		 		GameTextForPlayer( playerid, sprintf( "~n~~n~~g~%s gewonnen!", cash_format( payout ) ), 4000, 3 );
 
                 GivePlayerMoneyEx( playerid, payout );
             }
-            else if ( dealer_score == 21 ) {
+            else {
                 g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_BUST;
-                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s gegen den Dealer verloren (%s).", ReturnPlayerName( playerid ), playerid, cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ), IsDealerHandBlackjack( tableid, dealer_score ) ? ( "blackjack" ) : ( "21" ) ));
+                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s gegen den Dealer verloren (Dealer: %d).", ReturnPlayerName( playerid ), playerid, cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ), dealer_score ));
 		 		GameTextForPlayer( playerid, "~n~~n~~r~Verloren!", 4000, 3 );
-            }
-            else if ( player_score > 21 ) {
-                g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_BUST;
-                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s verloren (bust).", ReturnPlayerName( playerid ), playerid, cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ) ));
-		 		GameTextForPlayer( playerid, "~n~~n~~r~Verloren!", 4000, 3 );
-            }
-            else if ( dealer_score > 21 ) {
-                g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_WIN;
-                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s gegen den Dealer gewonnen (dealer-bust).", ReturnPlayerName( playerid ), playerid, cash_format( payout ) ));
-		 		GameTextForPlayer( playerid, sprintf( "~n~~n~~g~%s gewonnen!", cash_format( payout ) ), 4000, 3 );
-                GivePlayerMoneyEx( playerid, payout );
-            }
-            else if ( player_score < dealer_score && dealer_score >= 17 ) {
-                g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_BUST;
-                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s gegen den Dealer gewonnen (bust).", ReturnPlayerName( playerid ), playerid, cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ) ));
-		 		GameTextForPlayer( playerid, "~n~~n~~r~Verloren!", 4000, 3 );
-            }
-            else if ( player_score > dealer_score && dealer_score >= 17 ) {
-                g_blackjackPlayerState[ tableid ] [ jplayer_index ] = BLACKJACK_STATE_WIN;
-                SendClientMessageToBlackjack( tableid, COLOR_GREY, sprintf("[BLACKJACK]"COL_WHITE" %s(%d) hat %s gegen den Dealer gewonnen (dealer-bust).", ReturnPlayerName( playerid ), playerid, cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ) ));
-		 		GameTextForPlayer( playerid, sprintf( "~n~~n~~g~%s gewonnen!", cash_format( payout ) ), 4000, 3 );
-                GivePlayerMoneyEx( playerid, payout );
             }
 
             // alert world
-			if ( g_blackjackPlayerState[ tableid ] [ jplayer_index ] == BLACKJACK_STATE_WIN && payout > g_blackjackData[ tableid ] [ E_PAYOUT ] && payout >= 10000 ) {
+			if ( g_blackjackPlayerState[ tableid ] [ jplayer_index ] == BLACKJACK_STATE_WIN && payout > g_blackjackData[ tableid ] [ E_PAYOUT ] && payout >= CASINO_NEWS_MIN ) {
                 foreach ( new i : Player ) {
                     SendClientMessage( i, -1, ""COL_GREY"[CASINO]{FFFFFF} %s(%d) hat "COL_GOLD"%s"COL_WHITE" beim Blackjack gewonnen!", ReturnPlayerName( playerid ), playerid, cash_format( payout ) );
                 }
             }
         }
     }
-    return dealer_score;
+    return dealer_done;
 }
 
 stock RemovePlayerFromBlackjack( playerid, reset_cam = 0 )
@@ -646,7 +665,7 @@ stock RemovePlayerFromBlackjack( playerid, reset_cam = 0 )
 
 stock SendClientMessageToBlackjack( tableid, colour, const format[])
 {
-    for(new i = 0; i < 10; i++) if ( p_blackjackTable[ i ] == tableid ) {
+    foreach(new i : Player) if ( p_blackjackTable[ i ] == tableid ) {
         SendClientMessage( i, colour, format );
     }
     return 1;
@@ -695,6 +714,10 @@ stock InitializeBlackjackTextdraws( id )
 
 stock IsPlayerHandBlackjack( tableid, jplayer_index, card_count )
 {
+	// Blackjack ist nur Ass und Zehner mit den ersten beiden Karten
+	if ( g_blackjackPlayerCardIndex[ tableid ] [ 2 ] [ jplayer_index ] != -1 )
+		return false;
+
 	if ( card_count == 21 && ( g_blackjackPlayerCardIndex[ tableid ] [ 0 ] [ jplayer_index ] == 0 || g_blackjackPlayerCardIndex[ tableid ] [ 0 ] [ jplayer_index ] == 13 || g_blackjackPlayerCardIndex[ tableid ] [ 0 ] [ jplayer_index ] == 26 || g_blackjackPlayerCardIndex[ tableid ] [ 0 ] [ jplayer_index ] == 39 ) )
 		return true;
 
@@ -706,6 +729,9 @@ stock IsPlayerHandBlackjack( tableid, jplayer_index, card_count )
 
 stock IsDealerHandBlackjack( tableid, card_count )
 {
+	if ( g_blackjackDealerCardIndex[ tableid ] [ 2 ] != -1 )
+		return false;
+
 	if ( card_count == 21 && ( g_blackjackDealerCardIndex[ tableid ] [ 0 ] == 0 || g_blackjackDealerCardIndex[ tableid ] [ 0 ] == 13 || g_blackjackDealerCardIndex[ tableid ] [ 0 ] == 26 || g_blackjackDealerCardIndex[ tableid ] [ 0 ] == 39 ) )
 		return true;
 
@@ -767,7 +793,7 @@ stock SetBlackjackDealerLabelValue( tableid, score ) {
     if ( score != -1 ) {
         UpdateDynamic3DTextLabelText( g_blackjackData[ tableid ] [ E_DEALER_LABEL ], COLOR_GREY, sprintf( "Dealer\nScore:"COL_WHITE" %d", score ) );
     } else {
-        UpdateDynamic3DTextLabelText( g_blackjackData[ tableid ] [ E_DEALER_LABEL ], COLOR_WHITE, sprintf( "Drücke ENTER um Blackjack zu spielen\n"COL_WHITE"%s Min.", cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ) ) );
+        UpdateDynamic3DTextLabelText( g_blackjackData[ tableid ] [ E_DEALER_LABEL ], COLOR_WHITE, sprintf( "Drücke ENTER um Blackjack zu spielen\n"COL_WHITE"%s Einsatz", cash_format( g_blackjackData[ tableid ] [ E_PAYOUT ] ) ) );
     }
 }
 

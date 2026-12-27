@@ -84,7 +84,8 @@ CMD:getfarbe(playerid, params[])
 	SetPVarInt(playerid, "NewsFARBE", amount);
 	format(string, sizeof(string), "{FF6600}Interglobal Televison\nDruckerfarben Lager\n%i/%i", ServerLager[drucker_farbe], MAX_DRUCKER_FARBE_IN_LAGER);
 	UpdateDynamic3DTextLabelText(ServerLager[druckerfarbe_label], COLOR_WHITE, string);
-	format(string, sizeof(string),"Du hast %i Farbe in dein Fahrzeug geladen. Bringe nun das Papier in das Interglobal Television Lager.");
+	format(string, sizeof(string),"Du hast %i Farbe in dein Fahrzeug geladen. Bringe sie nun in das Interglobal Television Lager.", amount);
+	SendClientMessage(playerid, COLOR_YELLOW, string);
 	SendClientMessage(playerid, COLOR_YELLOW, "Du kannst die Farbe am Interglobal Television Lager mit '/itlager' abliefern.");
 	return 1;
 }
@@ -104,7 +105,7 @@ CMD:getpapier(playerid, params[])
 	SetPVarInt(playerid, "NewsPAPIER", amount);
 	format(string, sizeof(string), "{FF6600}Interglobal Televison\nDruckerpapier Lager\n%i/%i", ServerLager[drucker_papier], MAX_DRUCKER_PAPIER_IN_LAGER);
 	UpdateDynamic3DTextLabelText(ServerLager[druckerpapier_label], COLOR_WHITE, string);
-	format(string, sizeof(string),"Du hast %i Papier in dein Fahrzeug geladen. Bringe nun das Papier in das Interglobal Television Lager.");
+	format(string, sizeof(string),"Du hast %i Papier in dein Fahrzeug geladen. Bringe nun das Papier in das Interglobal Television Lager.", amount);
 	SendClientMessage(playerid, COLOR_YELLOW, string);
 	SendClientMessage(playerid, COLOR_YELLOW, "Du kannst das Papier am Interglobal Television Lager mit '/itlager' abliefern.");
 	return 1;
@@ -119,14 +120,14 @@ CMD:itlager(playerid, params[])
     new paperamount = GetPVarInt(playerid, "NewsPAPIER"), farbeamount = GetPVarInt(playerid, "NewsFARBE"),string[144];
     if(paperamount > 0)
     {
-        format(string, sizeof(string), "Du hast %i Papier in das Interglobal Television Lager eingelagert.");
+        format(string, sizeof(string), "Du hast %i Papier in das Interglobal Television Lager eingelagert.", paperamount);
         SendClientMessage(playerid, COLOR_YELLOW, string);
         ServerLager[it_lager_papier] += paperamount;
         DeletePVar(playerid, "NewsPAPIER");
 	}
 	if(farbeamount > 0)
     {
-        format(string, sizeof(string), "Du hast %i Druckerfarbe in das Interglobal Television Lager eingelagert.");
+        format(string, sizeof(string), "Du hast %i Druckerfarbe in das Interglobal Television Lager eingelagert.", farbeamount);
         SendClientMessage(playerid, COLOR_YELLOW, string);
         ServerLager[it_lager_farbe] += farbeamount;
         DeletePVar(playerid, "NewsFARBE");
@@ -153,7 +154,7 @@ CMD:newspaper(playerid, params[])
 	}
 	else if(strcmp(cmdparams, "delete", true, strlen(cmdparams)) == 0)
 	{
-	    if(amount < 0 || amount > MAX_NEWS_PAPER)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Ungültige SlotID ausgewählt.");
+	    if(amount < 0 || amount >= MAX_NEWS_PAPER)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Ungültige SlotID ausgewählt.");
 	    if(NewsPaper[amount][SlotUsed] == 0)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Ungültige SlotID ausgewählt. Der Slot wird aktuell nicht verwendet.");
 	    new titlestring[64], allnpcstring[256];
 	    format(string, sizeof(string),"Titel: %s\n\nText:\n", NewsPaper[amount][Title]);
@@ -170,11 +171,11 @@ CMD:newspaper(playerid, params[])
 	}
 	else if(strcmp(cmdparams, "list", true, strlen(cmdparams)) == 0)
 	{
-	    new allnpstring[256], counter = 0;
+	    new allnpstring[600], counter = 0;
 	    for(new i = 0; i < MAX_NEWS_PAPER; i++)
 	    {
 	        if(NewsPaper[i][SlotUsed] == 0)continue;
-	        format(string, sizeof(string),"Slot-ID: %i/%i | %i | Zeilen: %i/%i",
+	        format(string, sizeof(string),"Slot-ID: %i/%i | %s | Zeilen: %i/%i\n",
 			i, MAX_NEWS_PAPER, NewsPaper[i][Title], NewsPaper[i][Lines],MAX_LINES_NEWSPAPER);
      		strcat(allnpstring,string);
      		counter++;
@@ -203,7 +204,7 @@ CMD:newspaper(playerid, params[])
 	}
 	else if(strcmp(cmdparams, "select", true, strlen(cmdparams)) == 0)
 	{
-	    if(amount < 0 || amount > MAX_NEWS_PAPER)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Ungültige SlotID ausgewählt.");
+	    if(amount < 0 || amount >= MAX_NEWS_PAPER)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Ungültige SlotID ausgewählt.");
      	if(NewsPaper[amount][SlotUsed] == 0)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Ungültige SlotID ausgewählt. Der Slot wird aktuell nicht verwendet.");
      	if(NewsPaper[amount][dbID] == ServerLager[it_lager_newspaper_id])return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Die ausgewählte Zeitung wird derzeit bereits verkauft.");
 		SetPVarInt(playerid, "SelectNewspaper", amount);
@@ -219,7 +220,7 @@ CMD:newspaper(playerid, params[])
 		    if(NewsPaperKiosk[i][SlotUsed] == 1)
 		    {
 		        format(string, sizeof(string),"Zeitungsstand\n\nZeitungen: %i\n/buynewspaper\n%i $",
-				ServerLager[it_newspaper_price]);
+				NewsPaperKiosk[i][ZeitungAmount], ServerLager[it_newspaper_price]);
 				UpdateDynamic3DTextLabelText(NewsPaperKiosk[i][nkLabel], COLOR_WHITE, string);
 		    }
 		}
@@ -250,8 +251,9 @@ CMD:newskiosk(playerid, params[])
                 NewsPaperKiosk[i][nkPickup] = CreatePickup(2894, 23, NewsPaperKiosk[i][nkX], NewsPaperKiosk[i][nkY], NewsPaperKiosk[i][nkZ], -1);
 				mysql_format(sqlHandle, string, sizeof(string),"INSERT INTO `newskiosk` (`nkX`, `nkY`, `nkZ`, `ZeitungAmount`, `Ersteller`) VALUES ('%f', '%f', '%f', '%i', '%i')",
 				NewsPaperKiosk[i][nkX], NewsPaperKiosk[i][nkY], NewsPaperKiosk[i][nkZ], NewsPaperKiosk[i][ZeitungAmount], NewsPaperKiosk[i][Ersteller]);
-				mysql_tquery(sqlHandle, string);
-			 	NewsPaperKiosk[i][dbID] = mysql_GetIntEx("SELECT LAST_INSERT_ID() FROM `newskiosk` LIMIT 1;");
+				new Cache:insertResult = mysql_query(sqlHandle, string);
+			 	NewsPaperKiosk[i][dbID] = cache_insert_id();
+			 	cache_delete(insertResult);
                 return SendClientMessage(playerid, COLOR_YELLOW, "Du hast erfolgreich einen Zeitungsstand erstellt.");
 			}
 		}
@@ -284,7 +286,7 @@ CMD:getnewspaper(playerid, params[])
     if(GetPlayerScore(playerid) > 3)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du kannst keine Zeitung mehr ausliefern (max. Level 3).");
     if(ServerLager[it_lager_newspaper_id] == -1)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Es wurde keine Zeitung zum Verkauf ausgewählt.");
     if(ServerLager[it_lager_newspaper] == 0)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Es müssen erst wieder Zeitungen gedruckt werden.");
-    new amount,_counter = 0, string[144], mainstring[512],_distancevar;
+    new amount,_counter = 0, string[144], mainstring[1024],_distancevar;
     if(sscanf(params,"i",amount))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/getnewspaper [Menge]");
     if(amount < 0 || amount > 10)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Du kannst nicht so viele Zeitungen tragen (Wert muss zwischen 1-10 liegen).");
     if(GetPVarInt(playerid, "NewsPaperAmount")+amount > 10)return SendClientMessage(playerid, COLOR_RED,"[Info]: {FFFFFF}Du kannst nicht so viele Zeitungen tragen (max. 10 Stück).");
@@ -295,12 +297,12 @@ CMD:getnewspaper(playerid, params[])
 		{
 			_counter++;
 		    _distancevar = Func_GetDistance(NEWSPAPER_GET_POS, NewsPaperKiosk[i][nkX], NewsPaperKiosk[i][nkY], NewsPaperKiosk[i][nkZ]);
-		    format(string, sizeof(string),"[ID: %i] Verfügbare Zeitungen: %i | Entfernung: %i Meter",
+		    format(string, sizeof(string),"[ID: %i] Verfügbare Zeitungen: %i | Entfernung: %i Meter\n",
 			i, NewsPaperKiosk[i][ZeitungAmount], _distancevar);
 		}
 		else
 		{
-		    format(string, sizeof(string),"[ID: %i] Leerer Zeitungsstand");
+		    format(string, sizeof(string),"[ID: %i] Leerer Zeitungsstand\n", i);
 		}
 	    strcat(mainstring, string);
 	}
@@ -317,6 +319,6 @@ CMD:buynewspaper(playerid, params[])
 	FrakInfo[8][fiFrakKasse] += ServerLager[it_newspaper_price];
 	GivePlayerMoneyEx(playerid,-ServerLager[it_newspaper_price]);
 	SetPVarInt(playerid, "GetNewsPaper", 1);
-	format(string, sizeof(string), "Du hast dir erfolgreich eine Zeitung für %i $ gekauft. Du kannst sie mit /readnewspaper lesen.");
+	format(string, sizeof(string), "Du hast dir erfolgreich eine Zeitung für %i $ gekauft. Du kannst sie mit /readnewspaper lesen.", ServerLager[it_newspaper_price]);
 	return SendClientMessage(playerid, COLOR_YELLOW, string);
 }

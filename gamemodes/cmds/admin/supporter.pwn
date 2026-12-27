@@ -64,7 +64,7 @@ CMD:freeze(playerid,params[])
 {
 	if(SpielerInfo[playerid][sAdmin] < 1)return NichtBerechtigt
 	new pID, string[144];
-	if(sscanf(params,"u",pID))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/frezze [SpielerID]");
+	if(sscanf(params,"u",pID))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/freeze [SpielerID]");
     if(GetPVarInt(pID,"Freezed") == 0)
     {
 	    TogglePlayerControllable(pID,false);

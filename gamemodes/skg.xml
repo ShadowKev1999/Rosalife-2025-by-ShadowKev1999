@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<?xml-stylesheet href="file:///D|/Rosalife-2025-by-ShadowKev1999-main/qawno/xml/pawndoc.xsl" type="text/xsl"?>
-<doc source="D:\Rosalife-2025-by-ShadowKev1999-main\gamemodes\skg.pwn">
+<?xml-stylesheet href="file:///C|/Users/Shadow/Desktop/Rosalife-2027-by-ShadowKev1999-main/qawno/xml/pawndoc.xsl" type="text/xsl"?>
+<doc source="C:\Users\Shadow\Desktop\Rosalife-2027-by-ShadowKev1999-main\gamemodes\skg.pwn">
 	<assembly>
 		<name>skg.pwn</name>
 	</assembly>
@@ -4839,6 +4839,23 @@
 			<referrer name="GetAmxHeaderNow"/>
 			<library>amx_assembly amx_header</library>
 		</member>
+		<member name="C:BOT_TRAIN_LS" value="0">
+			<referrer name="ConnectServerBots"/>
+		</member>
+		<member name="C:BOT_TRAIN_LV" value="2">
+			<referrer name="ConnectServerBots"/>
+			<referrer name="OnNPCSpawn"/>
+		</member>
+		<member name="C:BOT_TRAIN_SF" value="1">
+			<referrer name="ConnectServerBots"/>
+			<referrer name="OnNPCSpawn"/>
+		</member>
+		<member name="C:BOT_ZIVI" value="3">
+			<referrer name="StartServerBotPlayback"/>
+			<referrer name="ConnectServerBots"/>
+			<referrer name="OnNPCSpawn"/>
+			<referrer name="OnNPCPlaybackEnd"/>
+		</member>
 		<member name="C:BTN_ITER_SIZE" value="8192">
 		</member>
 		<member name="C:COUPON_BOBCAT_VEHICLE" value="7">
@@ -5709,13 +5726,7 @@
 			<referrer name="OnDialogResponse"/>
 		</member>
 		<member name="C:DIALOG_TANKSTELLENINFO" value="112">
-			<referrer name="pc_cmd_tankstelleninfo"/>
-			<referrer name="OnDialogResponse"/>
-		</member>
-		<member name="C:DIALOG_TANKSTELLENINFO2" value="113">
-			<referrer name="OnDialogResponse"/>
-		</member>
-		<member name="C:DIALOG_TANKSTELLENINFO3" value="114">
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="OnDialogResponse"/>
 		</member>
 		<member name="C:DIALOG_TANKSTELLE_PREISE" value="106">
@@ -5889,6 +5900,10 @@
 			<library>y_compilerdata</library>  <remarks>  The maximum array required to store a symbol name.  i.e.  <c>__snamemax + 1</c>.  </remarks> 
 		</member>
 		<member name="C:ITEM_ITER_SIZE" value="8192">
+		</member>
+		<member name="C:MAX_SERVER_BOTS" value="4">
+			<referrer name="GetServerBotSlot"/>
+			<referrer name="ConnectServerBots"/>
 		</member>
 		<member name="C:MENU_RESPONSE_CLOSE" value="3">
 			<referrer name="T3_OnPlayerKeyStateChange"/>
@@ -7460,9 +7475,13 @@
 			<referrer name="Winter_SetColdBreathStatus"/>
 			<referrer name="formatInt"/>
 			<referrer name="IsPlayerConnectedEx"/>
+			<referrer name="AntiCheat_IsCheckable"/>
 			<referrer name="ResetAntiCheatVars"/>
+			<referrer name="AntiCheat_WeaponAllowed"/>
+			<referrer name="AntiCheat_ClearWeapons"/>
 			<referrer name="IsValidWeapon"/>
 			<referrer name="PunishPlayer"/>
+			<referrer name="AC_RemovePlayerWeapon"/>
 			<referrer name="ShowPlayerHelpDialog"/>
 			<referrer name="Internal_ShowPlayerMenu"/>
 			<referrer name="MoneyDraw_PlayerConnect"/>
@@ -7498,10 +7517,13 @@
 			<referrer name="Actor_OnActorStreamIn"/>
 			<referrer name="onLoadServerActors"/>
 			<referrer name="OnDynamicActorStreamIn"/>
+			<referrer name="OnNPCDeath"/>
+			<referrer name="InitBots"/>
 			<referrer name="SaveAmmunations"/>
 			<referrer name="SaveAmmunationById"/>
 			<referrer name="SaveTankstelleByID"/>
 			<referrer name="SaveTankstellen"/>
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="SaveGarage"/>
 			<referrer name="SpawnCarInGarage"/>
 			<referrer name="SaveGruppen"/>
@@ -7716,7 +7738,6 @@
 			<referrer name="pc_cmd_aufbrechen"/>
 			<referrer name="pc_cmd_stadthalle"/>
 			<referrer name="pc_cmd_auffuellen"/>
-			<referrer name="pc_cmd_tankstelleninfo"/>
 			<referrer name="pc_cmd_kiste"/>
 			<referrer name="pc_cmd_bestellen"/>
 			<referrer name="pc_cmd_repairkit"/>
@@ -8017,7 +8038,11 @@
 			<referrer name="IsPlayerConnectedEx"/>
 			<referrer name="IsPlayerFlyAnim"/>
 			<referrer name="AntiCheat_Initialize"/>
+			<referrer name="CheckWeaponHack"/>
+			<referrer name="AntiCheat_WeaponAllowed"/>
 			<referrer name="IsValidWeapon"/>
+			<referrer name="PunishPlayer"/>
+			<referrer name="AC_GivePlayerWeapon"/>
 			<referrer name="HelpDialog_OnPlayerConnect"/>
 			<referrer name="Internal_ShowPlayerMenu"/>
 			<referrer name="MoneyDraw_PlayerConnect"/>
@@ -8060,6 +8085,7 @@
 			<referrer name="Actor_OnActorStreamIn"/>
 			<referrer name="onLoadServerActors"/>
 			<referrer name="OnDynamicActorStreamIn"/>
+			<referrer name="OnNPCSpawn"/>
 			<referrer name="onLoadAmmunations"/>
 			<referrer name="LoadTankstellen"/>
 			<referrer name="LoadGaragen"/>
@@ -8282,7 +8308,6 @@
 			<referrer name="pc_cmd_bankrob"/>
 			<referrer name="pc_cmd_aufbrechen"/>
 			<referrer name="pc_cmd_auffuellen"/>
-			<referrer name="pc_cmd_tankstelleninfo"/>
 			<referrer name="pc_cmd_kiste"/>
 			<referrer name="pc_cmd_rlock"/>
 			<referrer name="pc_cmd_matstransport"/>
@@ -8696,6 +8721,18 @@
 			<referrer name="pc_cmd_pickup"/>
 			<referrer name="pc_cmd_auflegen"/>
 			<referrer name="Timers_OnPlayerDisconnect"/>
+		</member>
+		<member name="F:AntiCheatDetections">
+			<referrer name="OnPlayerCheatDetected"/>
+			<referrer name="pc_cmd_ac_status"/>
+		</member>
+		<member name="F:AntiCheatLastRun">
+			<referrer name="AntiCheat_Initialize"/>
+			<referrer name="AntiCheat_UpdateAll"/>
+			<referrer name="pc_cmd_ac_status"/>
+		</member>
+		<member name="F:AntiCheatTimer">
+			<referrer name="AntiCheat_Initialize"/>
 		</member>
 		<member name="F:AnticheatInfo">
 			<referrer name="ResetPlayerMoneyEx"/>
@@ -9120,9 +9157,6 @@
 			<referrer name="pc_cmd_createdroge"/>
 			<referrer name="pc_cmd_destroydroge"/>
 			<referrer name="pc_cmd_ernten"/>
-		</member>
-		<member name="F:DrogenTimer">
-			<referrer name="pc_cmd_hotdogkaufen"/>
 		</member>
 		<member name="F:DropLocations">
 			<referrer name="AirTrafficking_OnPlayerKeyStateChange"/>
@@ -11377,10 +11411,16 @@
 		<member name="F:PlayerFireTimer">
 			<referrer name="MP_OPC"/>
 		</member>
+		<member name="F:PlayerGraceUntil">
+			<referrer name="AntiCheat_Grace"/>
+			<referrer name="ResetAntiCheatVars"/>
+			<referrer name="AntiCheat_PlayerUpdate"/>
+		</member>
 		<member name="F:PlayerJoinTime">
 			<referrer name="AntiCheat_PlayerConnect"/>
 		</member>
 		<member name="F:PlayerLastArmour">
+			<tagname value="Float"/>
 			<referrer name="AntiCheat_PlayerConnect"/>
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
@@ -11391,6 +11431,7 @@
 			<referrer name="CheckChatSpam"/>
 		</member>
 		<member name="F:PlayerLastHealth">
+			<tagname value="Float"/>
 			<referrer name="AntiCheat_PlayerConnect"/>
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
@@ -11401,8 +11442,10 @@
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
 			<referrer name="CheckMoneyHack"/>
+			<referrer name="AntiCheat_SyncMoney"/>
 		</member>
 		<member name="F:PlayerLastPos">
+			<tagname value="Float"/>
 			<referrer name="AntiCheat_PlayerConnect"/>
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
@@ -11422,11 +11465,22 @@
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="CheckVehicleHack"/>
 		</member>
+		<member name="F:PlayerLastWarnTime">
+			<referrer name="AntiCheat_WarningDecay"/>
+			<referrer name="ResetAntiCheatVars"/>
+		</member>
 		<member name="F:PlayerLastWeapon">
 			<referrer name="AntiCheat_PlayerConnect"/>
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
-			<referrer name="CheckWeaponHack"/>
+		</member>
+		<member name="F:PlayerPunished">
+			<tagname value="bool"/>
+			<referrer name="ResetAntiCheatVars"/>
+			<referrer name="AntiCheat_PlayerUpdate"/>
+			<referrer name="PunishPlayer"/>
+			<referrer name="DelayedKick"/>
+			<referrer name="DelayedBan"/>
 		</member>
 		<member name="F:PlayerRobberyData">
 			<referrer name="Robbery_InitPlayer"/>
@@ -11442,12 +11496,16 @@
 			<referrer name="ResetAntiCheatVars"/>
 		</member>
 		<member name="F:PlayerSpeedWarnings">
+			<referrer name="AntiCheat_WarningDecay"/>
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="CheckSpeedHack"/>
+			<referrer name="pc_cmd_ac_reload"/>
 		</member>
 		<member name="F:PlayerTeleportWarnings">
+			<referrer name="AntiCheat_WarningDecay"/>
 			<referrer name="ResetAntiCheatVars"/>
 			<referrer name="CheckTeleportHack"/>
+			<referrer name="pc_cmd_ac_reload"/>
 		</member>
 		<member name="F:PlayerTitle">
 			<referrer name="givePlayerTitle"/>
@@ -11457,6 +11515,26 @@
 		</member>
 		<member name="F:PlayerVehicleEnterTime">
 			<referrer name="ResetAntiCheatVars"/>
+		</member>
+		<member name="F:PlayerWeaponAllowed">
+			<tagname value="bool"/>
+			<referrer name="CheckWeaponHack"/>
+			<referrer name="AntiCheat_WeaponAllowed"/>
+			<referrer name="AntiCheat_ClearWeapons"/>
+			<referrer name="AC_GivePlayerWeapon"/>
+			<referrer name="AC_RemovePlayerWeapon"/>
+		</member>
+		<member name="F:PlayerWeaponExcused">
+			<referrer name="AntiCheat_PlayerConnect"/>
+			<referrer name="CheckWeaponHack"/>
+			<referrer name="AC_ResetPlayerWeapons"/>
+			<referrer name="AC_RemovePlayerWeapon"/>
+		</member>
+		<member name="F:PlayerWeaponResetTime">
+			<referrer name="AntiCheat_PlayerConnect"/>
+			<referrer name="CheckWeaponHack"/>
+			<referrer name="AC_ResetPlayerWeapons"/>
+			<referrer name="AC_RemovePlayerWeapon"/>
 		</member>
 		<member name="F:PlayerWeaponShots">
 			<referrer name="ResetAntiCheatVars"/>
@@ -11801,6 +11879,12 @@
 			<referrer name="pc_cmd_createactor"/>
 			<referrer name="pc_cmd_deleteactor"/>
 		</member>
+		<member name="F:ServerBotID">
+			<referrer name="GetServerBotSlot"/>
+			<referrer name="StartServerBotPlayback"/>
+			<referrer name="ConnectServerBots"/>
+			<referrer name="RespawnServerBot"/>
+		</member>
 		<member name="F:ServerCouponPlayObj">
 			<referrer name="pc_cmd_playerobjects"/>
 		</member>
@@ -12006,6 +12090,7 @@
 			<referrer name="pc_cmd_anticheat"/>
 			<referrer name="pc_cmd_ac_status"/>
 			<referrer name="pc_cmd_ac_logs"/>
+			<referrer name="pc_cmd_ac_reload"/>
 			<referrer name="pc_cmd_ac_ban"/>
 			<referrer name="OnRconLoginAttempt"/>
 			<referrer name="WarnPlayer"/>
@@ -12785,6 +12870,7 @@
 			<referrer name="GetNearTankstellenHausID"/>
 			<referrer name="GetNearTankstelleID"/>
 			<referrer name="LoadTankstellen"/>
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="TankstellenTafelUpdate"/>
 			<referrer name="onFuelstationBoardUpdate"/>
 			<referrer name="pc_cmd_atankefill"/>
@@ -12792,7 +12878,6 @@
 			<referrer name="pc_cmd_edittstelle"/>
 			<referrer name="pc_cmd_deltstelle"/>
 			<referrer name="pc_cmd_auffuellen"/>
-			<referrer name="pc_cmd_tankstelleninfo"/>
 			<referrer name="pc_cmd_angebot"/>
 			<referrer name="pc_cmd_kaufen"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
@@ -12877,16 +12962,24 @@
 			<referrer name="AirTrafficking_OnObjectMoved"/>
 		</member>
 		<member name="F:TrainLasVenturas">
+			<referrer name="OnNPCSpawn"/>
 			<referrer name="InitBots"/>
-			<referrer name="OnPlayerSpawn"/>
 		</member>
 		<member name="F:TrainLosSantos">
+			<referrer name="OnNPCSpawn"/>
 			<referrer name="InitBots"/>
-			<referrer name="OnPlayerSpawn"/>
+		</member>
+		<member name="F:TrainRoute">
+			<referrer name="StartServerBotPlayback"/>
+		</member>
+		<member name="F:TrainRoutePos">
+			<referrer name="StartServerBotPlayback"/>
+			<referrer name="OnNPCSpawn"/>
+			<referrer name="OnNPCPlaybackEnd"/>
 		</member>
 		<member name="F:TrainSanFierro">
+			<referrer name="OnNPCSpawn"/>
 			<referrer name="InitBots"/>
-			<referrer name="OnPlayerSpawn"/>
 		</member>
 		<member name="F:TuningInfo">
 			<referrer name="CreateTuningGarage"/>
@@ -16736,6 +16829,7 @@
 		<member name="F:sqlHandle">
 			<tagname value="MySQL"/>
 			<referrer name="LogCheatIncident"/>
+			<referrer name="pc_cmd_ac_logs"/>
 			<referrer name="EnterExit_Init"/>
 			<referrer name="addEnterExit"/>
 			<referrer name="addServerTimelineEvent"/>
@@ -17196,8 +17290,6 @@
 			<referrer name="T3_GetPointInCone3D"/>
 			<referrer name="T3_GetPointOnSphere"/>
 			<referrer name="Winter_SetSnowflakeStatus"/>
-			<referrer name="CheckHealthHack"/>
-			<referrer name="CheckArmorHack"/>
 			<referrer name="ReturnHempfangRate"/>
 			<referrer name="CreateTmasten"/>
 			<referrer name="onServerLoadATMs"/>
@@ -17227,8 +17319,6 @@
 			<referrer name="T3_GetRandomHit"/>
 			<referrer name="Winter_SetSnowflakeStatus"/>
 			<referrer name="GetClosestVehicle"/>
-			<referrer name="CheckHealthHack"/>
-			<referrer name="CheckArmorHack"/>
 			<referrer name="Internal_ShowPlayerMenu"/>
 			<referrer name="pc_cmd_easteregg"/>
 			<referrer name="SpawnPlayerEx"/>
@@ -17300,7 +17390,6 @@
 			<referrer name="T3_GetArcPoints3D"/>
 			<referrer name="ProxDetector"/>
 			<referrer name="ProxDetectorDynActor"/>
-			<referrer name="CheckSpeedHack"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="rollMachine"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
@@ -17509,6 +17598,8 @@
 			<referrer name="DistanceCameraTargetToLocation"/>
 			<referrer name="Func_GetDistance"/>
 			<referrer name="GetDistance"/>
+			<referrer name="CheckHealthHack"/>
+			<referrer name="CheckArmorHack"/>
 			<referrer name="HandyAkku"/>
 			<referrer name="Airdrop_DynObjectMoved"/>
 			<referrer name="AirTrafficking_OnPlayerKeyStateChange"/>
@@ -17658,6 +17749,8 @@
 			<referrer name="GetDistance"/>
 			<referrer name="GetXYInFrontOfVehicle"/>
 			<referrer name="GetXYInFrontOfActor"/>
+			<referrer name="CheckHealthHack"/>
+			<referrer name="CheckArmorHack"/>
 			<referrer name="Internal_ShowPlayerMenu"/>
 			<referrer name="Coupon_ModelSelectionEx"/>
 			<referrer name="Halloween_RandomCreate"/>
@@ -17775,6 +17868,7 @@
 			<referrer name="T3_GetPointOnSphericalSector"/>
 			<referrer name="T3_MovePointColCutLine"/>
 			<referrer name="T3_GetPointInWallForPoint"/>
+			<referrer name="CheckSpeedHack"/>
 			<referrer name="rollMachine"/>
 			<referrer name="ConvertRouletteChipValue"/>
 			<param name="oper1">
@@ -17865,7 +17959,6 @@
 			<referrer name="GetDistance"/>
 			<referrer name="GetXYInFrontOfVehicle"/>
 			<referrer name="GetXYInFrontOfActor"/>
-			<referrer name="CheckSpeedHack"/>
 			<referrer name="ATM_onDialogResponse"/>
 			<referrer name="EndMatch"/>
 			<referrer name="OnSlotMachinesLoad"/>
@@ -18201,8 +18294,6 @@
 			<referrer name="GetDistanceBetweenPoints"/>
 			<referrer name="IsPlayerInWater"/>
 			<referrer name="floatrandomEx"/>
-			<referrer name="CheckSpeedHack"/>
-			<referrer name="CheckTeleportHack"/>
 			<referrer name="Race_PlayerConnect"/>
 			<referrer name="SaveAccount"/>
 			<referrer name="RemoveSchild"/>
@@ -20291,7 +20382,11 @@
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
 			<dependency name="operator&lt;=(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="Afk"/>
+			<dependency name="AntiCheat_SyncMoney"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="ApplyAnimation"/>
@@ -20336,7 +20431,6 @@
 			<dependency name="GetVehicleDriverEx"/>
 			<dependency name="GetVehicleHealth"/>
 			<dependency name="GetVehicleParamsEx"/>
-			<dependency name="GivePlayerMoney"/>
 			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="HideAchievement"/>
 			<dependency name="Hour"/>
@@ -20360,8 +20454,6 @@
 			<dependency name="PlayerTextDrawSetString"/>
 			<dependency name="PlayerTextDrawShow"/>
 			<dependency name="PlayerTextDrawTextSize"/>
-			<dependency name="PutPlayerInVehicle"/>
-			<dependency name="ResetPlayerMoney"/>
 			<dependency name="RobBar"/>
 			<dependency name="RobBar"/>
 			<dependency name="RobBarAllowed"/>
@@ -20374,14 +20466,12 @@
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetPlayerWantedLevelEx"/>
 			<dependency name="SetPlayerWetter"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SetVehicleHealth"/>
 			<dependency name="SetVehicleParamsEx"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SetVehicleZAngle"/>
 			<dependency name="SpielerInfo"/>
@@ -20438,6 +20528,286 @@
 			<dependency name="stvoTruckLic"/>
 			<dependency name="true"/>
 			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:AC_GivePlayerMoney" syntax="AC_GivePlayerMoney(playerid, money)">
+			<stacksize value="4"/>
+			<referrer name="GivePlayerMoneyEx"/>
+			<referrer name="AirTrafficking_OnObjectMoved"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="GivePlayerMoney"/>
+			<param name="playerid">
+			</param>
+			<param name="money">
+			</param>
+		</member>
+		<member name="M:AC_GivePlayerWeapon" syntax="AC_GivePlayerWeapon(playerid, weaponid, ammo)">
+			<stacksize value="5"/>
+			<referrer name="boxing_RestorePlayer"/>
+			<referrer name="onLoadAccount"/>
+			<referrer name="onLoadPlayerWeapons"/>
+			<referrer name="pc_cmd_givegun"/>
+			<referrer name="pc_cmd_tazer"/>
+			<referrer name="OnPlayerSpawn"/>
+			<referrer name="pc_cmd_giveweapon"/>
+			<referrer name="OnPlayerPickUpPickup"/>
+			<referrer name="OnDialogResponse"/>
+			<dependency name="GivePlayerWeapon"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="true"/>
+			<param name="playerid">
+			</param>
+			<param name="weaponid">
+			</param>
+			<param name="ammo">
+			</param>
+		</member>
+		<member name="M:AC_PutPlayerInVehicle" syntax="AC_PutPlayerInVehicle(playerid, vehicleid, seatid)">
+			<stacksize value="5"/>
+			<referrer name="createCouponCar"/>
+			<referrer name="pc_cmd_gotomark"/>
+			<referrer name="pc_cmd_marker"/>
+			<referrer name="pc_cmd_gotoort"/>
+			<referrer name="pc_cmd_goto"/>
+			<referrer name="pc_cmd_gethere"/>
+			<referrer name="pc_cmd_veh"/>
+			<referrer name="pc_cmd_parkcar"/>
+			<referrer name="pc_cmd_editcar"/>
+			<referrer name="pc_cmd_gotocp"/>
+			<referrer name="pc_cmd_gotohaus"/>
+			<referrer name="pc_cmd_supmobil"/>
+			<referrer name="pc_cmd_roller"/>
+			<referrer name="pc_cmd_fpark"/>
+			<referrer name="pc_cmd_kidnap"/>
+			<referrer name="pc_cmd_grab"/>
+			<referrer name="pc_cmd_gpark"/>
+			<referrer name="pc_cmd_parken"/>
+			<referrer name="T3_OnPlayerKeyStateChange"/>
+			<referrer name="OnTrailerUpdate"/>
+			<referrer name="OnDialogResponse"/>
+			<referrer name="endingLoadScreen"/>
+			<referrer name="AntiFahrschulDesyncs"/>
+			<referrer name="PortInZug"/>
+			<referrer name="CreateFCar"/>
+			<referrer name="AC_CheckStatus"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="PutPlayerInVehicle"/>
+			<param name="playerid">
+			</param>
+			<param name="vehicleid">
+			</param>
+			<param name="seatid">
+			</param>
+		</member>
+		<member name="M:AC_RemovePlayerWeapon" syntax="AC_RemovePlayerWeapon(playerid, weaponid)">
+			<stacksize value="8"/>
+			<referrer name="pc_cmd_tazer"/>
+			<referrer name="pc_cmd_takegun"/>
+			<dependency name="GetPlayerWeapon"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="PlayerWeaponExcused"/>
+			<dependency name="PlayerWeaponResetTime"/>
+			<dependency name="RemovePlayerWeapon"/>
+			<dependency name="false"/>
+			<dependency name="gettime"/>
+			<param name="playerid">
+			</param>
+			<param name="weaponid">
+			</param>
+		</member>
+		<member name="M:AC_ResetPlayerMoney" syntax="AC_ResetPlayerMoney(playerid)">
+			<stacksize value="4"/>
+			<referrer name="ResetPlayerMoneyEx"/>
+			<referrer name="pc_cmd_acc_lock"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="ResetPlayerMoney"/>
+			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:AC_ResetPlayerWeapons" syntax="AC_ResetPlayerWeapons(playerid)">
+			<stacksize value="8"/>
+			<referrer name="SaveAccount"/>
+			<referrer name="boxing_RestorePlayer"/>
+			<referrer name="SetBoxingPlayerConfig"/>
+			<referrer name="pc_cmd_prisoncp"/>
+			<referrer name="pc_cmd_prison"/>
+			<referrer name="pc_cmd_acc_lock"/>
+			<referrer name="pc_cmd_makeleader"/>
+			<referrer name="pc_cmd_uninvite"/>
+			<referrer name="pc_cmd_afkarrest"/>
+			<referrer name="pc_cmd_arrest"/>
+			<referrer name="pc_cmd_verlassen"/>
+			<referrer name="OnPlayerSpawn"/>
+			<referrer name="pc_cmd_stellen"/>
+			<referrer name="pc_cmd_takeguns"/>
+			<referrer name="OnDialogResponse"/>
+			<referrer name="ResetPlayerDuty"/>
+			<dependency name="AntiCheat_ClearWeapons"/>
+			<dependency name="GetPlayerWeapon"/>
+			<dependency name="PlayerWeaponExcused"/>
+			<dependency name="PlayerWeaponResetTime"/>
+			<dependency name="ResetPlayerWeapons"/>
+			<dependency name="gettime"/>
+			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:AC_SetPlayerArmour" syntax="AC_SetPlayerArmour(playerid, armour)">
+			<stacksize value="4"/>
+			<referrer name="pickupEasterEgg"/>
+			<referrer name="OnHalloweenPickupReward"/>
+			<referrer name="SaveAccount"/>
+			<referrer name="boxing_RestorePlayer"/>
+			<referrer name="SetBoxingPlayerConfig"/>
+			<referrer name="pc_cmd_setarmour"/>
+			<referrer name="pc_cmd_makeleader"/>
+			<referrer name="pc_cmd_uninvite"/>
+			<referrer name="pc_cmd_verlassen"/>
+			<referrer name="OnPlayerSpawn"/>
+			<referrer name="pc_cmd_eb"/>
+			<referrer name="pc_cmd_baseheal"/>
+			<referrer name="OnDialogResponse"/>
+			<referrer name="GodmodeCheck"/>
+			<referrer name="ResetPlayerDuty"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="SetPlayerArmour"/>
+			<param name="playerid">
+			</param>
+			<param name="armour">
+				<paraminfo>Float </paraminfo>
+			</param>
+		</member>
+		<member name="M:AC_SetPlayerHealth" syntax="AC_SetPlayerHealth(playerid, health)">
+			<stacksize value="4"/>
+			<referrer name="SetPlayerHealthEx"/>
+			<referrer name="RemoveObject"/>
+			<referrer name="boxing_RestorePlayer"/>
+			<referrer name="SetBoxingPlayerConfig"/>
+			<referrer name="pc_cmd_sethp"/>
+			<referrer name="pc_cmd_awiederbeleben"/>
+			<referrer name="pc_cmd_makeadmin"/>
+			<referrer name="pc_cmd_makeadm"/>
+			<referrer name="pc_cmd_wiederbeleben"/>
+			<referrer name="pc_cmd_afkarrest"/>
+			<referrer name="pc_cmd_arrest"/>
+			<referrer name="pc_cmd_heilen"/>
+			<referrer name="pc_cmd_verlassen"/>
+			<referrer name="OnPlayerSpawn"/>
+			<referrer name="OnPlayerDeath"/>
+			<referrer name="pc_cmd_hotdogkaufen"/>
+			<referrer name="pc_cmd_hotdog"/>
+			<referrer name="pc_cmd_buerger"/>
+			<referrer name="pc_cmd_baseheal"/>
+			<referrer name="pc_cmd_usedrugs"/>
+			<referrer name="pc_cmd_erstehilfe"/>
+			<referrer name="OnPlayerSelectedMenuRow"/>
+			<referrer name="OnPlayerUpdate"/>
+			<referrer name="OnDialogResponse"/>
+			<referrer name="OnPlayerTakeDamage"/>
+			<referrer name="GodmodeCheck"/>
+			<referrer name="Heilen"/>
+			<referrer name="LoseHealth"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="SetPlayerHealth"/>
+			<param name="playerid">
+			</param>
+			<param name="health">
+				<paraminfo>Float </paraminfo>
+			</param>
+		</member>
+		<member name="M:AC_SetPlayerPos" syntax="AC_SetPlayerPos(playerid, x, y, z)">
+			<stacksize value="6"/>
+			<referrer name="InteractEnterExit"/>
+			<referrer name="pc_cmd_gotoegg"/>
+			<referrer name="SpawnPlayerEx"/>
+			<referrer name="FastFoodStood_OnDialogResponse"/>
+			<referrer name="EndMatch"/>
+			<referrer name="boxing_ForfeitMatch"/>
+			<referrer name="SetBoxingPlayerConfig"/>
+			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Evidence_EnterExit"/>
+			<referrer name="pc_cmd_spec"/>
+			<referrer name="pc_cmd_gotomark"/>
+			<referrer name="pc_cmd_marker"/>
+			<referrer name="pc_cmd_slap"/>
+			<referrer name="pc_cmd_gotoort"/>
+			<referrer name="pc_cmd_goto"/>
+			<referrer name="pc_cmd_gethere"/>
+			<referrer name="pc_cmd_prisoncp"/>
+			<referrer name="pc_cmd_prison"/>
+			<referrer name="pc_cmd_gotocar"/>
+			<referrer name="pc_cmd_veh"/>
+			<referrer name="pc_cmd_gotopos"/>
+			<referrer name="pc_cmd_gotocp"/>
+			<referrer name="pc_cmd_gotohaus"/>
+			<referrer name="pc_cmd_createactor"/>
+			<referrer name="pc_cmd_angeln"/>
+			<referrer name="pc_cmd_verlassen"/>
+			<referrer name="pc_cmd_saveact"/>
+			<referrer name="pc_cmd_gotoairdrop"/>
+			<referrer name="OnPlayerSpawn"/>
+			<referrer name="OnVehicleDeath"/>
+			<referrer name="pc_cmd_bankrob"/>
+			<referrer name="OnPlayerEnterCheckpoint"/>
+			<referrer name="menu_TEST4_MENU"/>
+			<referrer name="T3_OnPlayerKeyStateChange"/>
+			<referrer name="OnPlayerUpdate"/>
+			<referrer name="OnDialogResponse"/>
+			<referrer name="OnPlayerTakeDamage"/>
+			<referrer name="TimeToKnast"/>
+			<referrer name="KurrierCarPlayer"/>
+			<referrer name="DeadCountdown"/>
+			<referrer name="FallPlayer"/>
+			<referrer name="LoadScreen"/>
+			<referrer name="CreateFCar"/>
+			<referrer name="AC_CheckStatus"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="SetPlayerPos"/>
+			<param name="playerid">
+			</param>
+			<param name="x">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="y">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="z">
+				<paraminfo>Float </paraminfo>
+			</param>
+		</member>
+		<member name="M:AC_SetVehiclePos" syntax="AC_SetVehiclePos(vehicleid, x, y, z)">
+			<stacksize value="6"/>
+			<referrer name="SpawnCarInGarage"/>
+			<referrer name="OpenPlayerTuning"/>
+			<referrer name="pc_cmd_gotomark"/>
+			<referrer name="pc_cmd_marker"/>
+			<referrer name="pc_cmd_gotoort"/>
+			<referrer name="pc_cmd_goto"/>
+			<referrer name="pc_cmd_gethere"/>
+			<referrer name="pc_cmd_getcar"/>
+			<referrer name="pc_cmd_gotopos"/>
+			<referrer name="pc_cmd_gotocp"/>
+			<referrer name="pc_cmd_gotohaus"/>
+			<referrer name="OnPlayerEnterCheckpoint"/>
+			<referrer name="OnTrailerUpdate"/>
+			<referrer name="OnDialogResponse"/>
+			<referrer name="AC_CheckStatus"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="IsPlayerConnected"/>
+			<dependency name="IsPlayerInVehicle"/>
+			<dependency name="SetVehiclePos"/>
+			<param name="vehicleid">
+			</param>
+			<param name="x">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="y">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="z">
+				<paraminfo>Float </paraminfo>
 			</param>
 		</member>
 		<member name="M:AMX_CompareHeaderStrings" syntax="AMX_CompareHeaderStrings(s1, s2)">
@@ -22341,9 +22711,12 @@
 			<dependency name="SendClientMessage"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
+			<dependency name="cache_delete"/>
+			<dependency name="cache_insert_id"/>
+			<dependency name="dbID"/>
 			<dependency name="false"/>
 			<dependency name="mysql_format"/>
-			<dependency name="mysql_tquery"/>
+			<dependency name="mysql_query"/>
 			<dependency name="oPosA"/>
 			<dependency name="oPosX"/>
 			<dependency name="oPosY"/>
@@ -22821,6 +23194,7 @@
 			<referrer name="OnObjectMoved"/>
 			<dependency name="operator*(Float:,_:)"/>
 			<dependency name="operator&lt;(Float:,Float:)"/>
+			<dependency name="AC_GivePlayerMoney"/>
 			<dependency name="CreatePlayerObject"/>
 			<dependency name="DestroyObject"/>
 			<dependency name="DestroyPlayerObject"/>
@@ -22831,7 +23205,6 @@
 			<dependency name="GetObjectPos"/>
 			<dependency name="GetPlayerObjectPos"/>
 			<dependency name="GivePlayerEXP"/>
-			<dependency name="GivePlayerMoney"/>
 			<dependency name="Iterator@Player"/>
 			<dependency name="JobInfo"/>
 			<dependency name="JobInfo"/>
@@ -23369,16 +23742,58 @@
 				<paraminfo>Float </paraminfo>
 			</param>
 		</member>
+		<member name="M:AntiCheat_ClearWeapons" syntax="AntiCheat_ClearWeapons(playerid)">
+			<stacksize value="2"/>
+			<referrer name="AntiCheat_PlayerConnect"/>
+			<referrer name="AC_ResetPlayerWeapons"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="false"/>
+			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:AntiCheat_Grace" syntax="AntiCheat_Grace(playerid)">
+			<stacksize value="8"/>
+			<referrer name="AntiCheat_PlayerUpdate"/>
+			<referrer name="pc_cmd_ac_reload"/>
+			<referrer name="AC_SetPlayerPos"/>
+			<referrer name="AC_SetPlayerHealth"/>
+			<referrer name="AC_SetPlayerArmour"/>
+			<referrer name="AC_GivePlayerMoney"/>
+			<referrer name="AC_ResetPlayerMoney"/>
+			<referrer name="AC_PutPlayerInVehicle"/>
+			<referrer name="AC_SetVehiclePos"/>
+			<dependency name="PlayerGraceUntil"/>
+			<dependency name="gettime"/>
+			<param name="playerid">
+			</param>
+		</member>
 		<member name="M:AntiCheat_Initialize" syntax="AntiCheat_Initialize()">
-			<stacksize value="5"/>
+			<stacksize value="8"/>
+			<referrer name="pc_cmd_ac_reload"/>
 			<referrer name="__WE_OnGameModeInit"/>
+			<dependency name="AntiCheatLastRun"/>
+			<dependency name="AntiCheatTimer"/>
+			<dependency name="KillTimer"/>
 			<dependency name="SetTimer"/>
 			<dependency name="__print"/>
+			<dependency name="gettime"/>
 			<dependency name="true"/>
+		</member>
+		<member name="M:AntiCheat_IsCheckable" syntax="AntiCheat_IsCheckable(playerid)">
+			<tagname value="bool"/>
+			<stacksize value="4"/>
+			<referrer name="AntiCheat_PlayerUpdate"/>
+			<dependency name="GetPVarInt"/>
+			<dependency name="GetPlayerState"/>
+			<dependency name="false"/>
+			<param name="playerid">
+			</param>
 		</member>
 		<member name="M:AntiCheat_PlayerConnect" syntax="AntiCheat_PlayerConnect(playerid)">
 			<stacksize value="8"/>
 			<referrer name="MP_OPC"/>
+			<dependency name="AntiCheat_ClearWeapons"/>
 			<dependency name="GetPlayerArmour"/>
 			<dependency name="GetPlayerHealth"/>
 			<dependency name="GetPlayerMoney"/>
@@ -23392,6 +23807,8 @@
 			<dependency name="PlayerLastPos"/>
 			<dependency name="PlayerLastUpdate"/>
 			<dependency name="PlayerLastWeapon"/>
+			<dependency name="PlayerWeaponExcused"/>
+			<dependency name="PlayerWeaponResetTime"/>
 			<dependency name="ResetAntiCheatVars"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -23415,7 +23832,8 @@
 		<member name="M:AntiCheat_PlayerUpdate" syntax="AntiCheat_PlayerUpdate(playerid)">
 			<stacksize value="16"/>
 			<referrer name="AntiCheat_UpdateAll"/>
-			<referrer name="OnPlayerUpdate"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="AntiCheat_IsCheckable"/>
 			<dependency name="CheckArmorHack"/>
 			<dependency name="CheckHealthHack"/>
 			<dependency name="CheckMoneyHack"/>
@@ -23431,6 +23849,7 @@
 			<dependency name="IsPlayerConnected"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="IsPlayerNPC"/>
+			<dependency name="PlayerGraceUntil"/>
 			<dependency name="PlayerLastArmour"/>
 			<dependency name="PlayerLastHealth"/>
 			<dependency name="PlayerLastMoney"/>
@@ -23438,22 +23857,60 @@
 			<dependency name="PlayerLastPos"/>
 			<dependency name="PlayerLastUpdate"/>
 			<dependency name="PlayerLastWeapon"/>
+			<dependency name="PlayerPunished"/>
 			<dependency name="gettime"/>
 			<param name="playerid">
 			</param>
 		</member>
+		<member name="M:AntiCheat_SyncMoney" syntax="AntiCheat_SyncMoney(playerid, money)">
+			<stacksize value="4"/>
+			<referrer name="AC_CheckStatus"/>
+			<dependency name="GivePlayerMoney"/>
+			<dependency name="PlayerLastMoney"/>
+			<dependency name="ResetPlayerMoney"/>
+			<param name="playerid">
+			</param>
+			<param name="money">
+			</param>
+		</member>
 		<member name="M:AntiCheat_UpdateAll" syntax="AntiCheat_UpdateAll()">
 			<attribute name="public"/>
-			<stacksize value="5"/>
+			<stacksize value="8"/>
+			<dependency name="AntiCheatLastRun"/>
 			<dependency name="AntiCheat_PlayerUpdate"/>
 			<dependency name="IsPlayerConnected"/>
 			<dependency name="IsPlayerNPC"/>
+			<dependency name="gettime"/>
+		</member>
+		<member name="M:AntiCheat_WarningDecay" syntax="AntiCheat_WarningDecay(playerid)">
+			<stacksize value="8"/>
+			<referrer name="CheckSpeedHack"/>
+			<referrer name="CheckTeleportHack"/>
+			<dependency name="PlayerLastWarnTime"/>
+			<dependency name="PlayerSpeedWarnings"/>
+			<dependency name="PlayerTeleportWarnings"/>
+			<dependency name="gettime"/>
+			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:AntiCheat_WeaponAllowed" syntax="AntiCheat_WeaponAllowed(playerid, weapon)">
+			<tagname value="bool"/>
+			<stacksize value="1"/>
+			<referrer name="CheckWeaponHack"/>
+			<referrer name="SavePlayerWeapons"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="false"/>
+			<dependency name="true"/>
+			<param name="playerid">
+			</param>
+			<param name="weapon">
+			</param>
 		</member>
 		<member name="M:AntiFahrschulDesyncs" syntax="AntiFahrschulDesyncs(playerid, vehicleid)">
 			<attribute name="public"/>
-			<stacksize value="5"/>
+			<stacksize value="6"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="DeletePVar"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<param name="playerid">
 			</param>
 			<param name="vehicleid">
@@ -26768,7 +27225,7 @@
 		<member name="M:Ban" syntax="Ban(playerid)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="PunishPlayer"/>
+			<referrer name="DelayedBan"/>
 			<referrer name="pc_cmd_ac_ban"/>
 			<referrer name="EndIPBan"/>
 			<param name="playerid">
@@ -29183,6 +29640,7 @@
 		<member name="M:Casino_OnPlayerKeyStateChange" syntax="Casino_OnPlayerKeyStateChange(playerid, newkeys, oldkeys)">
 			<stacksize value="7"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="Blackjack_OnPlayerKeyStateChange"/>
 			<dependency name="IsAntiInteriorFlucht"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
@@ -29191,7 +29649,6 @@
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SlotMachines_OnPlayerKeyStateChange"/>
@@ -29518,11 +29975,10 @@
 		<member name="M:CheckArmorHack" syntax="CheckArmorHack(playerid, armour, currentTime)">
 			<stacksize value="137"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
-			<dependency name="operator-(Float:,_:)"/>
-			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="operator-(Float:,Float:)"/>
+			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_KICK"/>
 			<dependency name="PlayerLastArmour"/>
 			<dependency name="PlayerLastUpdate"/>
 			<dependency name="PunishPlayer"/>
@@ -29540,7 +29996,6 @@
 		<member name="M:CheckChatSpam" syntax="CheckChatSpam(playerid)">
 			<stacksize value="137"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_KICK"/>
 			<dependency name="PlayerChatMessages"/>
 			<dependency name="PlayerLastChatTime"/>
 			<dependency name="PunishPlayer"/>
@@ -29589,11 +30044,10 @@
 		<member name="M:CheckHealthHack" syntax="CheckHealthHack(playerid, health, currentTime)">
 			<stacksize value="137"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
-			<dependency name="operator-(Float:,_:)"/>
-			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="operator-(Float:,Float:)"/>
+			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_KICK"/>
 			<dependency name="PlayerLastHealth"/>
 			<dependency name="PlayerLastUpdate"/>
 			<dependency name="PunishPlayer"/>
@@ -29608,11 +30062,10 @@
 			<param name="currentTime">
 			</param>
 		</member>
-		<member name="M:CheckMoneyHack" syntax="CheckMoneyHack(playerid, money, currentTime)">
+		<member name="M:CheckMoneyHack" syntax="CheckMoneyHack(playerid, money)">
 			<stacksize value="137"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_BAN"/>
 			<dependency name="PlayerLastMoney"/>
 			<dependency name="PunishPlayer"/>
 			<dependency name="SpielerInfo"/>
@@ -29622,21 +30075,17 @@
 			</param>
 			<param name="money">
 			</param>
-			<param name="currentTime">
-			</param>
 		</member>
 		<member name="M:CheckSpeedHack" syntax="CheckSpeedHack(playerid, posX, posY, posZ, currentTime)">
 			<stacksize value="267"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
-			<dependency name="operator/(Float:,_:)"/>
-			<dependency name="operator*(Float:,Float:)"/>
-			<dependency name="Float:operator=(_:)"/>
+			<dependency name="operator/(Float:,Float:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
+			<dependency name="AntiCheat_WarningDecay"/>
 			<dependency name="GetDistanceBetweenPoints"/>
 			<dependency name="GetPlayerState"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_KICK"/>
 			<dependency name="PlayerLastPos"/>
 			<dependency name="PlayerLastPos"/>
 			<dependency name="PlayerLastUpdate"/>
@@ -29644,6 +30093,7 @@
 			<dependency name="PunishPlayer"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SpielerInfo"/>
+			<dependency name="float"/>
 			<dependency name="format"/>
 			<dependency name="sAdmin"/>
 			<param name="playerid">
@@ -29673,12 +30123,11 @@
 		<member name="M:CheckTeleportHack" syntax="CheckTeleportHack(playerid, posX, posY, posZ, currentTime)">
 			<stacksize value="266"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
-			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
+			<dependency name="AntiCheat_WarningDecay"/>
 			<dependency name="GetDistanceBetweenPoints"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_KICK"/>
 			<dependency name="PlayerLastPos"/>
 			<dependency name="PlayerLastPos"/>
 			<dependency name="PlayerLastUpdate"/>
@@ -29708,7 +30157,6 @@
 			<dependency name="GetPlayerVehicleID"/>
 			<dependency name="IsPlayerInVehicle"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_KICK"/>
 			<dependency name="PlayerLastVehicle"/>
 			<dependency name="PunishPlayer"/>
 			<dependency name="SpielerInfo"/>
@@ -29717,22 +30165,29 @@
 			<param name="playerid">
 			</param>
 		</member>
-		<member name="M:CheckWeaponHack" syntax="CheckWeaponHack(playerid, weapon, currentTime)">
-			<stacksize value="134"/>
+		<member name="M:CheckWeaponHack" syntax="CheckWeaponHack(playerid, weapon)">
+			<stacksize value="160"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
-			<dependency name="IsValidWeapon"/>
+			<dependency name="AntiCheat_WeaponAllowed"/>
+			<dependency name="GetPlayerVehicleID"/>
+			<dependency name="GetVehicleModel"/>
+			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="OnPlayerCheatDetected"/>
-			<dependency name="PUNISHMENT_KICK"/>
-			<dependency name="PlayerLastWeapon"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="PlayerWeaponAllowed"/>
+			<dependency name="PlayerWeaponExcused"/>
+			<dependency name="PlayerWeaponResetTime"/>
 			<dependency name="PunishPlayer"/>
 			<dependency name="SpielerInfo"/>
+			<dependency name="WaffenName"/>
+			<dependency name="WaffenName"/>
 			<dependency name="format"/>
+			<dependency name="gettime"/>
 			<dependency name="sAdmin"/>
+			<dependency name="true"/>
 			<param name="playerid">
 			</param>
 			<param name="weapon">
-			</param>
-			<param name="currentTime">
 			</param>
 		</member>
 		<member name="M:CheckedAccount" syntax="CheckedAccount(playerid)">
@@ -30695,18 +31150,18 @@
 			</param>
 			<library>amx_assembly codescan</library>
 		</member>
-		<member name="M:ConnectNPC" syntax="ConnectNPC(name[], script[])">
-			<attribute name="native"/>
-			<referrer name="InitBots"/>
-			<param name="name">
-				<paraminfo> [] </paraminfo>
-				The name the NPC should connect as.  Must follow the same rules as normal player  names
-			</param>
-			<param name="script">
-				<paraminfo> [] </paraminfo>
-				The NPC script name that is located in the <b>npcmodes</b> folder (without the  .amx extension)
-			</param>
-			<library>omp_core</library>  <summary>Connect an NPC to the server.</summary>      <seealso name="IsPlayerNPC" />  <seealso name="OnPlayerConnect" />  <remarks>NPCs do not have nametags.  These can be scripted with  <a href="#Attach3DTextLabelToPlayer">Attach3DTextLabelToPlayer</a>.</remarks>  <returns>This function always return <b><c>1</c></b>.</returns> 
+		<member name="M:ConnectServerBots" syntax="ConnectServerBots()">
+			<attribute name="public"/>
+			<stacksize value="5"/>
+			<dependency name="BOT_TRAIN_LS"/>
+			<dependency name="BOT_TRAIN_LV"/>
+			<dependency name="BOT_TRAIN_SF"/>
+			<dependency name="BOT_ZIVI"/>
+			<dependency name="MAX_SERVER_BOTS"/>
+			<dependency name="NPC_Create"/>
+			<dependency name="NPC_Spawn"/>
+			<dependency name="ServerBotID"/>
+			<dependency name="__printf"/>
 		</member>
 		<member name="M:ConvertRouletteChipValue" syntax="ConvertRouletteChipValue(value)">
 			<stacksize value="23"/>
@@ -31487,6 +31942,7 @@
 			<referrer name="@Load_Map"/>
 			<referrer name="SAPD_Rodeo_Init"/>
 			<referrer name="InitLosSantosBank"/>
+			<referrer name="NoobSpawn_LosSantos_Init"/>
 			<referrer name="LosSantos_AirportInt_init"/>
 			<referrer name="Eddy_Init"/>
 			<referrer name="Init_BoatShopMap"/>
@@ -31718,6 +32174,8 @@
 			<referrer name="OnDialogResponse"/>
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="Attach3DTextLabelToVehicle"/>
 			<dependency name="CreateDynamic3DTextLabel"/>
 			<dependency name="DOOR"/>
@@ -31733,10 +32191,8 @@
 			<dependency name="Licht"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SetVehicleHealth"/>
@@ -32291,7 +32747,7 @@
 			<library>omp_textdraw</library>  <summary>Creates a textdraw for a single player.  This can be used as a way around the <a href="#TextDrawCreate">global</a>  text-draw limit.</summary>          <seealso name="PlayerTextDrawDestroy" />  <seealso name="PlayerTextDrawColour" />  <seealso name="PlayerTextDrawBoxColour" />  <seealso name="PlayerTextDrawBackgroundColour" />  <seealso name="PlayerTextDrawAlignment" />  <seealso name="PlayerTextDrawFont" />  <seealso name="PlayerTextDrawLetterSize" />  <seealso name="PlayerTextDrawTextSize" />  <seealso name="PlayerTextDrawSetOutline" />  <seealso name="PlayerTextDrawSetShadow" />  <seealso name="PlayerTextDrawSetProportional" />  <seealso name="PlayerTextDrawUseBox" />  <seealso name="PlayerTextDrawSetString" />  <seealso name="PlayerTextDrawShow" />  <seealso name="PlayerTextDrawHide" />  <remarks>  If you choose values for y that are less than 1, the first text row will be invisible and only  the shadow is visible.<br />  If part of the text is off-screen, the colour of the text will not show, only the shadow (if enabled)  will. <br />  </remarks>  <remarks>  Maximum length of textdraw is <b><c>800</c></b> characters.<br />  If you use colour codes (such as <b><c>~R~ ~G~</c></b>) beyond 255th character the legacy (SA:MP) client  will  crash trying to display the textdraw. <br />  </remarks>  <remarks>Keyboard key mapping codes (such as <b><c>~k~~VEHICLE_ENTER_EXIT~</c></b> Doesn't work beyond  255th character. </remarks>  <remarks>  The x, y coordinate is the top left coordinate for the text draw area based on a <b><c>640x480</c></b>  "canvas" (irrespective of screen resolution).  If you plan on using <a href="#PlayerTextDrawAlignment">PlayerTextDrawAlignment</a>  with alignment <b><c>3</c></b> (right), the x, y coordinate is the top right coordinate for the text  draw.<br />  This function merely CREATES the textdraw, you must use <a href="#PlayerTextDrawShow">PlayerTextDrawShow</a>  to show it to a player.<br />  It is recommended to use WHOLE numbers instead of decimal positions when creating player textdraws  to ensure resolution friendly design. <br />  </remarks>  <remarks>Player-textdraws are automatically destroyed when a player disconnects.</remarks>  <returns>The ID of the created textdraw.</returns> 
 		</member>
 		<member name="M:CreateRaceTable" syntax="CreateRaceTable()">
-			<stacksize value="4006"/>
+			<stacksize value="6006"/>
 			<referrer name="Race_Init"/>
 			<dependency name="mysql_tquery"/>
 			<dependency name="sqlHandle"/>
@@ -32801,6 +33257,7 @@
 		<member name="M:DeadCountdown" syntax="DeadCountdown(playerid)">
 			<attribute name="public"/>
 			<stacksize value="14"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="DeadTimer"/>
 			<dependency name="FallPlayerTimer"/>
 			<dependency name="GetPlayerPos"/>
@@ -32811,7 +33268,6 @@
 			<dependency name="ResetPlayerDuty"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SpielerInfo"/>
@@ -33246,10 +33702,19 @@
 			<param name="price">
 			</param>
 		</member>
+		<member name="M:DelayedBan" syntax="DelayedBan(playerid)">
+			<attribute name="public"/>
+			<stacksize value="3"/>
+			<dependency name="Ban"/>
+			<dependency name="PlayerPunished"/>
+			<param name="playerid">
+			</param>
+		</member>
 		<member name="M:DelayedKick" syntax="DelayedKick(playerid)">
 			<attribute name="public"/>
 			<stacksize value="3"/>
 			<dependency name="Kick"/>
+			<dependency name="PlayerPunished"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -34439,6 +34904,7 @@
 			<referrer name="onPlayerStartChangeEmail"/>
 			<referrer name="onCheckEmailBlacklist"/>
 			<referrer name="PlayerEmail_DialogResponse"/>
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="Group_DialogResponse"/>
 			<referrer name="FastFoodStood_OnDialogResponse"/>
 			<referrer name="MobilePhone_OnDialogResponse"/>
@@ -34550,7 +35016,6 @@
 			<referrer name="pc_cmd_kofferraum"/>
 			<referrer name="pc_cmd_auffuellen"/>
 			<referrer name="pc_cmd_beliefern"/>
-			<referrer name="pc_cmd_tankstelleninfo"/>
 			<referrer name="pc_cmd_kanister"/>
 			<referrer name="pc_cmd_connection"/>
 			<referrer name="pc_cmd_buygun"/>
@@ -35899,6 +36364,7 @@
 			<stacksize value="97"/>
 			<referrer name="Boxer_OnPlayerGiveDamage"/>
 			<dependency name="operator*(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="E_BET"/>
 			<dependency name="E_SCORE"/>
 			<dependency name="GivePlayerMoneyEx"/>
@@ -35907,7 +36373,6 @@
 			<dependency name="ReturnPlayerName"/>
 			<dependency name="ReturnPlayerName"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="UpdateDynamic3DTextLabelText"/>
 			<dependency name="arenaLabel"/>
 			<dependency name="boxing_RestorePlayer"/>
@@ -36017,11 +36482,11 @@
 			<stacksize value="7"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="TogglePlayerControllable"/>
 			<dependency name="false"/>
@@ -36142,9 +36607,9 @@
 		<member name="M:FallPlayer" syntax="FallPlayer(playerid)">
 			<attribute name="public"/>
 			<stacksize value="13"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="ApplyAnimationEx"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="Tot_Int"/>
 			<dependency name="Tot_World"/>
@@ -36345,6 +36810,7 @@
 			<referrer name="OnDialogResponse"/>
 			<dependency name="operator*(_no_itertag:,_:)"/>
 			<dependency name="operator+(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="ActorID"/>
 			<dependency name="ActorRot"/>
 			<dependency name="ActorSkin"/>
@@ -36383,7 +36849,6 @@
 			<dependency name="ObjRotY"/>
 			<dependency name="ObjRotZ"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="ShowModelSelectionMenuEx"/>
 			<dependency name="false"/>
 			<dependency name="fcheckpointid"/>
@@ -36884,7 +37349,6 @@
 			<dependency name="mysql_GetString"/>
 			<dependency name="sGRank"/>
 			<dependency name="sGruppe"/>
-			<dependency name="sRank"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -37228,6 +37692,8 @@
 		</member>
 		<member name="M:Get2DZoneName" syntax="Get2DZoneName(x, y, zone[], len)">
 			<stacksize value="8"/>
+			<referrer name="ShowTankstellenInfo"/>
+			<referrer name="OnDialogResponse"/>
 			<dependency name="operator&gt;=(Float:,Float:)"/>
 			<dependency name="operator&lt;=(Float:,Float:)"/>
 			<dependency name="Zones"/>
@@ -39575,6 +40041,7 @@
 			<referrer name="mS_DestroySelectionMenu"/>
 			<referrer name="OnPlayerClickTextDraw"/>
 			<referrer name="OnPlayerClickPlayerTextDraw"/>
+			<referrer name="AntiCheat_IsCheckable"/>
 			<referrer name="InteractEnterExit"/>
 			<referrer name="OnRconLoginAttempt"/>
 			<referrer name="AdmDuty"/>
@@ -40795,6 +41262,7 @@
 			<referrer name="IsPlayerSwimmingEx"/>
 			<referrer name="GetVehicleDriverEx"/>
 			<referrer name="IsPlayerFlyAnim"/>
+			<referrer name="AntiCheat_IsCheckable"/>
 			<referrer name="CheckSpeedHack"/>
 			<referrer name="UpdateSpectateStatus"/>
 			<referrer name="IsPlayerInCasino"/>
@@ -40866,6 +41334,7 @@
 			<referrer name="GetVehicleDriverEx"/>
 			<referrer name="GetXYInFrontOfPlayer"/>
 			<referrer name="IsInWaterCar"/>
+			<referrer name="CheckWeaponHack"/>
 			<referrer name="CheckVehicleHack"/>
 			<referrer name="UpdateSpectateStatus"/>
 			<referrer name="onSelectedVehicleRadio"/>
@@ -41050,6 +41519,8 @@
 			<referrer name="HasExtinguisher"/>
 			<referrer name="AntiCheat_PlayerConnect"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
+			<referrer name="AC_ResetPlayerWeapons"/>
+			<referrer name="AC_RemovePlayerWeapon"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUpdate"/>
 			<referrer name="OnDialogResponse"/>
@@ -41463,6 +41934,16 @@
 			</param>
 			<library>omp_variable</library>  <summary>Gets an integer server variable's value.</summary>    <seealso name="SetSVarInt" />  <seealso name="SetSVarString" />  <seealso name="GetSVarString" />  <seealso name="SetSVarFloat" />  <seealso name="GetSVarFloat" />  <seealso name="DeleteSVar" />  <returns>The integer value of the specified server variable.  It will still return <b><c>0</c></b>  if the variable is not set.</returns> 
 		</member>
+		<member name="M:GetServerBotSlot" syntax="GetServerBotSlot(npcid)">
+			<stacksize value="2"/>
+			<referrer name="OnNPCSpawn"/>
+			<referrer name="OnNPCPlaybackEnd"/>
+			<referrer name="OnNPCDeath"/>
+			<dependency name="MAX_SERVER_BOTS"/>
+			<dependency name="ServerBotID"/>
+			<param name="npcid">
+			</param>
+		</member>
 		<member name="M:GetTagIDFromIndex" syntax="GetTagIDFromIndex(index)">
 			<stacksize value="8"/>
 			<referrer name="GetTagIDFromName"/>
@@ -41763,6 +42244,7 @@
 			<referrer name="Android_OnYSIInit"/>
 			<referrer name="Iter_Func@VehicleOccupant"/>
 			<referrer name="IsInWaterCar"/>
+			<referrer name="CheckWeaponHack"/>
 			<referrer name="IsATraffickingPlane"/>
 			<referrer name="IsAFahrrad"/>
 			<referrer name="IsAMotorrad"/>
@@ -42313,9 +42795,8 @@
 		<member name="M:GivePlayerMoney" syntax="GivePlayerMoney(playerid, money)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="GivePlayerMoneyEx"/>
-			<referrer name="AirTrafficking_OnObjectMoved"/>
-			<referrer name="AC_CheckStatus"/>
+			<referrer name="AntiCheat_SyncMoney"/>
+			<referrer name="AC_GivePlayerMoney"/>
 			<param name="playerid">
 				The ID of the player to give money to or take money from
 			</param>
@@ -42388,6 +42869,7 @@
 			<referrer name="PayDay"/>
 			<referrer name="TuningAnmelden"/>
 			<referrer name="AC_CheckStatus"/>
+			<dependency name="AC_GivePlayerMoney"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -42395,7 +42877,6 @@
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerMoneyEx"/>
 			<dependency name="GivePlayerEXP"/>
-			<dependency name="GivePlayerMoney"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="PaybackCardTD"/>
 			<dependency name="PaybackKarte"/>
@@ -42427,15 +42908,7 @@
 			<tagname value="bool"/>
 			<attribute name="native"/>
 			<referrer name="RemovePlayerWeaponEx"/>
-			<referrer name="boxing_RestorePlayer"/>
-			<referrer name="onLoadAccount"/>
-			<referrer name="onLoadPlayerWeapons"/>
-			<referrer name="pc_cmd_givegun"/>
-			<referrer name="pc_cmd_tazer"/>
-			<referrer name="OnPlayerSpawn"/>
-			<referrer name="pc_cmd_giveweapon"/>
-			<referrer name="OnPlayerPickUpPickup"/>
-			<referrer name="OnDialogResponse"/>
+			<referrer name="AC_GivePlayerWeapon"/>
 			<param name="playerid">
 				The ID of the player to give a weapon to
 			</param>
@@ -42547,13 +43020,13 @@
 			<stacksize value="171"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_SetPlayerArmour"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="GetPVarFloat"/>
 			<dependency name="GetPlayerHealth"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerArmour"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="format"/>
@@ -42979,6 +43452,7 @@
 			<dependency name="operator==(Float:,_:)"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
 			<dependency name="operator&lt;(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="GetDistanceBetweenPlayersEx"/>
 			<dependency name="GetPVarInt"/>
@@ -42989,7 +43463,6 @@
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="TogglePlayerControllable"/>
@@ -44220,13 +44693,14 @@
 			<dependency name="BotMaut"/>
 			<dependency name="BotMichelle"/>
 			<dependency name="BotTracy"/>
-			<dependency name="ConnectNPC"/>
 			<dependency name="CreateDynamicActor"/>
 			<dependency name="Iter_AddStaticVehicleEx"/>
 			<dependency name="SetPVarInt"/>
+			<dependency name="SetTimer"/>
 			<dependency name="TrainLasVenturas"/>
 			<dependency name="TrainLosSantos"/>
 			<dependency name="TrainSanFierro"/>
+			<dependency name="false"/>
 		</member>
 		<member name="M:InitHalloweenEvent" syntax="InitHalloweenEvent()">
 			<stacksize value="3"/>
@@ -44997,6 +45471,7 @@
 		<member name="M:InteractEnterExit" syntax="InteractEnterExit(playerid)">
 			<stacksize value="8"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="GameTextForPlayer"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="IsAntiInteriorFlucht"/>
@@ -45005,7 +45480,6 @@
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="TogglePlayerControllable"/>
@@ -45889,6 +46363,7 @@
 			<referrer name="CountConnectedPlayers"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
 			<referrer name="pc_cmd_ac_ban"/>
+			<referrer name="AC_SetVehiclePos"/>
 			<referrer name="ShowPlayerHelpDialog"/>
 			<referrer name="UpdateSpectateStatus"/>
 			<referrer name="Race_PlayerDeath"/>
@@ -46115,6 +46590,7 @@
 			<referrer name="AntiCheat_PlayerUpdate"/>
 			<referrer name="CheckSpeedHack"/>
 			<referrer name="CheckTeleportHack"/>
+			<referrer name="CheckWeaponHack"/>
 			<referrer name="InteractEnterExit"/>
 			<referrer name="UpdateSpectateStatus"/>
 			<referrer name="SpawnPlayerEx"/>
@@ -46536,6 +47012,7 @@
 			<tagname value="bool"/>
 			<attribute name="native"/>
 			<referrer name="CheckVehicleHack"/>
+			<referrer name="AC_SetVehiclePos"/>
 			<param name="playerid">
 				ID of the player
 			</param>
@@ -46982,7 +47459,6 @@
 		</member>
 		<member name="M:IsValidWeapon" syntax="IsValidWeapon(weaponid)">
 			<stacksize value="1"/>
-			<referrer name="CheckWeaponHack"/>
 			<dependency name="false"/>
 			<dependency name="true"/>
 			<param name="weaponid">
@@ -49324,6 +49800,7 @@
 			<referrer name="ShowActionText"/>
 			<referrer name="Winter_SetSnowflakeStatus"/>
 			<referrer name="Winter_SetColdBreathStatus"/>
+			<referrer name="AntiCheat_Initialize"/>
 			<referrer name="ShowPlayerHelpDialog"/>
 			<referrer name="MutePlayer"/>
 			<referrer name="PrisonPlayer"/>
@@ -49378,7 +49855,6 @@
 			<referrer name="OnPlayerSpawn"/>
 			<referrer name="OnPlayerDeath"/>
 			<referrer name="OnVehicleDeath"/>
-			<referrer name="pc_cmd_hotdogkaufen"/>
 			<referrer name="pc_cmd_bankrob"/>
 			<referrer name="pc_cmd_dashcam"/>
 			<referrer name="pc_cmd_accept"/>
@@ -49489,7 +49965,8 @@
 		</member>
 		<member name="M:KurrierCarPlayer" syntax="KurrierCarPlayer(playerid)">
 			<attribute name="public"/>
-			<stacksize value="87"/>
+			<stacksize value="88"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="CountdownDraw"/>
 			<dependency name="CountdownDraw"/>
 			<dependency name="DeleteVehicle"/>
@@ -49505,7 +49982,6 @@
 			<dependency name="PlayerTextDrawHide"/>
 			<dependency name="PlayerTextDrawSetString"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="cellmax"/>
@@ -50069,6 +50545,7 @@
 		<member name="M:LoadScreen" syntax="LoadScreen(playerid, vehicleid)">
 			<attribute name="public"/>
 			<stacksize value="20"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="ApplyAnimation"/>
 			<dependency name="ClearChat"/>
 			<dependency name="GetVehicleBoot"/>
@@ -50078,7 +50555,6 @@
 			<dependency name="LoadingScreen"/>
 			<dependency name="PlayerTextDrawHide"/>
 			<dependency name="SetPlayerAttachedObject"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SetVehicleParamsCarDoors"/>
 			<dependency name="false"/>
@@ -50587,11 +51063,11 @@
 		</member>
 		<member name="M:LoseHealth" syntax="LoseHealth(playerid)">
 			<attribute name="public"/>
-			<stacksize value="5"/>
+			<stacksize value="6"/>
 			<dependency name="operator-(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="Afk"/>
 			<dependency name="GetPlayerHealth"/>
-			<dependency name="SetPlayerHealth"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -50778,7 +51254,6 @@
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerMapIconEx"/>
 			<dependency name="SetSpawnInfo"/>
-			<dependency name="SpawnPlayer"/>
 			<dependency name="SpectateTD"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -51713,6 +52188,71 @@
 			</param>
 			<library>y_utils - maths</library>        <returns>  Is the value outside the given range.  </returns>  <remarks>  Equivalent to:  <code>		(%1) &lt;= (%0) &lt; (%2)</code>  </remarks> 
 		</member>
+		<member name="M:NPC_Create" syntax="NPC_Create(name[])">
+			<attribute name="native"/>
+			<referrer name="ConnectServerBots"/>
+			<param name="name">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:NPC_PutInVehicle" syntax="NPC_PutInVehicle(npcid, vehicleid, seatid)">
+			<tagname value="bool"/>
+			<attribute name="native"/>
+			<referrer name="OnNPCSpawn"/>
+			<param name="npcid">
+			</param>
+			<param name="vehicleid">
+			</param>
+			<param name="seatid">
+			</param>
+		</member>
+		<member name="M:NPC_SetInvulnerable" syntax="NPC_SetInvulnerable(npcid, toggle)">
+			<attribute name="native"/>
+			<referrer name="OnNPCSpawn"/>
+			<param name="npcid">
+			</param>
+			<param name="toggle">
+				<paraminfo>bool </paraminfo>
+			</param>
+		</member>
+		<member name="M:NPC_Spawn" syntax="NPC_Spawn(npcid)">
+			<attribute name="native"/>
+			<referrer name="ConnectServerBots"/>
+			<referrer name="RespawnServerBot"/>
+			<param name="npcid">
+			</param>
+		</member>
+		<member name="M:NPC_StartPlayback" syntax="NPC_StartPlayback(npcid, recordName[], autoUnload, startX, startY, startZ, rotX, rotY, rotZ)">
+			<tagname value="bool"/>
+			<attribute name="native"/>
+			<referrer name="StartServerBotPlayback"/>
+			<param name="npcid">
+			</param>
+			<param name="recordName">
+				<paraminfo> [] </paraminfo>
+			</param>
+			<param name="autoUnload">
+				<paraminfo>bool </paraminfo>
+			</param>
+			<param name="startX">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="startY">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="startZ">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="rotX">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="rotY">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="rotZ">
+				<paraminfo>Float </paraminfo>
+			</param>
+		</member>
 		<member name="M:NagelBandCount" syntax="NagelBandCount()">
 			<stacksize value="3"/>
 			<referrer name="pc_cmd_nagelband"/>
@@ -51769,9 +52309,10 @@
 			</param>
 		</member>
 		<member name="M:NoobSpawn_LosSantos_Init" syntax="NoobSpawn_LosSantos_Init()">
-			<stacksize value="11"/>
+			<stacksize value="16"/>
 			<referrer name="MappingsInit"/>
 			<dependency name="ApplyActorAnimation"/>
+			<dependency name="CreateDynamicObject"/>
 			<dependency name="Iter_CreateActor"/>
 			<dependency name="false"/>
 			<dependency name="true"/>
@@ -52101,7 +52642,11 @@
 		</member>
 		<member name="M:OnAntiCheatLogsLoaded" syntax="OnAntiCheatLogsLoaded(playerid)">
 			<attribute name="public"/>
-			<stacksize value="1"/>
+			<stacksize value="264"/>
+			<dependency name="SendClientMessage"/>
+			<dependency name="cache_get_row_count"/>
+			<dependency name="cache_get_value_name"/>
+			<dependency name="format"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -52187,7 +52732,7 @@
 		</member>
 		<member name="M:OnDialogResponse" syntax="OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])">
 			<attribute name="public"/>
-			<stacksize value="3990"/>
+			<stacksize value="4120"/>
 			<dependency name="operator-(_:,Float:)"/>
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="operator/(Float:,_:)"/>
@@ -52197,6 +52742,13 @@
 			<dependency name="operator&gt;(Float:,Float:)"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
 			<dependency name="operator&lt;(Float:,Float:)"/>
+			<dependency name="AC_GivePlayerWeapon"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
+			<dependency name="AC_SetPlayerHealth"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="ATMInfo"/>
 			<dependency name="ATMInfo"/>
 			<dependency name="ATMKaputt"/>
@@ -52444,8 +52996,6 @@
 			<dependency name="DIALOG_STORE_UPGRADESK"/>
 			<dependency name="DIALOG_STORE_UPGRADESP"/>
 			<dependency name="DIALOG_TANKSTELLENINFO"/>
-			<dependency name="DIALOG_TANKSTELLENINFO2"/>
-			<dependency name="DIALOG_TANKSTELLENINFO3"/>
 			<dependency name="DIALOG_TANKSTELLE_PREISE"/>
 			<dependency name="DIALOG_TANKSTELLE_UPGRADES"/>
 			<dependency name="DIALOG_TANKSTELLE_UPGRADESK"/>
@@ -52531,6 +53081,7 @@
 			<dependency name="GaragenInfo"/>
 			<dependency name="GaragenInfo"/>
 			<dependency name="GeldkofferTimer"/>
+			<dependency name="Get2DZoneName"/>
 			<dependency name="GetAge"/>
 			<dependency name="GetKeyName"/>
 			<dependency name="GetKeyName"/>
@@ -52565,7 +53116,6 @@
 			<dependency name="GetXYInFrontOfVehicle"/>
 			<dependency name="GivePlayerEXP"/>
 			<dependency name="GivePlayerMoneyEx"/>
-			<dependency name="GivePlayerWeapon"/>
 			<dependency name="GlobalVars"/>
 			<dependency name="GovVars"/>
 			<dependency name="Group_DialogResponse"/>
@@ -52664,13 +53214,11 @@
 			<dependency name="ProjektleiterHelp"/>
 			<dependency name="ProjektleiterHelp"/>
 			<dependency name="ProxDetector"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="Radio"/>
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
 			<dependency name="RemovePlayerAttachedObject"/>
 			<dependency name="RemovePlayerFromVehicle"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SanNewsDuty"/>
 			<dependency name="SaveATMById"/>
 			<dependency name="SaveAmmunationById"/>
@@ -52695,17 +53243,14 @@
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPVarString"/>
 			<dependency name="SetPlayerAmmo"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerAttachedObject"/>
 			<dependency name="SetPlayerCheckpointEx"/>
 			<dependency name="SetPlayerColor"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerFightingStyle"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerInterior"/>
 			<dependency name="SetPlayerMarkerForPlayer"/>
 			<dependency name="SetPlayerName"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerSkin"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetPlayerWantedLevelEx"/>
@@ -52715,7 +53260,6 @@
 			<dependency name="SetVehicleHealth"/>
 			<dependency name="SetVehicleParamsCarDoors"/>
 			<dependency name="SetVehicleParamsEx"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleToRespawn"/>
 			<dependency name="ShowAchievement"/>
 			<dependency name="ShowAdminBefehle"/>
@@ -52726,6 +53270,7 @@
 			<dependency name="ShowPlayerNameTagForPlayer"/>
 			<dependency name="ShowPlayerTutorial"/>
 			<dependency name="ShowStats"/>
+			<dependency name="ShowTankstellenInfo"/>
 			<dependency name="SkinordnungAztecas"/>
 			<dependency name="SkinordnungBallas"/>
 			<dependency name="SkinordnungBikers"/>
@@ -52835,6 +53380,7 @@
 			<dependency name="boot"/>
 			<dependency name="cache_delete"/>
 			<dependency name="cache_get_value_name"/>
+			<dependency name="cache_insert_id"/>
 			<dependency name="cache_num_rows"/>
 			<dependency name="cellmax"/>
 			<dependency name="dbID"/>
@@ -52960,7 +53506,6 @@
 			<dependency name="jiGehalt"/>
 			<dependency name="lights"/>
 			<dependency name="mysql_GetInt"/>
-			<dependency name="mysql_GetIntEx"/>
 			<dependency name="mysql_GetString"/>
 			<dependency name="mysql_GetString"/>
 			<dependency name="mysql_ReturnBetaKey"/>
@@ -53242,11 +53787,11 @@
 		<member name="M:OnHalloweenPickupReward" syntax="OnHalloweenPickupReward(playerid)">
 			<attribute name="public"/>
 			<stacksize value="136"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="GivePlayerEXP"/>
 			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="SendClientMessageToAll"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -53388,6 +53933,49 @@
 			<dependency name="vehTankArt"/>
 			<dependency name="vehVerbrauch"/>
 		</member>
+		<member name="M:OnNPCDeath" syntax="OnNPCDeath(npcid, killerid, reason)">
+			<attribute name="public"/>
+			<stacksize value="8"/>
+			<dependency name="GetServerBotSlot"/>
+			<dependency name="SetTimerEx"/>
+			<dependency name="false"/>
+			<param name="npcid">
+			</param>
+			<param name="killerid">
+			</param>
+			<param name="reason">
+			</param>
+		</member>
+		<member name="M:OnNPCPlaybackEnd" syntax="OnNPCPlaybackEnd(npcid, recordid)">
+			<attribute name="public"/>
+			<stacksize value="5"/>
+			<dependency name="BOT_ZIVI"/>
+			<dependency name="GetServerBotSlot"/>
+			<dependency name="StartServerBotPlayback"/>
+			<dependency name="TrainRoutePos"/>
+			<param name="npcid">
+			</param>
+			<param name="recordid">
+			</param>
+		</member>
+		<member name="M:OnNPCSpawn" syntax="OnNPCSpawn(npcid)">
+			<attribute name="public"/>
+			<stacksize value="7"/>
+			<dependency name="BOT_TRAIN_LV"/>
+			<dependency name="BOT_TRAIN_SF"/>
+			<dependency name="BOT_ZIVI"/>
+			<dependency name="GetServerBotSlot"/>
+			<dependency name="NPC_PutInVehicle"/>
+			<dependency name="NPC_SetInvulnerable"/>
+			<dependency name="StartServerBotPlayback"/>
+			<dependency name="TrainLasVenturas"/>
+			<dependency name="TrainLosSantos"/>
+			<dependency name="TrainRoutePos"/>
+			<dependency name="TrainSanFierro"/>
+			<dependency name="true"/>
+			<param name="npcid">
+			</param>
+		</member>
 		<member name="M:OnObjectMoved" syntax="OnObjectMoved(objectid)">
 			<attribute name="public"/>
 			<stacksize value="4"/>
@@ -53488,6 +54076,7 @@
 			<referrer name="CheckWeaponHack"/>
 			<referrer name="CheckVehicleHack"/>
 			<referrer name="CheckChatSpam"/>
+			<dependency name="AntiCheatDetections"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__printf"/>
@@ -53666,6 +54255,7 @@
 			<attribute name="public"/>
 			<stacksize value="804"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="AirTrafficking_OnPlayerDeath"/>
@@ -53728,7 +54318,6 @@
 			<dependency name="SendClientMessageToAll"/>
 			<dependency name="SendICPMsg"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerName"/>
 			<dependency name="SetPlayerWantedLevelEx"/>
 			<dependency name="ShowAchievement"/>
@@ -53992,6 +54581,8 @@
 			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator==(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="AmNewsKiosk"/>
 			<dependency name="ApplyAnimation"/>
 			<dependency name="AttachTrailerToVehicle"/>
@@ -54108,13 +54699,11 @@
 			<dependency name="SetPlayerAttachedObject"/>
 			<dependency name="SetPlayerCheckpointEx"/>
 			<dependency name="SetPlayerFacingAngle"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerSpecialAction"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetTimer"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SetVehicleParamsEx"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleToRespawn"/>
 			<dependency name="SetVehicleZAngle"/>
 			<dependency name="ShowAchievement"/>
@@ -54756,12 +55345,12 @@
 		<member name="M:OnPlayerPickUpPickup" syntax="OnPlayerPickUpPickup(playerid, pickupid)">
 			<attribute name="public"/>
 			<stacksize value="2067"/>
+			<dependency name="AC_GivePlayerWeapon"/>
 			<dependency name="DIALOG_MISSION"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="Evidence_OnPlayerPickUpPickup"/>
 			<dependency name="FallschirmPickup"/>
 			<dependency name="GetPlayerScore"/>
-			<dependency name="GivePlayerWeapon"/>
 			<dependency name="ImportCarPickup"/>
 			<dependency name="KurrierPickup"/>
 			<dependency name="SendClientMessage"/>
@@ -54970,6 +55559,7 @@
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="BSNMenu"/>
 			<dependency name="DIALOG_SMNEBENJOB"/>
 			<dependency name="DeletePVar"/>
@@ -54990,7 +55580,6 @@
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="ShowAchievement"/>
 			<dependency name="SpielerInfo"/>
@@ -55037,6 +55626,11 @@
 			<stacksize value="36"/>
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_GivePlayerWeapon"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
+			<dependency name="AC_SetPlayerHealth"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="ApplyAnimationEx"/>
@@ -55056,7 +55650,6 @@
 			<dependency name="GetPlayerColor"/>
 			<dependency name="GetPlayerName"/>
 			<dependency name="GivePlayerMoneyEx"/>
-			<dependency name="GivePlayerWeapon"/>
 			<dependency name="GlobalVars"/>
 			<dependency name="HausInfo"/>
 			<dependency name="HausInfo"/>
@@ -55077,23 +55670,18 @@
 			<dependency name="PlayerLoc_OnPlayerSpawn"/>
 			<dependency name="PlayerTextDrawShow"/>
 			<dependency name="PrisonTimer"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="RemovePlayerAttachedObject"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SanNewsDuty"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerAttachedObject"/>
 			<dependency name="SetPlayerCameraLookAt"/>
 			<dependency name="SetPlayerCameraPos"/>
 			<dependency name="SetPlayerCheckpointEx"/>
 			<dependency name="SetPlayerColor"/>
 			<dependency name="SetPlayerFacingAngle"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerSkin"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetPlayerWeather"/>
@@ -55109,9 +55697,6 @@
 			<dependency name="Tot_X"/>
 			<dependency name="Tot_Y"/>
 			<dependency name="Tot_Z"/>
-			<dependency name="TrainLasVenturas"/>
-			<dependency name="TrainLosSantos"/>
-			<dependency name="TrainSanFierro"/>
 			<dependency name="UpdateGangZones"/>
 			<dependency name="UpdatePayDayTextdraw"/>
 			<dependency name="WinterMode"/>
@@ -55270,6 +55855,8 @@
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
 			<dependency name="operator&lt;=(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="GameTextForPlayer"/>
 			<dependency name="GetDistanceBetweenPlayersEx"/>
 			<dependency name="GetPVarInt"/>
@@ -55286,8 +55873,6 @@
 			<dependency name="SendAdminMessage"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerHealth"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -55420,8 +56005,9 @@
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="Afk"/>
-			<dependency name="AntiCheat_PlayerUpdate"/>
 			<dependency name="CallLocalFunction"/>
 			<dependency name="ClearAnimations"/>
 			<dependency name="EOS"/>
@@ -55451,8 +56037,6 @@
 			<dependency name="ReifenPlatt"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerArmedWeapon"/>
-			<dependency name="SetPlayerHealth"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="TextDrawHideForPlayer"/>
 			<dependency name="TextDrawShowForPlayer"/>
@@ -55583,7 +56167,7 @@
 		</member>
 		<member name="M:OnQueryError" syntax="OnQueryError(errorid, error[], callback[], query[], handle)">
 			<attribute name="public"/>
-			<stacksize value="4"/>
+			<stacksize value="7"/>
 			<dependency name="__printf"/>
 			<param name="errorid">
 			</param>
@@ -55833,6 +56417,8 @@
 			<attribute name="public"/>
 			<stacksize value="14"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="DetachTrailerFromVehicle"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="DisablePlayerCheckpoint"/>
@@ -55842,11 +56428,9 @@
 			<dependency name="GetPlayerVirtualWorld"/>
 			<dependency name="GetVehiclePos"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerCheckpointEx"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SpielerLKWTrailer"/>
 			<param name="playerid">
@@ -55923,6 +56507,7 @@
 		<member name="M:OnVehicleDeath" syntax="OnVehicleDeath(vehicleid, killerid)">
 			<attribute name="public"/>
 			<stacksize value="134"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="BankAttacker"/>
 			<dependency name="BankRobAmLaufen"/>
 			<dependency name="BankRobGeldSack"/>
@@ -55951,7 +56536,6 @@
 			<dependency name="RemoveTuning"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetTimer"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -56229,6 +56813,7 @@
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<dependency name="operator-(Float:,_:)"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="GetFreeTuningID"/>
 			<dependency name="GetPlayerVehicleID"/>
@@ -56238,7 +56823,6 @@
 			<dependency name="SetPlayerCameraLookAt"/>
 			<dependency name="SetPlayerCameraPos"/>
 			<dependency name="SetTimerEx"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleZAngle"/>
 			<dependency name="TogglePlayerControllable"/>
 			<dependency name="TuningInfo"/>
@@ -56442,6 +57026,7 @@
 			<referrer name="pc_alias_jobliste"/>
 			<referrer name="pc_alias_support"/>
 			<referrer name="pc_alias_givegrang"/>
+			<referrer name="pc_alias_buerger"/>
 			<referrer name="pc_alias_backup"/>
 			<referrer name="pc_alias_backupall"/>
 			<referrer name="pc_alias_gangupgrades"/>
@@ -56995,7 +57580,7 @@
 			</param>
 		</member>
 		<member name="M:PlayerEmail_DialogResponse" syntax="PlayerEmail_DialogResponse(playerid, dialogid, response, inputtext[])">
-			<stacksize value="537"/>
+			<stacksize value="715"/>
 			<referrer name="OnDialogResponse"/>
 			<dependency name="DIALOG_CHANGE_EMAIL"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
@@ -57961,8 +58546,8 @@
 		</member>
 		<member name="M:PortInZug" syntax="PortInZug(playerid, vehicleid)">
 			<attribute name="public"/>
-			<stacksize value="5"/>
-			<dependency name="PutPlayerInVehicle"/>
+			<stacksize value="6"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="TogglePlayerControllable"/>
 			<dependency name="true"/>
 			<param name="playerid">
@@ -58260,14 +58845,9 @@
 			<referrer name="CheckWeaponHack"/>
 			<referrer name="CheckVehicleHack"/>
 			<referrer name="CheckChatSpam"/>
-			<dependency name="Ban"/>
 			<dependency name="LogCheatIncident"/>
 			<dependency name="OnPlayerPunished"/>
-			<dependency name="PUNISHMENT_BAN"/>
-			<dependency name="PUNISHMENT_JAIL"/>
-			<dependency name="PUNISHMENT_KICK"/>
-			<dependency name="PUNISHMENT_MONEY_RESET"/>
-			<dependency name="PUNISHMENT_WARNING"/>
+			<dependency name="PlayerPunished"/>
 			<dependency name="ResetPlayerMoney"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
@@ -58279,13 +58859,13 @@
 			<dependency name="g_szSprintfBuffer"/>
 			<dependency name="sKnast"/>
 			<dependency name="sName"/>
+			<dependency name="true"/>
 			<param name="playerid">
 			</param>
 			<param name="reason">
 				<paraminfo> [] </paraminfo>
 			</param>
 			<param name="punishment_type">
-				<paraminfo>PUNISHMENT_TYPES </paraminfo>
 			</param>
 		</member>
 		<member name="M:Push" syntax="Push(arg)">
@@ -58312,33 +58892,7 @@
 		<member name="M:PutPlayerInVehicle" syntax="PutPlayerInVehicle(playerid, vehicleid, seatid)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="createCouponCar"/>
-			<referrer name="pc_cmd_gotomark"/>
-			<referrer name="pc_cmd_marker"/>
-			<referrer name="pc_cmd_gotoort"/>
-			<referrer name="pc_cmd_goto"/>
-			<referrer name="pc_cmd_gethere"/>
-			<referrer name="pc_cmd_veh"/>
-			<referrer name="pc_cmd_parkcar"/>
-			<referrer name="pc_cmd_editcar"/>
-			<referrer name="pc_cmd_gotocp"/>
-			<referrer name="pc_cmd_gotohaus"/>
-			<referrer name="pc_cmd_supmobil"/>
-			<referrer name="pc_cmd_roller"/>
-			<referrer name="pc_cmd_fpark"/>
-			<referrer name="pc_cmd_kidnap"/>
-			<referrer name="pc_cmd_grab"/>
-			<referrer name="pc_cmd_gpark"/>
-			<referrer name="OnPlayerSpawn"/>
-			<referrer name="pc_cmd_parken"/>
-			<referrer name="T3_OnPlayerKeyStateChange"/>
-			<referrer name="OnTrailerUpdate"/>
-			<referrer name="OnDialogResponse"/>
-			<referrer name="endingLoadScreen"/>
-			<referrer name="AntiFahrschulDesyncs"/>
-			<referrer name="PortInZug"/>
-			<referrer name="CreateFCar"/>
-			<referrer name="AC_CheckStatus"/>
+			<referrer name="AC_PutPlayerInVehicle"/>
 			<param name="playerid">
 				The ID of the player to put in a vehicle
 			</param>
@@ -59467,16 +60021,16 @@
 		</member>
 		<member name="M:RemoveObject" syntax="RemoveObject(playerid)">
 			<attribute name="public"/>
-			<stacksize value="5"/>
+			<stacksize value="6"/>
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
 			<dependency name="operator&lt;(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="ClearAnimations"/>
 			<dependency name="GetPlayerHealth"/>
 			<dependency name="PlayerAttachedObject"/>
 			<dependency name="RemovePlayerAttachedObject"/>
-			<dependency name="SetPlayerHealth"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -59629,8 +60183,7 @@
 		<member name="M:RemovePlayerWeapon" syntax="RemovePlayerWeapon(playerid, weaponid)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="pc_cmd_tazer"/>
-			<referrer name="pc_cmd_takegun"/>
+			<referrer name="AC_RemovePlayerWeapon"/>
 			<param name="playerid">
 				The ID of the player whose weapon to remove
 			</param>
@@ -59849,6 +60402,7 @@
 			<referrer name="AntiCheat_PlayerConnect"/>
 			<referrer name="AntiCheat_PlayerDisconnect"/>
 			<dependency name="PlayerChatMessages"/>
+			<dependency name="PlayerGraceUntil"/>
 			<dependency name="PlayerLastArmour"/>
 			<dependency name="PlayerLastChatTime"/>
 			<dependency name="PlayerLastHealth"/>
@@ -59857,7 +60411,9 @@
 			<dependency name="PlayerLastPos"/>
 			<dependency name="PlayerLastUpdate"/>
 			<dependency name="PlayerLastVehicle"/>
+			<dependency name="PlayerLastWarnTime"/>
 			<dependency name="PlayerLastWeapon"/>
+			<dependency name="PlayerPunished"/>
 			<dependency name="PlayerSpectating"/>
 			<dependency name="PlayerSpeedWarnings"/>
 			<dependency name="PlayerTeleportWarnings"/>
@@ -59989,10 +60545,12 @@
 			</param>
 		</member>
 		<member name="M:ResetPlayerDuty" syntax="ResetPlayerDuty(playerid)">
-			<stacksize value="4"/>
+			<stacksize value="5"/>
 			<referrer name="OnPlayerDeath"/>
 			<referrer name="DeadCountdown"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="CopDuty"/>
 			<dependency name="DeleteJobFahrzeug"/>
 			<dependency name="DeletePVar"/>
@@ -60008,9 +60566,7 @@
 			<dependency name="PizzaKofferraumPos"/>
 			<dependency name="PizzaKundenPos"/>
 			<dependency name="PizzaKundenPos"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SanNewsDuty"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerColor"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="sWiederbeleben"/>
@@ -60021,9 +60577,8 @@
 			<tagname value="bool"/>
 			<attribute name="native"/>
 			<referrer name="PunishPlayer"/>
-			<referrer name="ResetPlayerMoneyEx"/>
-			<referrer name="pc_cmd_acc_lock"/>
-			<referrer name="AC_CheckStatus"/>
+			<referrer name="AntiCheat_SyncMoney"/>
+			<referrer name="AC_ResetPlayerMoney"/>
 			<param name="playerid">
 				The ID of the player to reset the money of
 			</param>
@@ -60031,10 +60586,10 @@
 		</member>
 		<member name="M:ResetPlayerMoneyEx" syntax="ResetPlayerMoneyEx(playerid)">
 			<stacksize value="5"/>
+			<dependency name="AC_ResetPlayerMoney"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="IsPlayerConnectedEx"/>
-			<dependency name="ResetPlayerMoney"/>
 			<dependency name="sBargeld"/>
 			<dependency name="setMoneyDraw"/>
 			<param name="playerid">
@@ -60044,22 +60599,7 @@
 			<tagname value="bool"/>
 			<attribute name="native"/>
 			<referrer name="RemovePlayerWeaponEx"/>
-			<referrer name="SaveAccount"/>
-			<referrer name="boxing_RestorePlayer"/>
-			<referrer name="SetBoxingPlayerConfig"/>
-			<referrer name="pc_cmd_prisoncp"/>
-			<referrer name="pc_cmd_prison"/>
-			<referrer name="pc_cmd_acc_lock"/>
-			<referrer name="pc_cmd_makeleader"/>
-			<referrer name="pc_cmd_uninvite"/>
-			<referrer name="pc_cmd_afkarrest"/>
-			<referrer name="pc_cmd_arrest"/>
-			<referrer name="pc_cmd_verlassen"/>
-			<referrer name="OnPlayerSpawn"/>
-			<referrer name="pc_cmd_stellen"/>
-			<referrer name="pc_cmd_takeguns"/>
-			<referrer name="OnDialogResponse"/>
-			<referrer name="ResetPlayerDuty"/>
+			<referrer name="AC_ResetPlayerWeapons"/>
 			<param name="playerid">
 				The ID of the player whose weapons to remove
 			</param>
@@ -60122,6 +60662,14 @@
 			<dependency name="true"/>
 			<library>y_utils - files</library>  <remarks>  Check if all the YSI scriptfiles directories exist.  Checks for `.gitkeep`  in each folder, then each folder without `YSI/` prefix, then just nothing.  </remarks> 
 		</member>
+		<member name="M:RespawnServerBot" syntax="RespawnServerBot(slot)">
+			<attribute name="public"/>
+			<stacksize value="3"/>
+			<dependency name="NPC_Spawn"/>
+			<dependency name="ServerBotID"/>
+			<param name="slot">
+			</param>
+		</member>
 		<member name="M:RestartCrashDetectLongCall" syntax="RestartCrashDetectLongCall()">
 			<stacksize value="1"/>
 		</member>
@@ -60173,9 +60721,9 @@
 			<dependency name="Blitzer"/>
 			<dependency name="Erstellt"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
-			<dependency name="sperreX"/>
-			<dependency name="sperreY"/>
-			<dependency name="sperreZ"/>
+			<dependency name="oPosX"/>
+			<dependency name="oPosY"/>
+			<dependency name="oPosZ"/>
 			<dependency name="true"/>
 			<param name="playerid">
 			</param>
@@ -61307,6 +61855,8 @@
 			<referrer name="SaveAll"/>
 			<referrer name="ServerSpeichern"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="CopDuty"/>
 			<dependency name="Day"/>
 			<dependency name="DeletePVar"/>
@@ -61328,12 +61878,10 @@
 			<dependency name="Minute"/>
 			<dependency name="Month"/>
 			<dependency name="PDEquiptTimer"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SanNewsDuty"/>
 			<dependency name="SavePlayerJobSkills"/>
 			<dependency name="SavePlayerTitles"/>
 			<dependency name="Second"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerColor"/>
 			<dependency name="SetPlayerName"/>
 			<dependency name="SetPlayerSkin"/>
@@ -61838,6 +62386,7 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="SaveAll"/>
 			<referrer name="ServerSpeichern"/>
+			<dependency name="AntiCheat_WeaponAllowed"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerWeaponData"/>
 			<dependency name="IsPlayerNPC"/>
@@ -61845,13 +62394,14 @@
 			<dependency name="SpielerInfo"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sAdmin"/>
 			<dependency name="sName"/>
 			<dependency name="sqlHandle"/>
 			<param name="playerid">
 			</param>
 		</member>
 		<member name="M:SavePrivatCar" syntax="SavePrivatCar(playerid)">
-			<stacksize value="1713"/>
+			<stacksize value="2737"/>
 			<referrer name="RestartServerTimer"/>
 			<referrer name="pc_cmd_acc_lock"/>
 			<referrer name="Timers_OnPlayerDisconnect"/>
@@ -61897,7 +62447,7 @@
 			</param>
 		</member>
 		<member name="M:SavePrivatCarVehicle" syntax="SavePrivatCarVehicle(vehicleid)">
-			<stacksize value="1412"/>
+			<stacksize value="2672"/>
 			<referrer name="OnPlayerEnterCheckpoint"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="FahrzeugInfo"/>
@@ -62075,7 +62625,7 @@
 			<dependency name="tsPreis"/>
 		</member>
 		<member name="M:SaveVehicleById" syntax="SaveVehicleById(i)">
-			<stacksize value="1412"/>
+			<stacksize value="2672"/>
 			<referrer name="pc_cmd_editcar"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="FahrzeugInfo"/>
@@ -62123,7 +62673,7 @@
 			</param>
 		</member>
 		<member name="M:SaveVehicles" syntax="SaveVehicles()">
-			<stacksize value="1413"/>
+			<stacksize value="2673"/>
 			<referrer name="RestartServerTimer"/>
 			<referrer name="SaveAll"/>
 			<referrer name="ServerSpeichern"/>
@@ -62697,7 +63247,8 @@
 			<referrer name="PunishPlayer"/>
 			<referrer name="pc_cmd_anticheat"/>
 			<referrer name="pc_cmd_ac_status"/>
-			<referrer name="pc_cmd_ac_logs"/>
+			<referrer name="OnAntiCheatLogsLoaded"/>
+			<referrer name="pc_cmd_ac_reload"/>
 			<referrer name="pc_cmd_ac_ban"/>
 			<referrer name="InteractEnterExit"/>
 			<referrer name="OnRconLoginAttempt"/>
@@ -62742,6 +63293,7 @@
 			<referrer name="onPlayerStartChangeEmail"/>
 			<referrer name="onCheckEmailBlacklist"/>
 			<referrer name="PlayerEmail_DialogResponse"/>
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="SpawnCarInGarage"/>
 			<referrer name="AddSchild"/>
 			<referrer name="RemoveSchild"/>
@@ -64233,16 +64785,16 @@
 			</param>
 		</member>
 		<member name="M:SetBoxingPlayerConfig" syntax="SetBoxingPlayerConfig(playerid, targetID)">
-			<stacksize value="6"/>
+			<stacksize value="7"/>
 			<referrer name="StartMatch"/>
 			<referrer name="NextRound"/>
 			<dependency name="Float:operator=(_:)"/>
-			<dependency name="ResetPlayerWeapons"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
+			<dependency name="AC_SetPlayerHealth"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="SetCameraBehindPlayer"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerFacingAngle"/>
-			<dependency name="SetPlayerHealth"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="TogglePlayerControllable"/>
 			<dependency name="false"/>
 			<dependency name="true"/>
@@ -65151,6 +65703,7 @@
 			<referrer name="GivePlayerEXP"/>
 			<referrer name="ShowPlayerTutorial"/>
 			<referrer name="InitBots"/>
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="ShowDice"/>
 			<referrer name="CreateSupTicket"/>
 			<referrer name="TheoriAufgaben"/>
@@ -65195,7 +65748,6 @@
 			<referrer name="pc_cmd_aduty"/>
 			<referrer name="pc_cmd_supmobil"/>
 			<referrer name="pc_cmd_acc_lock"/>
-			<referrer name="pc_cmd_offmakefv"/>
 			<referrer name="pc_cmd_makeleader"/>
 			<referrer name="pc_cmd_editplayerobj"/>
 			<referrer name="pc_cmd_serverrestart"/>
@@ -65341,7 +65893,6 @@
 			<referrer name="Group_DialogResponse"/>
 			<referrer name="onPlayerSelectedFurniture"/>
 			<referrer name="DynamicRobberyDialog"/>
-			<referrer name="pc_cmd_offmakefv"/>
 			<referrer name="OnDialogResponse"/>
 			<param name="playerid">
 				The ID of the player whose player variable will be set
@@ -65394,21 +65945,7 @@
 		<member name="M:SetPlayerArmour" syntax="SetPlayerArmour(playerid, armour)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="pickupEasterEgg"/>
-			<referrer name="OnHalloweenPickupReward"/>
-			<referrer name="SaveAccount"/>
-			<referrer name="boxing_RestorePlayer"/>
-			<referrer name="SetBoxingPlayerConfig"/>
-			<referrer name="pc_cmd_setarmour"/>
-			<referrer name="pc_cmd_makeleader"/>
-			<referrer name="pc_cmd_uninvite"/>
-			<referrer name="pc_cmd_verlassen"/>
-			<referrer name="OnPlayerSpawn"/>
-			<referrer name="pc_cmd_eb"/>
-			<referrer name="pc_cmd_baseheal"/>
-			<referrer name="OnDialogResponse"/>
-			<referrer name="GodmodeCheck"/>
-			<referrer name="ResetPlayerDuty"/>
+			<referrer name="AC_SetPlayerArmour"/>
 			<param name="playerid">
 				The ID of the player to set the armour of
 			</param>
@@ -65775,34 +66312,7 @@
 			<tagname value="bool"/>
 			<attribute name="native"/>
 			<referrer name="Utils_ChaosMod"/>
-			<referrer name="SetPlayerHealthEx"/>
-			<referrer name="RemoveObject"/>
-			<referrer name="boxing_RestorePlayer"/>
-			<referrer name="SetBoxingPlayerConfig"/>
-			<referrer name="pc_cmd_sethp"/>
-			<referrer name="pc_cmd_awiederbeleben"/>
-			<referrer name="pc_cmd_makeadmin"/>
-			<referrer name="pc_cmd_makeadm"/>
-			<referrer name="pc_cmd_wiederbeleben"/>
-			<referrer name="pc_cmd_afkarrest"/>
-			<referrer name="pc_cmd_arrest"/>
-			<referrer name="pc_cmd_heilen"/>
-			<referrer name="pc_cmd_verlassen"/>
-			<referrer name="OnPlayerSpawn"/>
-			<referrer name="OnPlayerDeath"/>
-			<referrer name="pc_cmd_hotdogkaufen"/>
-			<referrer name="pc_cmd_hotdog"/>
-			<referrer name="pc_cmd_buerger"/>
-			<referrer name="pc_cmd_baseheal"/>
-			<referrer name="pc_cmd_usedrugs"/>
-			<referrer name="pc_cmd_erstehilfe"/>
-			<referrer name="OnPlayerSelectedMenuRow"/>
-			<referrer name="OnPlayerUpdate"/>
-			<referrer name="OnDialogResponse"/>
-			<referrer name="OnPlayerTakeDamage"/>
-			<referrer name="GodmodeCheck"/>
-			<referrer name="Heilen"/>
-			<referrer name="LoseHealth"/>
+			<referrer name="AC_SetPlayerHealth"/>
 			<param name="playerid">
 				The ID of the player to set the health of
 			</param>
@@ -65813,12 +66323,12 @@
 			<library>omp_player</library>  <summary>Set the health of a player.</summary>      <seealso name="GetPlayerHealth" />  <seealso name="GetPlayerArmour" />  <seealso name="SetPlayerArmour" />  <remarks>Health is obtained rounded to integers: set <b><c>50.15</c></b>, but get <b><c>50.0</c></b></remarks>  <remarks>If a player's health is set to <b><c>0</c></b> or a minus value, they will die instantly.</remarks>  <remarks>If a player's health is below <b><c>10</c></b> or above <b><c>98303</c></b>, their health  bar will flash. </remarks>  <returns>  <b><c>1</c></b>: The function executed successfully.<br />  <b><c>0</c></b>: The function failed to execute.  This means the player specified does not exist.  </returns> 
 		</member>
 		<member name="M:SetPlayerHealthEx" syntax="SetPlayerHealthEx(playerid, health)">
-			<stacksize value="4"/>
+			<stacksize value="5"/>
 			<referrer name="pickupEasterEgg"/>
 			<referrer name="pc_cmd_eb"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="AnticheatInfo"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="sHealth"/>
 			<dependency name="sSetHealth"/>
 			<dependency name="sStopAC"/>
@@ -65991,51 +66501,7 @@
 			<tagname value="bool"/>
 			<attribute name="native"/>
 			<referrer name="PlayerPickUpItem"/>
-			<referrer name="InteractEnterExit"/>
-			<referrer name="pc_cmd_gotoegg"/>
-			<referrer name="SpawnPlayerEx"/>
-			<referrer name="FastFoodStood_OnDialogResponse"/>
-			<referrer name="EndMatch"/>
-			<referrer name="boxing_ForfeitMatch"/>
-			<referrer name="SetBoxingPlayerConfig"/>
-			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
-			<referrer name="Evidence_EnterExit"/>
-			<referrer name="pc_cmd_spec"/>
-			<referrer name="pc_cmd_gotomark"/>
-			<referrer name="pc_cmd_marker"/>
-			<referrer name="pc_cmd_slap"/>
-			<referrer name="pc_cmd_gotoort"/>
-			<referrer name="pc_cmd_goto"/>
-			<referrer name="pc_cmd_gethere"/>
-			<referrer name="pc_cmd_prisoncp"/>
-			<referrer name="pc_cmd_prison"/>
-			<referrer name="pc_cmd_gotocar"/>
-			<referrer name="pc_cmd_veh"/>
-			<referrer name="pc_cmd_gotopos"/>
-			<referrer name="pc_cmd_gotocp"/>
-			<referrer name="pc_cmd_gotohaus"/>
-			<referrer name="pc_cmd_createactor"/>
-			<referrer name="pc_cmd_angeln"/>
-			<referrer name="pc_cmd_verlassen"/>
-			<referrer name="pc_cmd_saveact"/>
-			<referrer name="pc_cmd_gotoairdrop"/>
-			<referrer name="OnPlayerSpawn"/>
-			<referrer name="OnVehicleDeath"/>
-			<referrer name="pc_cmd_bankrob"/>
-			<referrer name="OnPlayerEnterCheckpoint"/>
-			<referrer name="menu_TEST4_MENU"/>
-			<referrer name="T3_OnPlayerKeyStateChange"/>
-			<referrer name="OnPlayerUpdate"/>
-			<referrer name="OnDialogResponse"/>
-			<referrer name="OnPlayerTakeDamage"/>
-			<referrer name="TimeToKnast"/>
-			<referrer name="KurrierCarPlayer"/>
-			<referrer name="DeadCountdown"/>
-			<referrer name="FallPlayer"/>
-			<referrer name="LoadScreen"/>
-			<referrer name="CreateFCar"/>
-			<referrer name="AC_CheckStatus"/>
+			<referrer name="AC_SetPlayerPos"/>
 			<param name="playerid">
 				The ID of the player to set the position of
 			</param>
@@ -66419,6 +66885,7 @@
 			<referrer name="TriggerDailyRestart"/>
 			<referrer name="Easter_OnGameModeInit"/>
 			<referrer name="Halloween_Init"/>
+			<referrer name="InitBots"/>
 			<referrer name="EvidenceInit"/>
 			<referrer name="pc_cmd_saveall"/>
 			<referrer name="pc_cmd_ad"/>
@@ -66471,6 +66938,7 @@
 			<referrer name="GivePlayerMoneyEx"/>
 			<referrer name="GivePlayerEXP"/>
 			<referrer name="PlayerLoc_OnPlayerConnect"/>
+			<referrer name="OnNPCDeath"/>
 			<referrer name="FastFoodStood_ClickTextDraw"/>
 			<referrer name="MobilePhone_OnDialogResponse"/>
 			<referrer name="PhoneCell_OnDialogResponse"/>
@@ -66525,7 +66993,6 @@
 			<referrer name="OnPlayerRequestClass"/>
 			<referrer name="SetConnect"/>
 			<referrer name="OnPlayerSpawn"/>
-			<referrer name="pc_cmd_hotdogkaufen"/>
 			<referrer name="pc_cmd_hacken"/>
 			<referrer name="pc_cmd_tuningmelden"/>
 			<referrer name="pc_cmd_carlock"/>
@@ -66754,21 +67221,7 @@
 		<member name="M:SetVehiclePos" syntax="SetVehiclePos(vehicleid, x, y, z)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="SpawnCarInGarage"/>
-			<referrer name="OpenPlayerTuning"/>
-			<referrer name="pc_cmd_gotomark"/>
-			<referrer name="pc_cmd_marker"/>
-			<referrer name="pc_cmd_gotoort"/>
-			<referrer name="pc_cmd_goto"/>
-			<referrer name="pc_cmd_gethere"/>
-			<referrer name="pc_cmd_getcar"/>
-			<referrer name="pc_cmd_gotopos"/>
-			<referrer name="pc_cmd_gotocp"/>
-			<referrer name="pc_cmd_gotohaus"/>
-			<referrer name="OnPlayerEnterCheckpoint"/>
-			<referrer name="OnTrailerUpdate"/>
-			<referrer name="OnDialogResponse"/>
-			<referrer name="AC_CheckStatus"/>
+			<referrer name="AC_SetVehiclePos"/>
 			<param name="vehicleid">
 				Vehicle ID that you want set new position
 			</param>
@@ -67299,6 +67752,32 @@
 			<param name="targetid">
 			</param>
 		</member>
+		<member name="M:ShowTankstellenInfo" syntax="ShowTankstellenInfo(playerid, seite)">
+			<stacksize value="2673"/>
+			<referrer name="ShowTankstellenInfo"/>
+			<referrer name="pc_cmd_tankstelleninfo"/>
+			<referrer name="OnDialogResponse"/>
+			<dependency name="DIALOG_TANKSTELLENINFO"/>
+			<dependency name="Dialog_ShowPlayerDialog"/>
+			<dependency name="Get2DZoneName"/>
+			<dependency name="SendClientMessage"/>
+			<dependency name="SetPVarInt"/>
+			<dependency name="TankstellenInfo"/>
+			<dependency name="TankstellenInfo"/>
+			<dependency name="false"/>
+			<dependency name="format"/>
+			<dependency name="strcat"/>
+			<dependency name="tsBenzinLiter"/>
+			<dependency name="tsDieselLiter"/>
+			<dependency name="tsErstellt"/>
+			<dependency name="tsKerosinLiter"/>
+			<dependency name="tsPos_X"/>
+			<dependency name="tsPos_Y"/>
+			<param name="playerid">
+			</param>
+			<param name="seite">
+			</param>
+		</member>
 		<member name="M:ShowTollPassDialog" syntax="ShowTollPassDialog(playerid)">
 			<stacksize value="10"/>
 			<referrer name="menu_RATHAUS_MENU"/>
@@ -67375,6 +67854,7 @@
 			<dependency name="operator*(Float:,_:)"/>
 			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="E_A"/>
 			<dependency name="E_ENTRY_FEE"/>
 			<dependency name="E_ROLLING"/>
@@ -67392,7 +67872,6 @@
 			<dependency name="PlayerPlaySound"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPlayerFacingAngle"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="ShowPlayerHelpDialog"/>
 			<dependency name="StopPlayerUsingSlotMachine"/>
 			<dependency name="TextDrawSetString"/>
@@ -67432,6 +67911,7 @@
 		<member name="M:SpawnCarInGarage" syntax="SpawnCarInGarage(playerid)">
 			<attribute name="public"/>
 			<stacksize value="17"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="CarRadio"/>
 			<dependency name="CarRadioUrl"/>
 			<dependency name="CarRadioUrl"/>
@@ -67451,7 +67931,6 @@
 			<dependency name="Radio"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetVehicleParamsEx"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SetVehicleZAngle"/>
 			<dependency name="alarm"/>
@@ -67475,7 +67954,6 @@
 			<tagname value="bool"/>
 			<attribute name="native"/>
 			<referrer name="SpawnPlayerEx"/>
-			<referrer name="MP_OPC"/>
 			<param name="playerid">
 				The ID of the player to spawn
 			</param>
@@ -67500,12 +67978,12 @@
 			<referrer name="PlayerPrison"/>
 			<referrer name="Krankenhaus"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="GetPlayerPos"/>
 			<dependency name="GetPlayerVehicleID"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SetVehicleParamsEx"/>
 			<dependency name="SpawnPlayer"/>
@@ -67709,6 +68187,21 @@
 			<param name="playerid">
 			</param>
 			<param name="targetID">
+			</param>
+		</member>
+		<member name="M:StartServerBotPlayback" syntax="StartServerBotPlayback(slot)">
+			<stacksize value="43"/>
+			<referrer name="OnNPCSpawn"/>
+			<referrer name="OnNPCPlaybackEnd"/>
+			<dependency name="BOT_ZIVI"/>
+			<dependency name="NPC_StartPlayback"/>
+			<dependency name="ServerBotID"/>
+			<dependency name="TrainRoute"/>
+			<dependency name="TrainRoute"/>
+			<dependency name="TrainRoutePos"/>
+			<dependency name="__printf"/>
+			<dependency name="format"/>
+			<param name="slot">
 			</param>
 		</member>
 		<member name="M:StopAudioStreamForPlayer" syntax="StopAudioStreamForPlayer(playerid)">
@@ -71750,6 +72243,8 @@
 			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&lt;(Float:,Float:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AirTrafficking_OnPlayerKeyStateChange"/>
 			<dependency name="AmATM"/>
 			<dependency name="AmGeldSack"/>
@@ -71851,7 +72346,6 @@
 			<dependency name="PlayerPlaySound"/>
 			<dependency name="PlayerTextDrawDestroy"/>
 			<dependency name="ProxDetector"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
 			<dependency name="RepairVehicle"/>
@@ -71865,7 +72359,6 @@
 			<dependency name="SetPlayerChatBubble"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetPlayerWeather"/>
 			<dependency name="SetPlayerWetter"/>
@@ -73220,6 +73713,7 @@
 			<stacksize value="36"/>
 			<referrer name="pc_cmd_unarrest"/>
 			<referrer name="PDInnenHackingT"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="FrakInfo"/>
 			<dependency name="GameTextForPlayer"/>
 			<dependency name="KillTimer"/>
@@ -73227,7 +73721,6 @@
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerSkin"/>
 			<dependency name="SetPlayerWetter"/>
 			<dependency name="SpielerInfo"/>
@@ -74537,6 +75030,7 @@
 		</member>
 		<member name="M:WaffenName" syntax="WaffenName(waffenid)">
 			<stacksize value="25"/>
+			<referrer name="CheckWeaponHack"/>
 			<referrer name="pc_cmd_givegun"/>
 			<referrer name="pc_cmd_frisk"/>
 			<referrer name="OnPlayerDeath"/>
@@ -76773,6 +77267,8 @@
 			<referrer name="onLoadEasterEggs"/>
 			<referrer name="Halloween_Init"/>
 			<referrer name="Halloween_Reset"/>
+			<referrer name="StartServerBotPlayback"/>
+			<referrer name="ConnectServerBots"/>
 			<referrer name="onLoadAmmunations"/>
 			<referrer name="LoadTankstellen"/>
 			<referrer name="LoadGaragen"/>
@@ -77462,6 +77958,7 @@
 			<referrer name="Boxer_OnPlayerDisconnect"/>
 			<referrer name="Boxer_OnPlayerDeath"/>
 			<referrer name="pc_cmd_boxing"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="E_BET"/>
 			<dependency name="E_FIGHTING"/>
 			<dependency name="GivePlayerMoneyEx"/>
@@ -77470,7 +77967,6 @@
 			<dependency name="ReturnPlayerName"/>
 			<dependency name="ReturnPlayerName"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="UpdateDynamic3DTextLabelText"/>
 			<dependency name="arenaLabel"/>
 			<dependency name="boxing_RestorePlayer"/>
@@ -77484,19 +77980,19 @@
 			</param>
 		</member>
 		<member name="M:boxing_RestorePlayer" syntax="boxing_RestorePlayer(playerid)">
-			<stacksize value="6"/>
+			<stacksize value="7"/>
 			<referrer name="EndMatch"/>
 			<referrer name="boxing_ForfeitMatch"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
+			<dependency name="AC_GivePlayerWeapon"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="E_PRIOR_ARMOUR"/>
 			<dependency name="E_PRIOR_HEALTH"/>
 			<dependency name="E_PRIOR_SKIN"/>
 			<dependency name="E_PRIOR_WEP"/>
 			<dependency name="E_PRIOR_WEP_AMMO"/>
-			<dependency name="GivePlayerWeapon"/>
-			<dependency name="ResetPlayerWeapons"/>
-			<dependency name="SetPlayerArmour"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerSkin"/>
 			<dependency name="g_boxingPlayerData"/>
 			<dependency name="g_boxingPlayerData"/>
@@ -77536,6 +78032,7 @@
 			<referrer name="LoadGaragen"/>
 			<referrer name="LoadHauser"/>
 			<referrer name="LoadStores"/>
+			<referrer name="AddSchild"/>
 			<referrer name="FastFoodStood_Init"/>
 			<referrer name="LoadFrakInfo"/>
 			<referrer name="LoadBlitzer"/>
@@ -77556,6 +78053,7 @@
 			<referrer name="pc_cmd_kontakte"/>
 			<referrer name="pc_cmd_members"/>
 			<referrer name="pc_cmd_leaderlist"/>
+			<referrer name="pc_cmd_newskiosk"/>
 			<referrer name="pc_cmd_akte"/>
 			<referrer name="pc_cmd_contracts"/>
 			<referrer name="pc_cmd_contract"/>
@@ -77587,6 +78085,7 @@
 		<member name="M:cache_get_row_count" syntax="cache_get_row_count(&amp;destination)">
 			<attribute name="native"/>
 			<referrer name="cache_num_rows"/>
+			<referrer name="OnAntiCheatLogsLoaded"/>
 			<referrer name="onLoadEnterExits"/>
 			<referrer name="onLoadServerPickups"/>
 			<referrer name="onLoadServerEconomy"/>
@@ -77604,6 +78103,7 @@
 			<referrer name="onCheckEmailBlacklist"/>
 			<referrer name="onLoadServerActors"/>
 			<referrer name="onLoadAmmunations"/>
+			<referrer name="onFuelstationBoardUpdate"/>
 			<referrer name="onGroupsLoaded"/>
 			<referrer name="onGetNextAirdrop"/>
 			<referrer name="onSelectedBeachRadioForPlayer"/>
@@ -77689,6 +78189,7 @@
 		</member>
 		<member name="M:cache_get_value_name" syntax="cache_get_value_name(row_idx, column_name[], destination[], max_len)">
 			<attribute name="native"/>
+			<referrer name="OnAntiCheatLogsLoaded"/>
 			<referrer name="onLoadEnterExits"/>
 			<referrer name="onLoadServerPickups"/>
 			<referrer name="onReloadEasterEggs"/>
@@ -77862,7 +78363,10 @@
 			<referrer name="onPlayerObjectInsert"/>
 			<referrer name="onPlayerAccountCreated"/>
 			<referrer name="onActorInserted"/>
+			<referrer name="AddSchild"/>
 			<referrer name="OnVehicleRegistered"/>
+			<referrer name="pc_cmd_newskiosk"/>
+			<referrer name="OnDialogResponse"/>
 		</member>
 		<member name="M:cache_num_fields" syntax="cache_num_fields()">
 			<stacksize value="4"/>
@@ -78069,6 +78573,7 @@
 		<member name="M:createCouponCar" syntax="createCouponCar(playerid, modelid)">
 			<stacksize value="383"/>
 			<referrer name="chosePlayerCoupon"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="CreateNummernSchild"/>
 			<dependency name="DOOR"/>
 			<dependency name="FahrzeugInfo"/>
@@ -78081,7 +78586,6 @@
 			<dependency name="Licht"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SetVehicleParamsEx"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -78289,13 +78793,13 @@
 		<member name="M:endingLoadScreen" syntax="endingLoadScreen(playerid)">
 			<attribute name="public"/>
 			<stacksize value="232"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="Geldlieferant"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GlobalVars"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="RemovePlayerAttachedObject"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetCameraBehindPlayer"/>
@@ -78545,6 +79049,7 @@
 			<referrer name="T3_GetPointInCircle"/>
 			<referrer name="T3_GetPointOnSphere"/>
 			<referrer name="floatrandomEx"/>
+			<referrer name="CheckSpeedHack"/>
 			<referrer name="OnHalloweenPickupReward"/>
 			<referrer name="EndMatch"/>
 			<referrer name="TriggerPlayerSlotMachine"/>
@@ -79067,6 +79572,7 @@
 			<referrer name="CheckChatSpam"/>
 			<referrer name="PunishPlayer"/>
 			<referrer name="pc_cmd_ac_status"/>
+			<referrer name="OnAntiCheatLogsLoaded"/>
 			<referrer name="pc_cmd_ac_ban"/>
 			<referrer name="Internal_ShowPlayerMenu"/>
 			<referrer name="Internal_UpdateListitems"/>
@@ -79114,8 +79620,10 @@
 			<referrer name="onCheckEmailBlacklist"/>
 			<referrer name="PlayerEmail_DialogResponse"/>
 			<referrer name="onLoadServerActors"/>
+			<referrer name="StartServerBotPlayback"/>
 			<referrer name="onLoadAmmunations"/>
 			<referrer name="LoadTankstellen"/>
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="onFuelstationBoardUpdate"/>
 			<referrer name="LoadGaragen"/>
 			<referrer name="SpawnCarInGarage"/>
@@ -79532,7 +80040,6 @@
 			<referrer name="pc_cmd_bankrob"/>
 			<referrer name="pc_cmd_aufbrechen"/>
 			<referrer name="pc_cmd_auffuellen"/>
-			<referrer name="pc_cmd_tankstelleninfo"/>
 			<referrer name="pc_cmd_baseheal"/>
 			<referrer name="pc_cmd_payback"/>
 			<referrer name="pc_cmd_repairkit"/>
@@ -80046,9 +80553,17 @@
 			<referrer name="ScriptInit_GetStartTime"/>
 			<referrer name="ScriptInit_PurgeTemporaries"/>
 			<referrer name="fautocleanup"/>
+			<referrer name="AntiCheat_Grace"/>
+			<referrer name="AntiCheat_WarningDecay"/>
+			<referrer name="AntiCheat_Initialize"/>
 			<referrer name="AntiCheat_PlayerConnect"/>
+			<referrer name="AntiCheat_UpdateAll"/>
 			<referrer name="AntiCheat_PlayerUpdate"/>
+			<referrer name="CheckWeaponHack"/>
 			<referrer name="CheckChatSpam"/>
+			<referrer name="pc_cmd_ac_status"/>
+			<referrer name="AC_ResetPlayerWeapons"/>
+			<referrer name="AC_RemovePlayerWeapon"/>
 			<referrer name="WarnPlayer"/>
 			<referrer name="BanPlayer"/>
 			<referrer name="TBanPlayer"/>
@@ -80787,8 +81302,9 @@
 		</member>
 		<member name="M:menu_TEST4_MENU" syntax="menu_TEST4_MENU(playerid, response, listitem)">
 			<attribute name="public"/>
-			<stacksize value="9"/>
+			<stacksize value="10"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="ClearAnimations"/>
 			<dependency name="ClearChat"/>
 			<dependency name="DeletePVar"/>
@@ -80798,7 +81314,6 @@
 			<dependency name="MENU_RESPONSE_SELECT"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="TogglePlayerControllable"/>
 			<dependency name="true"/>
 			<param name="playerid">
@@ -80985,7 +81500,7 @@
 			<dependency name="sqlHandle"/>
 		</member>
 		<member name="M:mysql_Delete" syntax="mysql_Delete(Table[], Where[], Is[])">
-			<stacksize value="137"/>
+			<stacksize value="521"/>
 			<referrer name="RemoveSchild"/>
 			<referrer name="DeleteSupTicket"/>
 			<referrer name="onUnbanPlayer"/>
@@ -81008,7 +81523,7 @@
 		<member name="M:mysql_GetFloat" syntax="mysql_GetFloat(Table[], Field[], Where[], Is[])">
 			<tagname value="Float"/>
 			<attribute name="public"/>
-			<stacksize value="139"/>
+			<stacksize value="523"/>
 			<dependency name="cache_delete"/>
 			<dependency name="cache_get_value_name_float"/>
 			<dependency name="mysql_format"/>
@@ -81028,7 +81543,7 @@
 			</param>
 		</member>
 		<member name="M:mysql_GetInt" syntax="mysql_GetInt(Table[], Field[], Where[], Is[])">
-			<stacksize value="139"/>
+			<stacksize value="523"/>
 			<referrer name="ShowStats"/>
 			<referrer name="SaveAccount"/>
 			<referrer name="onCheckPlayerTimebanned"/>
@@ -81064,8 +81579,6 @@
 		</member>
 		<member name="M:mysql_GetIntEx" syntax="mysql_GetIntEx(query[])">
 			<stacksize value="135"/>
-			<referrer name="pc_cmd_newskiosk"/>
-			<referrer name="OnDialogResponse"/>
 			<dependency name="cache_delete"/>
 			<dependency name="cache_get_value_index"/>
 			<dependency name="mysql_query"/>
@@ -81076,7 +81589,7 @@
 			</param>
 		</member>
 		<member name="M:mysql_GetString" syntax="mysql_GetString(Table[], Field[], Where[], Is[])">
-			<stacksize value="266"/>
+			<stacksize value="650"/>
 			<referrer name="GRangName"/>
 			<referrer name="RangName"/>
 			<referrer name="mysql_CheckBeta"/>
@@ -81122,7 +81635,7 @@
 			</param>
 		</member>
 		<member name="M:mysql_SetFloat" syntax="mysql_SetFloat(Table[], Field[], To, Where[], Where2[])">
-			<stacksize value="139"/>
+			<stacksize value="523"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
 			<dependency name="sqlHandle"/>
@@ -81144,7 +81657,7 @@
 			</param>
 		</member>
 		<member name="M:mysql_SetInt" syntax="mysql_SetInt(Table[], Field[], To, Where[], Where2[])">
-			<stacksize value="140"/>
+			<stacksize value="524"/>
 			<referrer name="GivePlayerEXP"/>
 			<referrer name="GangfightTime"/>
 			<referrer name="buylottoschein"/>
@@ -81175,7 +81688,7 @@
 			</param>
 		</member>
 		<member name="M:mysql_SetString" syntax="mysql_SetString(Table[], Field[], To[], Where[], Where2[])">
-			<stacksize value="139"/>
+			<stacksize value="523"/>
 			<referrer name="OnDialogResponse"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
@@ -81224,8 +81737,16 @@
 				<paraminfo>MySQLOpt </paraminfo>
 			</param>
 		</member>
+		<member name="M:mysql_connect_file" syntax="mysql_connect_file(file_name[])">
+			<tagname value="MySQL"/>
+			<attribute name="native"/>
+			<referrer name="mysql_connection"/>
+			<param name="file_name">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
 		<member name="M:mysql_connection" syntax="mysql_connection()">
-			<stacksize value="7"/>
+			<stacksize value="262"/>
 			<referrer name="__WE_OnGameModeInit"/>
 			<dependency name="Database_Initialize"/>
 			<dependency name="GlobalVars"/>
@@ -81238,12 +81759,26 @@
 			<dependency name="mysql_CreateTables"/>
 			<dependency name="mysql_GetInt"/>
 			<dependency name="mysql_connect"/>
+			<dependency name="mysql_connect_file"/>
 			<dependency name="mysql_errno"/>
+			<dependency name="mysql_error"/>
 			<dependency name="sqlHandle"/>
 		</member>
 		<member name="M:mysql_errno" syntax="mysql_errno(handle)">
 			<attribute name="native"/>
 			<referrer name="mysql_connection"/>
+			<param name="handle">
+				<paraminfo>MySQL </paraminfo>
+			</param>
+		</member>
+		<member name="M:mysql_error" syntax="mysql_error(destination[], max_len, handle)">
+			<attribute name="native"/>
+			<referrer name="mysql_connection"/>
+			<param name="destination">
+				<paraminfo> [] </paraminfo>
+			</param>
+			<param name="max_len">
+			</param>
 			<param name="handle">
 				<paraminfo>MySQL </paraminfo>
 			</param>
@@ -81443,6 +81978,7 @@
 			<referrer name="LoadGaragen"/>
 			<referrer name="LoadHauser"/>
 			<referrer name="LoadStores"/>
+			<referrer name="AddSchild"/>
 			<referrer name="FastFoodStood_Init"/>
 			<referrer name="LoadFrakInfo"/>
 			<referrer name="LoadBlitzer"/>
@@ -81463,6 +81999,7 @@
 			<referrer name="pc_cmd_kontakte"/>
 			<referrer name="pc_cmd_members"/>
 			<referrer name="pc_cmd_leaderlist"/>
+			<referrer name="pc_cmd_newskiosk"/>
 			<referrer name="pc_cmd_akte"/>
 			<referrer name="pc_cmd_contracts"/>
 			<referrer name="pc_cmd_contract"/>
@@ -81486,6 +82023,7 @@
 		<member name="M:mysql_tquery" syntax="mysql_tquery(handle, query[], callback[], format[], ...)">
 			<attribute name="native"/>
 			<referrer name="LogCheatIncident"/>
+			<referrer name="pc_cmd_ac_logs"/>
 			<referrer name="EnterExit_Init"/>
 			<referrer name="addEnterExit"/>
 			<referrer name="addServerTimelineEvent"/>
@@ -81543,7 +82081,6 @@
 			<referrer name="SaveHouseById"/>
 			<referrer name="SaveStores"/>
 			<referrer name="SaveStoreById"/>
-			<referrer name="AddSchild"/>
 			<referrer name="LoadStrassenSchilder"/>
 			<referrer name="CreateSupTicket"/>
 			<referrer name="FastFoodStood_OnDialogResponse"/>
@@ -82032,6 +82569,7 @@
 			<dependency name="SetDynamicObjectMaterialText"/>
 			<dependency name="TankstellenInfo"/>
 			<dependency name="TankstellenInfo"/>
+			<dependency name="cache_get_row_count"/>
 			<dependency name="cache_get_value_name_float"/>
 			<dependency name="format"/>
 			<dependency name="strlen"/>
@@ -82082,13 +82620,13 @@
 			<attribute name="public"/>
 			<stacksize value="1200"/>
 			<dependency name="AC_Check"/>
+			<dependency name="AC_GivePlayerWeapon"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="Afktimer"/>
 			<dependency name="EasterEvent"/>
 			<dependency name="GetPlayerColor"/>
 			<dependency name="GivePlayerMoneyEx"/>
-			<dependency name="GivePlayerWeapon"/>
 			<dependency name="GiveTagesBelohnung"/>
 			<dependency name="GlobalVars"/>
 			<dependency name="KickPlayer"/>
@@ -82612,8 +83150,8 @@
 		</member>
 		<member name="M:onLoadPlayerWeapons" syntax="onLoadPlayerWeapons(playerid)">
 			<attribute name="public"/>
-			<stacksize value="45"/>
-			<dependency name="GivePlayerWeapon"/>
+			<stacksize value="46"/>
+			<dependency name="AC_GivePlayerWeapon"/>
 			<dependency name="cache_get_row_count"/>
 			<dependency name="cache_get_value_name_int"/>
 			<param name="playerid">
@@ -82621,7 +83159,7 @@
 		</member>
 		<member name="M:onLoadRaces" syntax="onLoadRaces()">
 			<attribute name="public"/>
-			<stacksize value="12"/>
+			<stacksize value="17"/>
 			<dependency name="operator!=(Float:,Float:)"/>
 			<dependency name="RaceCreated"/>
 			<dependency name="RaceInfo"/>
@@ -83139,6 +83677,11 @@
 			<stacksize value="4"/>
 			<dependency name="PC_RegAlias"/>
 		</member>
+		<member name="M:pc_alias_buerger" syntax="pc_alias_buerger()">
+			<attribute name="public"/>
+			<stacksize value="4"/>
+			<dependency name="PC_RegAlias"/>
+		</member>
 		<member name="M:pc_alias_carrespawn" syntax="pc_alias_carrespawn()">
 			<attribute name="public"/>
 			<stacksize value="4"/>
@@ -83400,7 +83943,24 @@
 		</member>
 		<member name="M:pc_cmd_ac_logs" syntax="pc_cmd_ac_logs(playerid, params[])">
 			<attribute name="public"/>
+			<stacksize value="7"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sAdmin"/>
+			<dependency name="sqlHandle"/>
+			<param name="playerid">
+			</param>
+			<param name="params">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:pc_cmd_ac_reload" syntax="pc_cmd_ac_reload(playerid, params[])">
+			<attribute name="public"/>
 			<stacksize value="5"/>
+			<dependency name="AntiCheat_Grace"/>
+			<dependency name="AntiCheat_Initialize"/>
+			<dependency name="PlayerSpeedWarnings"/>
+			<dependency name="PlayerTeleportWarnings"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="sAdmin"/>
@@ -83412,11 +83972,14 @@
 		</member>
 		<member name="M:pc_cmd_ac_status" syntax="pc_cmd_ac_status(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="263"/>
+			<stacksize value="155"/>
+			<dependency name="AntiCheatDetections"/>
+			<dependency name="AntiCheatLastRun"/>
 			<dependency name="CountConnectedPlayers"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="format"/>
+			<dependency name="gettime"/>
 			<dependency name="sAdmin"/>
 			<param name="playerid">
 			</param>
@@ -83427,6 +83990,8 @@
 		<member name="M:pc_cmd_acc_lock" syntax="pc_cmd_acc_lock(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="288"/>
+			<dependency name="AC_ResetPlayerMoney"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CamFahrten"/>
@@ -83439,8 +84004,6 @@
 			<dependency name="KillTimer"/>
 			<dependency name="LoadAccount"/>
 			<dependency name="LoadEXPStatus"/>
-			<dependency name="ResetPlayerMoney"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SaveAccount"/>
 			<dependency name="SavePlayerWeapons"/>
@@ -83872,6 +84435,8 @@
 			<stacksize value="164"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="Afk"/>
 			<dependency name="BankRobAmLaufen"/>
 			<dependency name="BankRobGeldSack"/>
@@ -83898,13 +84463,11 @@
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
 			<dependency name="RemovePlayerAttachedObject"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
 			<dependency name="SendICPMsg"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerSpecialAction"/>
 			<dependency name="SetPlayerWantedLevelEx"/>
 			<dependency name="SpawnPlayerEx"/>
@@ -84206,6 +84769,7 @@
 		<member name="M:pc_cmd_angeln" syntax="pc_cmd_angeln(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="12"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="ApplyAnimation"/>
 			<dependency name="FischTimer"/>
 			<dependency name="GetPVarInt"/>
@@ -84214,7 +84778,6 @@
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerFacingAngle"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="false"/>
 			<dependency name="true"/>
@@ -84361,6 +84924,8 @@
 			<stacksize value="164"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="BankRobAmLaufen"/>
 			<dependency name="BankRobGeldSack"/>
 			<dependency name="BankRobGeldSackLabel"/>
@@ -84387,13 +84952,11 @@
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
 			<dependency name="RemovePlayerAttachedObject"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
 			<dependency name="SendICPMsg"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerSpecialAction"/>
 			<dependency name="SetPlayerWantedLevelEx"/>
 			<dependency name="SpawnPlayerEx"/>
@@ -84790,13 +85353,13 @@
 			<attribute name="public"/>
 			<stacksize value="304"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -84941,6 +85504,7 @@
 		<member name="M:pc_cmd_bankrob" syntax="pc_cmd_bankrob(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="270"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="BankAttacker"/>
 			<dependency name="BankRobAmLaufen"/>
 			<dependency name="BankRobVan"/>
@@ -84960,7 +85524,6 @@
 			<dependency name="SendCopMessage"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerFacingAngle"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerWantedLevelEx"/>
 			<dependency name="SetTimer"/>
 			<dependency name="SetTimerEx"/>
@@ -84981,14 +85544,14 @@
 			<attribute name="public"/>
 			<stacksize value="134"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerArmour"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="FrakInfo"/>
 			<dependency name="FrakInfo"/>
 			<dependency name="GetPlayerVirtualWorld"/>
 			<dependency name="IsAllowedForCommand"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerArmour"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="fiBaseheal"/>
 			<dependency name="fiBasehealUpgrade"/>
@@ -85218,10 +85781,10 @@
 			<attribute name="public"/>
 			<stacksize value="7"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="sNebenjob"/>
 			<param name="playerid">
@@ -85270,7 +85833,7 @@
 		</member>
 		<member name="M:pc_cmd_buynewspaper" syntax="pc_cmd_buynewspaper(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="150"/>
+			<stacksize value="151"/>
 			<dependency name="AmNewsKiosk"/>
 			<dependency name="FrakInfo"/>
 			<dependency name="FrakInfo"/>
@@ -85470,7 +86033,7 @@
 		</member>
 		<member name="M:pc_cmd_carsell" syntax="pc_cmd_carsell(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="76"/>
+			<stacksize value="156"/>
 			<dependency name="DIALOG_FAHRZEUG_VERKAUFEN"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="FahrzeugInfo"/>
@@ -85970,6 +86533,7 @@
 			<dependency name="operator-(Float:)"/>
 			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="operator*(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="ApplyDynamicActorAnimation"/>
 			<dependency name="CreateDynamic3DTextLabel"/>
 			<dependency name="CreateDynamicActor"/>
@@ -85984,7 +86548,6 @@
 			<dependency name="SendClientMessage"/>
 			<dependency name="ServerActors"/>
 			<dependency name="ServerActors"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
 			<dependency name="__line"/>
@@ -87593,6 +88156,7 @@
 		<member name="M:pc_cmd_eb" syntax="pc_cmd_eb(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="136"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="AnEventbox"/>
 			<dependency name="DestroyDynamic3DTextLabel"/>
 			<dependency name="DestroyDynamicObject"/>
@@ -87604,7 +88168,6 @@
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerHealthEx"/>
 			<dependency name="ShowAchievement"/>
 			<dependency name="SpielerInfo"/>
@@ -87690,6 +88253,7 @@
 		<member name="M:pc_cmd_editcar" syntax="pc_cmd_editcar(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="353"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="AddOther"/>
 			<dependency name="AddTuning"/>
 			<dependency name="AdminName"/>
@@ -87706,7 +88270,6 @@
 			<dependency name="GetVehicleZAngle"/>
 			<dependency name="IsValidVehicle"/>
 			<dependency name="Iter_CreateVehicle"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SaveVehicleById"/>
 			<dependency name="SendClientMessage"/>
@@ -87980,10 +88543,10 @@
 			<attribute name="public"/>
 			<stacksize value="139"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="ProxDetector"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="format"/>
@@ -88088,7 +88651,7 @@
 		</member>
 		<member name="M:pc_cmd_fcarsell" syntax="pc_cmd_fcarsell(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="75"/>
+			<stacksize value="155"/>
 			<dependency name="DIALOG_FAHRZEUG_VERKAUFEN"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="FahrzeugInfo"/>
@@ -88290,6 +88853,7 @@
 		<member name="M:pc_cmd_fpark" syntax="pc_cmd_fpark(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="18"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="AddOther"/>
 			<dependency name="AddTuning"/>
 			<dependency name="CreateFrakNummernSchild"/>
@@ -88308,7 +88872,6 @@
 			<dependency name="Licht"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetVehicleHealth"/>
 			<dependency name="SetVehicleParamsEx"/>
@@ -88758,7 +89321,7 @@
 		</member>
 		<member name="M:pc_cmd_gcarsell" syntax="pc_cmd_gcarsell(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="75"/>
+			<stacksize value="155"/>
 			<dependency name="DIALOG_FAHRZEUG_VERKAUFEN"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="FahrzeugInfo"/>
@@ -88842,6 +89405,7 @@
 		<member name="M:pc_cmd_getcar" syntax="pc_cmd_getcar(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="163"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -88850,7 +89414,6 @@
 			<dependency name="IsValidVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -88948,6 +89511,9 @@
 			<attribute name="public"/>
 			<stacksize value="291"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -88959,13 +89525,10 @@
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -88982,7 +89545,7 @@
 		</member>
 		<member name="M:pc_cmd_getnewspaper" syntax="pc_cmd_getnewspaper(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="669"/>
+			<stacksize value="1181"/>
 			<dependency name="DIALOG_SELECT_ZEITUNGSSTAND"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="Func_GetDistance"/>
@@ -89343,11 +89906,11 @@
 		<member name="M:pc_cmd_givegun" syntax="pc_cmd_givegun(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="290"/>
+			<dependency name="AC_GivePlayerWeapon"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
 			<dependency name="GetPVarInt"/>
-			<dependency name="GivePlayerWeapon"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
@@ -89576,9 +90139,9 @@
 			<stacksize value="164"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,Float:)"/>
+			<dependency name="AC_GivePlayerWeapon"/>
 			<dependency name="GetDistanceBetweenPlayersEx"/>
 			<dependency name="GetPVarInt"/>
-			<dependency name="GivePlayerWeapon"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="ProxDetector"/>
@@ -89666,6 +90229,9 @@
 			<attribute name="public"/>
 			<stacksize value="291"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="AddTuning"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
@@ -89678,13 +90244,10 @@
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -89701,12 +90264,12 @@
 		</member>
 		<member name="M:pc_cmd_gotoairdrop" syntax="pc_cmd_gotoairdrop(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="9"/>
+			<stacksize value="10"/>
 			<dependency name="operator+(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AirdropData"/>
 			<dependency name="GetDynamicObjectPos"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="airActive"/>
 			<dependency name="airObject"/>
@@ -89720,6 +90283,7 @@
 		<member name="M:pc_cmd_gotocar" syntax="pc_cmd_gotocar(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="163"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -89728,7 +90292,6 @@
 			<dependency name="IsValidVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -89744,17 +90307,17 @@
 		</member>
 		<member name="M:pc_cmd_gotocp" syntax="pc_cmd_gotocp(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="7"/>
+			<stacksize value="8"/>
 			<dependency name="operator!=(Float:,Float:)"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerVehicleID"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -89771,9 +90334,9 @@
 		<member name="M:pc_cmd_gotoegg" syntax="pc_cmd_gotoegg(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="8"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
 			<dependency name="__line"/>
@@ -89791,20 +90354,20 @@
 		</member>
 		<member name="M:pc_cmd_gotohaus" syntax="pc_cmd_gotohaus(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="8"/>
+			<stacksize value="9"/>
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerVehicleID"/>
 			<dependency name="HausInfo"/>
 			<dependency name="HausInfo"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -89835,6 +90398,9 @@
 			<attribute name="public"/>
 			<stacksize value="161"/>
 			<dependency name="operator+(Float:,Float:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -89843,10 +90409,7 @@
 			<dependency name="GetPlayerVehicleID"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -89864,6 +90427,9 @@
 			<attribute name="public"/>
 			<stacksize value="162"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -89871,15 +90437,12 @@
 			<dependency name="GetPlayerVehicleID"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SetVehicleZAngle"/>
 			<dependency name="SpielerInfo"/>
@@ -89901,6 +90464,8 @@
 		<member name="M:pc_cmd_gotopos" syntax="pc_cmd_gotopos(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="290"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -89909,8 +90474,6 @@
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -90005,6 +90568,7 @@
 		<member name="M:pc_cmd_gpark" syntax="pc_cmd_gpark(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="18"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="AddOther"/>
 			<dependency name="AddTuning"/>
 			<dependency name="DOOR"/>
@@ -90022,7 +90586,6 @@
 			<dependency name="Licht"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetVehicleHealth"/>
 			<dependency name="SetVehicleParamsEx"/>
@@ -90084,6 +90647,7 @@
 			<dependency name="operator!=(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="GetDistanceBetweenPlayersEx"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerArmour"/>
@@ -90092,7 +90656,6 @@
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="ProxDetector"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
@@ -90394,12 +90957,12 @@
 			<attribute name="public"/>
 			<stacksize value="8"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="HausInfo"/>
 			<dependency name="HausInfo"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="hsHealth"/>
 			<dependency name="hsIPos_X"/>
 			<dependency name="hsIPos_Y"/>
@@ -90507,10 +91070,10 @@
 			<attribute name="public"/>
 			<stacksize value="7"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="sNebenjob"/>
 			<param name="playerid">
@@ -90526,19 +91089,16 @@
 			<dependency name="operator&gt;(Float:,Float:)"/>
 			<dependency name="operator&gt;=(Float:,Float:)"/>
 			<dependency name="operator&lt;(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="ApplyAnimation"/>
-			<dependency name="DrogenTimer"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerHealth"/>
 			<dependency name="GetPlayerMoneyEx"/>
 			<dependency name="GetPlayerPos"/>
 			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
-			<dependency name="KillTimer"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendRoundMessage"/>
-			<dependency name="SetPlayerHealth"/>
-			<dependency name="SetTimerEx"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="false"/>
@@ -90975,6 +91535,7 @@
 			<stacksize value="144"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="GetDistanceBetweenPlayersEx"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerArmour"/>
@@ -90985,7 +91546,6 @@
 			<dependency name="IsPlayerInAnyGang"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="ProxDetector"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
@@ -91582,6 +92142,7 @@
 			<attribute name="public"/>
 			<stacksize value="289"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="AdmDutyLabel"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
@@ -91595,7 +92156,6 @@
 			<dependency name="SSCANF__"/>
 			<dependency name="SendAdminMessage"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerName"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -91616,6 +92176,7 @@
 			<attribute name="public"/>
 			<stacksize value="289"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="AdmDutyLabel"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
@@ -91629,7 +92190,6 @@
 			<dependency name="SSCANF__"/>
 			<dependency name="SendAdminMessage"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerName"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -91674,6 +92234,8 @@
 			<attribute name="public"/>
 			<stacksize value="426"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CopDuty"/>
@@ -91693,14 +92255,12 @@
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="MedicDuty"/>
 			<dependency name="PlayerTextDrawDestroy"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SaveAccount"/>
 			<dependency name="SendAdminMessage"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendICPMsg"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerColor"/>
 			<dependency name="SetPlayerSkin"/>
 			<dependency name="ShowAchievement"/>
@@ -91729,8 +92289,11 @@
 		</member>
 		<member name="M:pc_cmd_marker" syntax="pc_cmd_marker(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="7"/>
+			<stacksize value="8"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="AC_SetVehiclePos"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerFacingAngle"/>
@@ -91740,14 +92303,11 @@
 			<dependency name="GetPlayerVirtualWorld"/>
 			<dependency name="IsPlayerInAnyVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
-			<dependency name="SetVehiclePos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SetVehicleZAngle"/>
 			<dependency name="SpielerInfo"/>
@@ -91858,7 +92418,7 @@
 		</member>
 		<member name="M:pc_cmd_maut" syntax="pc_cmd_maut(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="134"/>
+			<stacksize value="186"/>
 			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerMoneyEx"/>
@@ -92315,11 +92875,13 @@
 			<dependency name="ZeitungAmount"/>
 			<dependency name="__file"/>
 			<dependency name="__line"/>
+			<dependency name="cache_delete"/>
+			<dependency name="cache_insert_id"/>
 			<dependency name="dbID"/>
 			<dependency name="format"/>
 			<dependency name="it_newspaper_price"/>
-			<dependency name="mysql_GetIntEx"/>
 			<dependency name="mysql_format"/>
+			<dependency name="mysql_query"/>
 			<dependency name="mysql_tquery"/>
 			<dependency name="nkLabel"/>
 			<dependency name="nkPickup"/>
@@ -92341,7 +92903,7 @@
 		</member>
 		<member name="M:pc_cmd_newspaper" syntax="pc_cmd_newspaper(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="499"/>
+			<stacksize value="783"/>
 			<dependency name="DIALOG_DELETE_NEWSPAPER"/>
 			<dependency name="DIALOG_LIST_NEWSPAPER"/>
 			<dependency name="DIALOG_NEW_NEWSPAPER"/>
@@ -92366,6 +92928,7 @@
 			<dependency name="SpielerInfo"/>
 			<dependency name="Title"/>
 			<dependency name="UpdateDynamic3DTextLabelText"/>
+			<dependency name="ZeitungAmount"/>
 			<dependency name="__file"/>
 			<dependency name="__gOnce"/>
 			<dependency name="__line"/>
@@ -92524,12 +93087,10 @@
 		</member>
 		<member name="M:pc_cmd_offmakefv" syntax="pc_cmd_offmakefv(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="313"/>
+			<stacksize value="290"/>
 			<dependency name="IsPlayerConnected"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPVarInt"/>
-			<dependency name="SetPVarString"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
 			<dependency name="__line"/>
@@ -92753,6 +93314,7 @@
 		<member name="M:pc_cmd_parkcar" syntax="pc_cmd_parkcar(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="421"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="AddOther"/>
 			<dependency name="AddTuning"/>
 			<dependency name="AdminName"/>
@@ -92775,7 +93337,6 @@
 			<dependency name="Licht"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetVehicleParamsEx"/>
 			<dependency name="SpielerInfo"/>
@@ -92838,6 +93399,7 @@
 			<attribute name="public"/>
 			<stacksize value="22"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="AddTuning"/>
 			<dependency name="AttachDynamicObjectToVehicle"/>
 			<dependency name="CreateDynamicObject"/>
@@ -92857,7 +93419,6 @@
 			<dependency name="Licht"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetVehicleHealth"/>
 			<dependency name="SetVehicleParamsEx"/>
@@ -93222,6 +93783,8 @@
 		<member name="M:pc_cmd_prison" syntax="pc_cmd_prison(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="921"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -93235,14 +93798,12 @@
 			<dependency name="Month"/>
 			<dependency name="PlayAudioStreamForPlayer"/>
 			<dependency name="PrisonTimer"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="Second"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SpielerInfo"/>
@@ -93268,6 +93829,8 @@
 		<member name="M:pc_cmd_prisoncp" syntax="pc_cmd_prisoncp(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="921"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -93279,7 +93842,6 @@
 			<dependency name="Minute"/>
 			<dependency name="Month"/>
 			<dependency name="PlayAudioStreamForPlayer"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="Second"/>
 			<dependency name="SendClientMessage"/>
@@ -93287,7 +93849,6 @@
 			<dependency name="SetPlayerCheckpointEx"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -93668,6 +94229,7 @@
 			<attribute name="public"/>
 			<stacksize value="13"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="DOOR"/>
 			<dependency name="FahrzeugInfo"/>
 			<dependency name="FahrzeugInfo"/>
@@ -93681,7 +94243,6 @@
 			<dependency name="Licht"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetVehicleParamsEx"/>
@@ -93783,6 +94344,7 @@
 			<attribute name="public"/>
 			<stacksize value="15"/>
 			<dependency name="operator+(Float:,Float:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="ActorID"/>
 			<dependency name="ActorRot"/>
 			<dependency name="ActorSkin"/>
@@ -93803,7 +94365,6 @@
 			<dependency name="ObjPosY"/>
 			<dependency name="ObjPosZ"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="true"/>
 			<param name="playerid">
 			</param>
@@ -93889,7 +94450,7 @@
 		</member>
 		<member name="M:pc_cmd_searchracecp" syntax="pc_cmd_searchracecp(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="74"/>
+			<stacksize value="154"/>
 			<dependency name="MakeRace"/>
 			<dependency name="RaceInfo"/>
 			<dependency name="RaceInfo"/>
@@ -94056,6 +94617,7 @@
 			<stacksize value="289"/>
 			<dependency name="operator&gt;(Float:,_:)"/>
 			<dependency name="operator&lt;(Float:,_:)"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -94063,7 +94625,6 @@
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -94116,6 +94677,7 @@
 		<member name="M:pc_cmd_sethp" syntax="pc_cmd_sethp(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="289"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -94123,7 +94685,6 @@
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -94484,6 +95045,7 @@
 			<attribute name="public"/>
 			<stacksize value="288"/>
 			<dependency name="operator+(Float:,_:)"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -94492,7 +95054,6 @@
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="__file"/>
@@ -94623,6 +95184,7 @@
 		<member name="M:pc_cmd_spec" syntax="pc_cmd_spec(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="183"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="DeletePVar"/>
@@ -94643,7 +95205,6 @@
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SpectateTD"/>
 			<dependency name="SpielerInfo"/>
@@ -94907,13 +95468,13 @@
 		<member name="M:pc_cmd_stellen" syntax="pc_cmd_stellen(playerid, params[])">
 			<attribute name="public"/>
 			<stacksize value="161"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
 			<dependency name="CopDuty"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerWantedLevelEx"/>
 			<dependency name="Handschellen"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
 			<dependency name="Iterator@Player"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetPlayerAttachedObject"/>
@@ -94933,7 +95494,7 @@
 		</member>
 		<member name="M:pc_cmd_steuern" syntax="pc_cmd_steuern(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="138"/>
+			<stacksize value="410"/>
 			<dependency name="DIALOG_NULL"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="GovVars"/>
@@ -95015,6 +95576,7 @@
 			<attribute name="public"/>
 			<stacksize value="21"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
 			<dependency name="AddVehicleComponent"/>
 			<dependency name="AttachDynamicObjectToVehicle"/>
 			<dependency name="CreateDynamicObject"/>
@@ -95036,7 +95598,6 @@
 			<dependency name="LinkVehicleToInterior"/>
 			<dependency name="Motor"/>
 			<dependency name="Motorhaube"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetDynamicObjectMaterialText"/>
 			<dependency name="SetPVarInt"/>
@@ -95276,12 +95837,12 @@
 			<stacksize value="162"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_RemovePlayerWeapon"/>
 			<dependency name="GetDistanceBetweenPlayersEx"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="ProxDetector"/>
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
-			<dependency name="RemovePlayerWeapon"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SpielerInfo"/>
@@ -95302,12 +95863,12 @@
 			<stacksize value="161"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
 			<dependency name="GetDistanceBetweenPlayersEx"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="ProxDetector"/>
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SpielerInfo"/>
@@ -95428,24 +95989,14 @@
 		</member>
 		<member name="M:pc_cmd_tankstelleninfo" syntax="pc_cmd_tankstelleninfo(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="813"/>
-			<dependency name="DIALOG_TANKSTELLENINFO"/>
-			<dependency name="Dialog_ShowPlayerDialog"/>
+			<stacksize value="6"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerVehicleID"/>
 			<dependency name="GetVehicleModel"/>
 			<dependency name="SendClientMessage"/>
+			<dependency name="ShowTankstellenInfo"/>
 			<dependency name="SpielerInfo"/>
-			<dependency name="TankstellenInfo"/>
-			<dependency name="TankstellenInfo"/>
-			<dependency name="false"/>
-			<dependency name="format"/>
 			<dependency name="sNebenjob"/>
-			<dependency name="true"/>
-			<dependency name="tsBenzinLiter"/>
-			<dependency name="tsDieselLiter"/>
-			<dependency name="tsErstellt"/>
-			<dependency name="tsKerosinLiter"/>
 			<param name="playerid">
 			</param>
 			<param name="params">
@@ -95456,14 +96007,14 @@
 			<attribute name="public"/>
 			<stacksize value="162"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_GivePlayerWeapon"/>
+			<dependency name="AC_RemovePlayerWeapon"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerWeaponData"/>
-			<dependency name="GivePlayerWeapon"/>
 			<dependency name="ProxDetector"/>
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
-			<dependency name="RemovePlayerWeapon"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SpielerInfo"/>
@@ -95873,6 +96424,8 @@
 			<attribute name="public"/>
 			<stacksize value="161"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="CopDuty"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="FBIDuty"/>
@@ -95886,11 +96439,9 @@
 			<dependency name="OAmtDuty"/>
 			<dependency name="RangName"/>
 			<dependency name="RangName"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SanNewsDuty"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerColor"/>
 			<dependency name="SpawnPlayerEx"/>
 			<dependency name="SpielerInfo"/>
@@ -95990,6 +96541,7 @@
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="ApplyAnimation"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="GetPVarInt"/>
@@ -95998,7 +96550,6 @@
 			<dependency name="ProxDetector"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="ShowAchievement"/>
 			<dependency name="SpielerInfo"/>
@@ -96046,6 +96597,8 @@
 			<stacksize value="166"/>
 			<dependency name="operator+(Float:,_:)"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_PutPlayerInVehicle"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
 			<dependency name="CreateServerLogEntry"/>
@@ -96058,10 +96611,8 @@
 			<dependency name="GetVehicleModel"/>
 			<dependency name="Iter_CreateVehicle"/>
 			<dependency name="LinkVehicleToInterior"/>
-			<dependency name="PutPlayerInVehicle"/>
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetVehicleVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -96118,19 +96669,19 @@
 			<attribute name="public"/>
 			<stacksize value="135"/>
 			<dependency name="Float:operator=(_:)"/>
+			<dependency name="AC_ResetPlayerWeapons"/>
+			<dependency name="AC_SetPlayerArmour"/>
+			<dependency name="AC_SetPlayerHealth"/>
+			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="GetPVarInt"/>
 			<dependency name="GetPlayerVirtualWorld"/>
 			<dependency name="Iterator@Player"/>
 			<dependency name="LoadPlayerWeapons"/>
 			<dependency name="PaintballSpieler"/>
-			<dependency name="ResetPlayerWeapons"/>
 			<dependency name="SendClientMessage"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerFacingAngle"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetPlayerInterior"/>
-			<dependency name="SetPlayerPos"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -96416,6 +96967,7 @@
 			<stacksize value="177"/>
 			<dependency name="Float:operator=(_:)"/>
 			<dependency name="operator&gt;=(Float:,_:)"/>
+			<dependency name="AC_SetPlayerHealth"/>
 			<dependency name="ApplyAnimationEx"/>
 			<dependency name="DeadTimer"/>
 			<dependency name="FrakInfo"/>
@@ -96431,7 +96983,6 @@
 			<dependency name="SSCANF__"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerHealth"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SpielerInfo"/>
 			<dependency name="SpielerInfo"/>
@@ -96500,6 +97051,7 @@
 		<member name="M:pickupEasterEgg" syntax="pickupEasterEgg(playerid, eggId)">
 			<attribute name="public"/>
 			<stacksize value="137"/>
+			<dependency name="AC_SetPlayerArmour"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="DestroyDynamicObject"/>
 			<dependency name="EastereggAmount"/>
@@ -96511,7 +97063,6 @@
 			<dependency name="SendClientMessageToAll"/>
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPVarInt"/>
-			<dependency name="SetPlayerArmour"/>
 			<dependency name="SetPlayerHealthEx"/>
 			<dependency name="SetTimerEx"/>
 			<dependency name="SpielerInfo"/>
@@ -97328,6 +97879,7 @@
 			<referrer name="CreateRaceTable"/>
 			<referrer name="onLoadVehicleRadios"/>
 			<referrer name="SaveAccount"/>
+			<referrer name="ShowTankstellenInfo"/>
 			<referrer name="onLoadBeachRadios"/>
 			<referrer name="Insurance_DialogResponse"/>
 			<referrer name="Partie_DialogResponse"/>

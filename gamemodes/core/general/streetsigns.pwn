@@ -12,8 +12,10 @@ stock AddSchild(playerid,id,Float:x,Float:y,Float:z,Float:a)
 	    	SchildInfo[i][ID] = CreateDynamicObject(id,SchildInfo[i][oPosX],SchildInfo[i][oPosY],SchildInfo[i][oPosZ],0.0,0.0,a);
 
 			new query[300];
-	    	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `streetschilder` (`ModelID`, `PosX`, `PosY`, `PosZ`, `PosA`, `createdby`) VALUES ('%i', '%.2f', '%.2f', '%.2f', '%.2f', '%s')", id, x, y, z, a, SpielerInfo[playerid][sName]);
-		    mysql_tquery(sqlHandle, query);
+	    	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `streetschilder` (`ModelID`, `PosX`, `PosY`, `PosZ`, `PosA`, `createdby`) VALUES ('%i', '%.2f', '%.2f', '%.2f', '%.2f', '%e')", id, x, y, z, a, SpielerInfo[playerid][sName]);
+		    new Cache:insertResult = mysql_query(sqlHandle, query);
+		    SchildInfo[i][dbID] = cache_insert_id();
+		    cache_delete(insertResult);
 			return i;
 	    }
     }
@@ -74,6 +76,6 @@ stock SchilderCount()
 }
 
 stock LoadStrassenSchilder() {
-    mysql_tquery(sqlHandle, "SELECT * FROM `streetschilder` ORDER BY `ID` ASC", "LoadStrassenSchilder");
+    mysql_tquery(sqlHandle, "SELECT * FROM `streetschilder` ORDER BY `ID` ASC", "onLoadStrassenSchilder");
 	return 1;
 }

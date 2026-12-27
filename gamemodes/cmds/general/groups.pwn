@@ -262,7 +262,7 @@ CMD:glock(playerid, params[])
 
 CMD:gcarsell(playerid, params[])
 {
-	new string[64], tmpcar = GetPlayerVehicleID(playerid);
+	new string[144], tmpcar = GetPlayerVehicleID(playerid);
  	if(SpielerInfo[playerid][sGruppe] == 0)return NichtBerechtigt
   	if(SpielerInfo[playerid][sGRank] < 6)return NichtBerechtigt
    	if(!IsPlayerInAnyVehicle(playerid))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du sitzt in keinem Fahrzeug.");

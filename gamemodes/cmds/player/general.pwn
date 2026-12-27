@@ -127,7 +127,7 @@ CMD:freikaufen(playerid, params[])
 
 CMD:carsell(playerid, params[])
 {
-	new string[64], tmpcar = GetPlayerVehicleID(playerid);
+	new string[144], tmpcar = GetPlayerVehicleID(playerid);
  	if(!IsPlayerInAnyVehicle(playerid))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du sitzt in keinem Fahrzeug.");
   	new carid = GetPlayerVehicleID(playerid);
    	if(strlen(FahrzeugInfo[carid][fBesitzer]) == 0)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du sitzt in keinem Privatfahrzeug.");
@@ -236,10 +236,10 @@ CMD:roller(playerid, params[])
 {
 	if(GetPVarInt(playerid,"Ziviroller") != 0)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du hast bereits einen Roller. Du kannst es mit '/delroller' löschen.");
 	if(GetPlayerScore(playerid) > 6)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du kannst dir kein Roller mehr mieten (max. Level 6).");
-	if(!IsPlayerInRangeOfPoint(playerid,5.0,834.5435, -1750.6958, 13.0305) && !IsPlayerInRangeOfPoint(playerid,5.0,645.2800,-1345.7362,13.5469))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du befindest dich nicht am Rollerverleih.");
+	if(!IsPlayerInRangeOfPoint(playerid,5.0,ROLLER_POS) && !IsPlayerInRangeOfPoint(playerid,5.0,645.2800,-1345.7362,13.5469))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du befindest dich nicht am Rollerverleih.");
 	new vehicleid;
 
-	vehicleid = CreateVehicle(462,834.9726,-1755.6968,13.1735,180.0000,1,1,-1);
+	vehicleid = CreateVehicle(462,1770.0,-1902.0,13.1735,270.0,1,1,-1);
 	format(FahrzeugInfo[vehicleid][fKennzeichen], 0, "[RSL]");
 	SetVehicleNumberPlate(vehicleid,"[RSL]");
 	FahrzeugInfo[vehicleid][fModelID] = 481;

@@ -585,7 +585,7 @@ public pickupEasterEgg(playerid, eggId) {
 
 stock logPickedEasterEgg(playerid, const content[]) {
     new sqlquery[128];
-    mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "INSERT INTO `serverlog_easter` (`userID`, `content`) VALUES ('%d', '%s')", SpielerInfo[playerid][sDBID], content);
+    mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "INSERT INTO `serverlog_easter` (`userID`, `content`) VALUES ('%d', '%e')", SpielerInfo[playerid][sDBID], content);
     mysql_tquery(sqlHandle, sqlquery);
     return 1;
 }

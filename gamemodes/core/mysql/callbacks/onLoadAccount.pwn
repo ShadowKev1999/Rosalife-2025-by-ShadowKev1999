@@ -262,7 +262,7 @@ public onLoadAccount(playerid) {
 		if(SpielerInfo[playerid][sVIP] > 0)
 		{
             new query[128];
- 	    	mysql_format(sqlHandle, query, sizeof(query), "SELECT `serv_Data` FROM `vip` WHERE `Name` = '%s'", SpielerInfo[playerid][sName]);
+ 	    	mysql_format(sqlHandle, query, sizeof(query), "SELECT `serv_Data` FROM `vip` WHERE `Name` = '%e'", SpielerInfo[playerid][sName]);
             mysql_tquery(sqlHandle, query, "onCheckPlayerVIPStatus", "i", playerid);
 		}
         //PlayerTitle System

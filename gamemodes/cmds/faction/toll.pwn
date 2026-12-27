@@ -24,11 +24,11 @@ CMD:maut(playerid, params[])
 				SetPVarInt(playerid,"MautStation",1);
 				if(GetPlayerWantedLevelEx(playerid) > 0)
 				{
-    				new stringmaut[128];
-				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LV-LS{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+    				new stringmaut[180];
+				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LV-LS{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 				    foreach(new i : Player)
 				    {
-        				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+        				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 				        {
             				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 				            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -50,11 +50,11 @@ CMD:maut(playerid, params[])
 			SetPVarInt(playerid,"MautStation",1);
 			if(GetPlayerWantedLevelEx(playerid) > 0)
 			{
-   				new stringmaut[128];
-			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LV-LS{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+   				new stringmaut[180];
+			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LV-LS{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 			    foreach(new i : Player)
 			    {
-       				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+       				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 			        {
            				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 			            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -88,11 +88,11 @@ CMD:maut(playerid, params[])
 				SetPVarInt(playerid,"MautStation",2);
 				if(GetPlayerWantedLevelEx(playerid) > 0)
 				{
-    				new stringmaut[128];
-				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-LV{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+    				new stringmaut[180];
+				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-LV{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 				    foreach(new i : Player)
 				    {
-        				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+        				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 				        {
             				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 				            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -114,11 +114,11 @@ CMD:maut(playerid, params[])
 			SetPVarInt(playerid,"MautStation",2);
 			if(GetPlayerWantedLevelEx(playerid) > 0)
 			{
-   				new stringmaut[128];
-			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-LV{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+   				new stringmaut[180];
+			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-LV{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 			    foreach(new i : Player)
 			    {
-       				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+       				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 			        {
            				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 			            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -152,11 +152,11 @@ CMD:maut(playerid, params[])
 				SetPVarInt(playerid,"MautStation",3);
 				if(GetPlayerWantedLevelEx(playerid) > 0)
 				{
-    				new stringmaut[128];
-				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+    				new stringmaut[180];
+				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 				    foreach(new i : Player)
 				    {
-        				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+        				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 				        {
             				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 				            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -178,11 +178,11 @@ CMD:maut(playerid, params[])
 			SetPVarInt(playerid,"MautStation",3);
 			if(GetPlayerWantedLevelEx(playerid) > 0)
 			{
-   				new stringmaut[128];
-			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+   				new stringmaut[180];
+			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 			    foreach(new i : Player)
 			    {
-       				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+       				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 			        {
            				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 			            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -216,11 +216,11 @@ CMD:maut(playerid, params[])
 				SetPVarInt(playerid,"MautStation",4);
 				if(GetPlayerWantedLevelEx(playerid) > 0)
 				{
-    				new stringmaut[128];
-				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+    				new stringmaut[180];
+				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 				    foreach(new i : Player)
 				    {
-        				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+        				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 				        {
             				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 				            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -242,11 +242,11 @@ CMD:maut(playerid, params[])
 			SetPVarInt(playerid,"MautStation",4);
 			if(GetPlayerWantedLevelEx(playerid) > 0)
 			{
-   				new stringmaut[128];
-			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+   				new stringmaut[180];
+			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 			    foreach(new i : Player)
 			    {
-       				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+       				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 			        {
            				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 			            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -280,11 +280,11 @@ CMD:maut(playerid, params[])
 				SetPVarInt(playerid,"MautStation",5);
 				if(GetPlayerWantedLevelEx(playerid) > 0)
 				{
-    				new stringmaut[128];
-				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS Tunnel{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+    				new stringmaut[180];
+				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS Tunnel{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 				    foreach(new i : Player)
 				    {
-        				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+        				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 				        {
             				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 				            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -306,11 +306,11 @@ CMD:maut(playerid, params[])
 			SetPVarInt(playerid,"MautStation",5);
 			if(GetPlayerWantedLevelEx(playerid) > 0)
 			{
-   				new stringmaut[128];
-			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS Tunnel{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+   				new stringmaut[180];
+			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}SF-LS Tunnel{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 			    foreach(new i : Player)
 			    {
-       				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+       				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 		        	{
            				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 			            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -344,11 +344,11 @@ CMD:maut(playerid, params[])
 				SetPVarInt(playerid,"MautStation",6);
 				if(GetPlayerWantedLevelEx(playerid) > 0)
 				{
-    				new stringmaut[128];
-				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF Tunnel{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+    				new stringmaut[180];
+				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF Tunnel{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 				    foreach(new i : Player)
 				    {
-        				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+        				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 				        {
             				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 				            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -370,11 +370,11 @@ CMD:maut(playerid, params[])
 			SetPVarInt(playerid,"MautStation",6);
 			if(GetPlayerWantedLevelEx(playerid) > 0)
 			{
-   				new stringmaut[128];
-			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF Tunnel{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+   				new stringmaut[180];
+			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}LS-SF Tunnel{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 			    foreach(new i : Player)
 			    {
-       				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+       				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 			        {
            				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 			            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -408,11 +408,11 @@ CMD:maut(playerid, params[])
 				SetPVarInt(playerid,"MautStation",7);
 				if(GetPlayerWantedLevelEx(playerid) > 0)
 				{
-    				new stringmaut[128];
-				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}7{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+    				new stringmaut[180];
+				    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}7{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 				    foreach(new i : Player)
 				    {
-        				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+        				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 				        {
             				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 				            SendClientMessage(i,COLOR_INFO,stringmaut);
@@ -434,11 +434,11 @@ CMD:maut(playerid, params[])
 			SetPVarInt(playerid,"MautStation",7);
 			if(GetPlayerWantedLevelEx(playerid) > 0)
 			{
-   				new stringmaut[128];
-			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}7{FFFFFF}' vor wenigen Sekunden passiert haben.",SpielerInfo[playerid][sName]);
+   				new stringmaut[180];
+			    format(stringmaut,sizeof(stringmaut),"[Zentrale]: {FFFFFF}Der Gesuchte '{DC00FF}%s{FFFFFF}' soll die Mautstation '{DC00FF}7{FFFFFF}' gerade passiert haben.",SpielerInfo[playerid][sName]);
 		    	foreach(new i : Player)
 			    {
-       				if(GetPVarInt(playerid,"CopDuty") == 1 || GetPVarInt(playerid,"FBIDuty") == 1)
+       				if(GetPVarInt(i,"CopDuty") == 1 || GetPVarInt(i,"FBIDuty") == 1)
 			        {
            				SendClientMessage(i,COLOR_INFO,"[Zentrale]: {FFFFFF}Achtung, der Zoll meldet die Sichtung eines Gesuchten.");
 			            SendClientMessage(i,COLOR_INFO,stringmaut);

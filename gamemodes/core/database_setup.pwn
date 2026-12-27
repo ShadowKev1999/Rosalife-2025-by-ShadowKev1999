@@ -209,7 +209,8 @@ static const DatabaseTables[][][] = {
     {"accplaytime",
         "CREATE TABLE IF NOT EXISTS `accplaytime` (\
          `Name` varchar(24) NOT NULL,\
-         `PlayedTime` int(11) NOT NULL DEFAULT '0'\
+         `PlayedTime` int(11) NOT NULL DEFAULT '0',\
+         PRIMARY KEY (`Name`)\
          ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_german2_ci"},
 
     
@@ -755,7 +756,7 @@ stock TriggerDatabaseSetup()
 stock CheckTableExists(const table_name[])
 {
     new query[256];
-    format(query, sizeof(query), "SELECT COUNT(*) as exists FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '%s'", table_name);
+    format(query, sizeof(query), "SELECT COUNT(*) AS `table_exists` FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '%s'", table_name);
     
     mysql_tquery(sqlHandle, query, "Database_OnTableChecked", "s", table_name);
     return 1;
@@ -772,7 +773,7 @@ public Database_OnTableChecked(table_name[])
     if(rows > 0)
     {
         new exists;
-        cache_get_value_name_int(0, "exists", exists);
+        cache_get_value_name_int(0, "table_exists", exists);
         printf("[DATABASE] Tabelle '%s': %s", table_name, exists ? "VORHANDEN" : "FEHLEND");
     }
     return 1;

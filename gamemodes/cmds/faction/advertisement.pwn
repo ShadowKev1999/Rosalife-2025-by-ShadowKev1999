@@ -3,10 +3,10 @@ CMD:searchwerbetafel(playerid,params[])
 	new string[128],wtafel;
     if(SpielerInfo[playerid][sFraktion] != 8)return NichtBerechtigt
     if(GetPVarInt(playerid,"SanNewsDuty") == 0)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du bist nicht im Dienst.");
-	if(sscanf(params,"i",wtafel))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/searchwtafel [TafelID]");
+	if(sscanf(params,"i",wtafel))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/searchwerbetafel [TafelID]");
 	if(wtafel < 0 || wtafel > (MAX_WERBETAFELN)-1)
 	{
-		format(string,sizeof(string),"Benutze: {FFFFFF}/searchwtafel [TafelID 0-%d]",MAX_WERBETAFELN-1);
+		format(string,sizeof(string),"Benutze: {FFFFFF}/searchwerbetafel [TafelID 0-%d]",MAX_WERBETAFELN-1);
 		return SendClientMessage(playerid,COLOR_YELLOW,string);
 	}
     if(IsPlayerInRangeOfPoint(playerid,20.0,Werbetafeln[wtafel][wtafelx],Werbetafeln[wtafel][wtafely],Werbetafeln[wtafel][wtafelz]))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du bist bereits an der angegebenen Werbetafel.");
@@ -23,7 +23,7 @@ CMD:clearwtafel(playerid,params[])
 	if(sscanf(params,"d",wtafel))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/clearwtafel [TafelID]");
 	if(wtafel < 0 || wtafel > (MAX_WERBETAFELN)-1)
 	{
-		format(string,sizeof(string),"Benutze: {FFFFFF}/clearwerbetafel [Tafelid 0-%i]",MAX_WERBETAFELN-1);
+		format(string,sizeof(string),"Benutze: {FFFFFF}/clearwtafel [Tafelid 0-%i]",MAX_WERBETAFELN-1);
 		return SendClientMessage(playerid,COLOR_RED,string);
 	}
 	if(!IsPlayerInRangeOfPoint(playerid,50.0,Werbetafeln[wtafel][wtafelx],Werbetafeln[wtafel][wtafely],Werbetafeln[wtafel][wtafelz]))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du befindest dich nicht an der angegebene Werbetafel.");

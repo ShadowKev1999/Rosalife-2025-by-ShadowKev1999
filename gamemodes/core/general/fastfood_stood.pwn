@@ -309,7 +309,7 @@ stock FastFoodStood_OnDialogResponse(playerid, dialogid, response, listitem, con
 			format( str, sizeof( str ) , "%s\nID(%d)", inputtext, f_id );
 			FoodInfo[ f_id] [ textid ] = CreateDynamic3DTextLabel( str, -1, FoodInfo[ f_id ] [ ObjPosX ], FoodInfo[ f_id ] [ ObjPosY ], FoodInfo[ f_id ] [ ObjPosZ ], 10.0 );
 			format(FoodInfo[ f_id ] [ foodtext ], 32, "%s", inputtext);
-			mysql_format( sqlHandle, query , sizeof( query ) , "INSERT INTO foodstood (id, modelid, text, x, y, z, rotx, roty, rotz, Actorskin, ActorX, ActorY, ActorZ , ActorRot) VALUES (%d, %d, '%s', %f, %f, %f, %f, %f, %f, %d, %f, %f, %f, %f)",\
+			mysql_format( sqlHandle, query , sizeof( query ) , "INSERT INTO foodstood (id, modelid, text, x, y, z, rotx, roty, rotz, Actorskin, ActorX, ActorY, ActorZ , ActorRot) VALUES (%d, %d, '%e', %f, %f, %f, %f, %f, %f, %d, %f, %f, %f, %f)",\
 			f_id,
 			FoodInfo[ f_id ] [ fmodelid ],
 			inputtext ,
@@ -548,7 +548,7 @@ stock FastFoodStood_ModelSelectionEx(playerid, response, extraid, modelid)
 }
 stock FastFoodStood_EnterDynamicCP(playerid, checkpointid)
 {
-	for( new i = 0; i <= MAX_FOOD; i++ )
+	for( new i = 0; i < MAX_FOOD; i++ )
 	{
 		if( checkpointid == FoodInfo[ i ] [ fcheckpointid ] )
 		{

@@ -14,7 +14,7 @@ public HandyKlingelt(playerid,anruferid)
 		return 1;
 	}
 	new stringx[200], Kontakt1[25], Kontakt2[25], Kontakt3[25], Kontakt4[25], Kontakt5[25], var[25];
-    mysql_format(sqlHandle, stringx, sizeof(stringx),"SELECT Kontakt1, Kontakt2, Kontakt3, Kontakt4, Kontakt5 FROM `accounts` WHERE `Name` = '%s'", SpielerInfo[playerid][sName]);
+    mysql_format(sqlHandle, stringx, sizeof(stringx),"SELECT Kontakt1, Kontakt2, Kontakt3, Kontakt4, Kontakt5 FROM `accounts` WHERE `Name` = '%e'", SpielerInfo[playerid][sName]);
  	new Cache:result = mysql_query(sqlHandle, stringx);
 
 	cache_get_value_name(0, "Kontakt1",var); format(Kontakt1,25,"%s",var);

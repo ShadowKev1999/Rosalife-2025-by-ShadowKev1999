@@ -22,7 +22,7 @@ public onCheckPlayerBanned(playerid)
     }
     else
     {
-        mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "SELECT `Name` FROM `timebans` WHERE `Name` = '%s'", SpielerInfo[playerid][sName]);
+        mysql_format(sqlHandle, sqlquery, sizeof(sqlquery), "SELECT `Name` FROM `timebans` WHERE `Name` = '%e'", SpielerInfo[playerid][sName]);
 		mysql_tquery(sqlHandle, sqlquery, "onCheckPlayerTimebanned", "i", playerid);
     }
     return 1;

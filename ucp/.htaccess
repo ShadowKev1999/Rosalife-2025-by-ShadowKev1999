@@ -1,0 +1,2 @@
+# Nur der Ordner public/ darf ueber das Web erreichbar sein.
+Require all denied

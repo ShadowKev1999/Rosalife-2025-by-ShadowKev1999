@@ -20,8 +20,10 @@ forward CheckWeaponHack(playerid, weapon);
 forward CheckVehicleHack(playerid);
 forward CheckChatSpam(playerid);
 forward IsValidWeapon(weaponid);
+forward bool:AntiCheat_WeaponAllowed(playerid, weapon);
 forward PunishPlayer(playerid, reason[], punishment_type);
 forward DelayedKick(playerid);
+forward DelayedBan(playerid);
 forward LogCheatIncident(playerid, reason[], action[]);
 forward OnAntiCheatLogsLoaded(playerid);
 
@@ -64,6 +66,15 @@ new PlayerJoinTime[MAX_PLAYERS];
 new bool:PlayerSpectating[MAX_PLAYERS];
 new PlayerVehicleEnterTime[MAX_PLAYERS];
 new PlayerLastVehicle[MAX_PLAYERS];
+new PlayerGraceUntil[MAX_PLAYERS];
+new PlayerLastWarnTime[MAX_PLAYERS];
+new bool:PlayerPunished[MAX_PLAYERS];
+new bool:PlayerWeaponAllowed[MAX_PLAYERS][47]; // vom Server vergebene Waffen
+new PlayerWeaponExcused[MAX_PLAYERS]; // abgenommene Waffe, die der Client evtl. noch anzeigt
+new PlayerWeaponResetTime[MAX_PLAYERS];
+new AntiCheatTimer;
+new AntiCheatLastRun;
+new AntiCheatDetections;
 
 // Konfiguration
 #define MAX_SPEED_WARNINGS 3
@@ -75,6 +86,35 @@ new PlayerLastVehicle[MAX_PLAYERS];
 #define HEALTH_REGEN_THRESHOLD 50.0
 #define ARMOR_REGEN_THRESHOLD 30.0
 #define MONEY_CHANGE_THRESHOLD 50000
+#define GRACE_SECONDS 4 // Pause nach Spawn, Teleport, Heilung oder Geld durch den Server
+#define WARNING_RESET_SECONDS 60
+
+// Der Server hat Position, Leben, Weste oder Geld selbst geaendert: kurz nicht pruefen
+stock AntiCheat_Grace(playerid)
+{
+    if(0 <= playerid < MAX_PLAYERS) PlayerGraceUntil[playerid] = gettime() + GRACE_SECONDS;
+    return 1;
+}
+
+// Verwarnungen verfallen, wenn laenger nichts war
+stock AntiCheat_WarningDecay(playerid)
+{
+    if(gettime() - PlayerLastWarnTime[playerid] > WARNING_RESET_SECONDS)
+    {
+        PlayerSpeedWarnings[playerid] = 0;
+        PlayerTeleportWarnings[playerid] = 0;
+    }
+    PlayerLastWarnTime[playerid] = gettime();
+    return 1;
+}
+
+// Nur eingeloggte, gespawnte Spieler pruefen (nicht im Login, beim Zuschauen oder tot)
+stock bool:AntiCheat_IsCheckable(playerid)
+{
+    if(GetPVarInt(playerid, "LoggedIn") != 1) return false;
+    new PLAYER_STATE:pstate = GetPlayerState(playerid);
+    return (pstate == PLAYER_STATE_ONFOOT || pstate == PLAYER_STATE_DRIVER || pstate == PLAYER_STATE_PASSENGER);
+}
 
 // Anti-Cheat Initialisierung
 stock AntiCheat_Initialize()
@@ -82,7 +122,9 @@ stock AntiCheat_Initialize()
     print("[ANTI-CHEAT] Anti-Cheat System wird initialisiert...");
     
     // Timer für regelmäßige Überprüfungen
-    SetTimer("AntiCheat_UpdateAll", 1000, true);
+    KillTimer(AntiCheatTimer);
+    AntiCheatTimer = SetTimer("AntiCheat_UpdateAll", 1000, true);
+    AntiCheatLastRun = gettime();
     
     print("[ANTI-CHEAT] Anti-Cheat System aktiv");
     return 1;
@@ -93,6 +135,11 @@ stock AntiCheat_PlayerConnect(playerid)
 {
     // Variablen zurücksetzen
     ResetAntiCheatVars(playerid);
+    
+    // Nur hier loeschen, nicht beim Disconnect: SavePlayerWeapons braucht die Liste dort noch
+    AntiCheat_ClearWeapons(playerid);
+    PlayerWeaponExcused[playerid] = 0;
+    PlayerWeaponResetTime[playerid] = 0;
     
     // Join-Zeit speichern
     PlayerJoinTime[playerid] = gettime();
@@ -138,6 +185,9 @@ stock ResetAntiCheatVars(playerid)
     PlayerSpectating[playerid] = false;
     PlayerVehicleEnterTime[playerid] = 0;
     PlayerLastVehicle[playerid] = 0;
+    PlayerGraceUntil[playerid] = 0;
+    PlayerLastWarnTime[playerid] = 0;
+    PlayerPunished[playerid] = false;
     
     return 1;
 }
@@ -145,6 +195,7 @@ stock ResetAntiCheatVars(playerid)
 // Regelmäßige Überprüfung aller Spieler
 public AntiCheat_UpdateAll()
 {
+    AntiCheatLastRun = gettime();
     for(new i = 0; i < MAX_PLAYERS; i++)
     {
         if(IsPlayerConnected(i) && !IsPlayerNPC(i))
@@ -182,28 +233,32 @@ stock AntiCheat_PlayerUpdate(playerid)
     money = GetPlayerMoney(playerid);
     weapon = GetPlayerWeapon(playerid);
     
-    // Health Hack prüfen
-    CheckHealthHack(playerid, health, currentTime);
+    // Waffen immer pruefen, auch waehrend der Pause nach Teleport, Heilung oder Geld
+    if(!PlayerPunished[playerid] && AntiCheat_IsCheckable(playerid)) CheckWeaponHack(playerid, weapon);
     
-    // Armor Hack prüfen
-    CheckArmorHack(playerid, armour, currentTime);
-    
-    // Money Hack prüfen
-    CheckMoneyHack(playerid, money);
-    
-    // Speed Hack prüfen
-    CheckSpeedHack(playerid, posX, posY, posZ, currentTime);
-    
-    // Teleport Hack prüfen
-    CheckTeleportHack(playerid, posX, posY, posZ, currentTime);
-    
-    // Weapon Hack prüfen
-    CheckWeaponHack(playerid, weapon);
-    
-    // Fahrzeug-Hack prüfen
-    if(IsPlayerInAnyVehicle(playerid))
+    if(!AntiCheat_IsCheckable(playerid)) AntiCheat_Grace(playerid);
+    else if(!PlayerPunished[playerid] && currentTime > PlayerGraceUntil[playerid])
     {
-        CheckVehicleHack(playerid);
+        // Health Hack prüfen
+        CheckHealthHack(playerid, health, currentTime);
+
+        // Armor Hack prüfen
+        CheckArmorHack(playerid, armour, currentTime);
+
+        // Money Hack prüfen
+        CheckMoneyHack(playerid, money);
+
+        // Speed Hack prüfen
+        CheckSpeedHack(playerid, posX, posY, posZ, currentTime);
+
+        // Teleport Hack prüfen
+        CheckTeleportHack(playerid, posX, posY, posZ, currentTime);
+
+        // Fahrzeug-Hack prüfen
+        if(IsPlayerInAnyVehicle(playerid))
+        {
+            CheckVehicleHack(playerid);
+        }
     }
     
     // Werte für nächste Überprüfung speichern
@@ -276,7 +331,8 @@ stock CheckMoneyHack(playerid, money)
     // Große Geldänderungen prüfen
     new moneyDiff = money - PlayerLastMoney[playerid];
     
-    if(abs(moneyDiff) > MONEY_CHANGE_THRESHOLD)
+    // Nur Geldzuwachs ist verdaechtig, Geldverlust nicht
+    if(moneyDiff > MONEY_CHANGE_THRESHOLD)
     {
         new details[128];
         format(details, sizeof(details), "Money: %d -> %d (Differenz: %d)", 
@@ -310,11 +366,12 @@ stock CheckSpeedHack(playerid, Float:posX, Float:posY, Float:posZ, currentTime)
     if(timeDiff <= 0) timeDiff = 1;
     
     // Geschwindigkeit berechnen
-    new Float:speed = (distance / timeDiff) * 1000.0; // m/s
+    new Float:speed = distance / float(timeDiff); // Einheiten (Meter) pro Sekunde
     
     // Geschwindigkeitslimit prüfen
     if(speed > SPEED_LIMIT_THRESHOLD)
     {
+        AntiCheat_WarningDecay(playerid);
         PlayerSpeedWarnings[playerid]++;
         
         new details[128];
@@ -362,6 +419,7 @@ stock CheckTeleportHack(playerid, Float:posX, Float:posY, Float:posZ, currentTim
     // Unmögliche Geschwindigkeit prüfen
     if(distance > TELEPORT_DISTANCE_THRESHOLD && timeDiff < 2)
     {
+        AntiCheat_WarningDecay(playerid);
         PlayerTeleportWarnings[playerid]++;
         
         new details[128];
@@ -390,25 +448,50 @@ stock CheckTeleportHack(playerid, Float:posX, Float:posY, Float:posZ, currentTim
 // Weapon Hack prüfen
 stock CheckWeaponHack(playerid, weapon)
 {
-    // Admins ausschließen
+    // Admins ausschliessen
     if(SpielerInfo[playerid][sAdmin] > 0) return 0;
     
-    // Waffenwechsel prüfen
-    if(weapon != PlayerLastWeapon[playerid])
+    // Diese Fahrzeuge geben dem Spieler selbst eine Waffe
+    if(IsPlayerInAnyVehicle(playerid))
     {
-        // Erlaubte Waffen prüfen
-        if(!IsValidWeapon(weapon))
+        switch(GetVehicleModel(GetPlayerVehicleID(playerid)))
         {
-            new details[128];
-            format(details, sizeof(details), "Invalid Weapon: %d", weapon);
-            
-            OnPlayerCheatDetected(playerid, "Weapon Hack", details);
-            PunishPlayer(playerid, "Weapon Hack", PUNISHMENT_KICK);
-            return 1;
+            case 457: PlayerWeaponAllowed[playerid][2] = true; // Caddy: Golfschlaeger
+            case 596..599: PlayerWeaponAllowed[playerid][25] = true; // Polizeiwagen: Schrotflinte
         }
     }
     
-    return 0;
+    if(AntiCheat_WeaponAllowed(playerid, weapon))
+    {
+        PlayerWeaponExcused[playerid] = 0;
+        return 0;
+    }
+    
+    // Gerade abgenommen: der Client (Lag, AFK) meldet die alte Waffe evtl. noch
+    if(gettime() - PlayerWeaponResetTime[playerid] <= GRACE_SECONDS) PlayerWeaponExcused[playerid] = weapon;
+    if(weapon == PlayerWeaponExcused[playerid]) return 0;
+    
+    new details[128];
+    format(details, sizeof(details), "Waffe nicht vom Server vergeben: %s (ID %d)", WaffenName(weapon), weapon);
+    
+    OnPlayerCheatDetected(playerid, "Weapon Hack", details);
+    PunishPlayer(playerid, "Weapon Hack", PUNISHMENT_KICK);
+    return 1;
+}
+
+// Erlaubt ist nur, was der Server vergeben hat (Faust und Fallschirm immer)
+stock bool:AntiCheat_WeaponAllowed(playerid, weapon)
+{
+    if(weapon <= 0 || weapon == 46) return true;
+    if(weapon > 46) return false;
+    if(weapon == 40 && PlayerWeaponAllowed[playerid][39]) return true; // Zuender gehoert zur Haftbombe
+    return PlayerWeaponAllowed[playerid][weapon];
+}
+
+stock AntiCheat_ClearWeapons(playerid)
+{
+    for(new i = 0; i < 47; i++) PlayerWeaponAllowed[playerid][i] = false;
+    return 1;
 }
 
 // Fahrzeug-Hack prüfen
@@ -485,6 +568,9 @@ stock IsValidWeapon(weaponid)
 // Spieler bestrafen
 stock PunishPlayer(playerid, reason[], punishment_type)
 {
+    if(PlayerPunished[playerid]) return 0; // Kick oder Bann laeuft schon
+    if(punishment_type == PUNISHMENT_KICK || punishment_type == PUNISHMENT_BAN) PlayerPunished[playerid] = true;
+    
     new msg[256];
     new details[256];
     
@@ -520,8 +606,8 @@ stock PunishPlayer(playerid, reason[], punishment_type)
         format(details, sizeof(details), "BAN: %s - Spieler: %s", reason, SpielerInfo[playerid][sName]);
         LogCheatIncident(playerid, reason, "BAN");
         
-        // Spieler bannen
-        Ban(playerid);
+        // Spieler bannen (verzoegert, damit die Meldung noch ankommt)
+        SetTimerEx("DelayedBan", 1000, false, "i", playerid);
     }
     else if(punishment_type == PUNISHMENT_JAIL)
     {
@@ -555,7 +641,14 @@ stock PunishPlayer(playerid, reason[], punishment_type)
 // Verzögerter Kick
 public DelayedKick(playerid)
 {
-    Kick(playerid);
+    // Hat der Spieler schon verlassen, darf nicht der Nachfolger mit derselben ID gekickt werden
+    if(PlayerPunished[playerid]) Kick(playerid);
+    return 1;
+}
+
+public DelayedBan(playerid)
+{
+    if(PlayerPunished[playerid]) Ban(playerid);
     return 1;
 }
 
@@ -565,7 +658,7 @@ stock LogCheatIncident(playerid, reason[], action[])
     new query[512];
     mysql_format(sqlHandle, query, sizeof(query), 
         "INSERT INTO `anti_cheat_logs` (`player_name`, `reason`, `action`, `ip`, `timestamp`) \
-         VALUES ('%e', '%s', '%s', '%s', NOW())",
+         VALUES ('%e', '%e', '%e', '%e', NOW())",
         SpielerInfo[playerid][sName], reason, action, SpielerInfo[playerid][sIPAdresse]);
     
     mysql_tquery(sqlHandle, query);
@@ -575,6 +668,7 @@ stock LogCheatIncident(playerid, reason[], action[])
 // Public Callbacks
 public OnPlayerCheatDetected(playerid, cheat_type[], details[])
 {
+    AntiCheatDetections++;
     printf("[ANTI-CHEAT] Cheat erkannt: %s - Spieler: %s - Details: %s", 
             cheat_type, SpielerInfo[playerid][sName], details);
     return 1;
@@ -608,10 +702,10 @@ CMD:ac_status(playerid, params[])
 {
     if(SpielerInfo[playerid][sAdmin] < 3) return 0;
     
-    new msg[256];
-    format(msg, sizeof(msg), "[ANTI-CHEAT] Status: Aktiv | Geschützt: %d Spieler", CountConnectedPlayers());
-    SendClientMessage(playerid, COLOR_GREEN, msg);
-    
+    new msg[144], lastRun = gettime() - AntiCheatLastRun;
+    format(msg, sizeof(msg), "[ANTI-CHEAT] Status: %s | Letzte Prüfung: vor %d Sek. | Spieler: %d | Treffer seit Start: %d",
+            (lastRun <= 5) ? ("Aktiv") : ("TIMER STEHT"), lastRun, CountConnectedPlayers(), AntiCheatDetections);
+    SendClientMessage(playerid, (lastRun <= 5) ? COLOR_GREEN : COLOR_RED, msg);
     return 1;
 }
 
@@ -619,12 +713,41 @@ CMD:ac_logs(playerid, params[])
 {
     if(SpielerInfo[playerid][sAdmin] < 4) return 0;
     
-    SendClientMessage(playerid, COLOR_WHITE, "[ANTI-CHEAT] Cheat-Loganzeige ist momentan nicht verfügbar.");
+    mysql_tquery(sqlHandle, "SELECT `player_name`, `reason`, `action`, DATE_FORMAT(`timestamp`, '%d.%m.%Y %H:%i') AS `zeit` FROM `anti_cheat_logs` ORDER BY `id` DESC LIMIT 10", "OnAntiCheatLogsLoaded", "i", playerid);
     return 1;
 }
 
 public OnAntiCheatLogsLoaded(playerid)
 {
+    new rows, msg[144], name[MAX_PLAYER_NAME + 1], reason[48], action[16], zeit[20];
+    cache_get_row_count(rows);
+    if(!rows) return SendClientMessage(playerid, COLOR_WHITE, "[ANTI-CHEAT] Keine Einträge vorhanden.");
+    
+    SendClientMessage(playerid, COLOR_BLUE, "=== ANTI-CHEAT LOGS (letzte 10) ===");
+    for(new i = 0; i < rows; i++)
+    {
+        cache_get_value_name(i, "player_name", name, sizeof(name));
+        cache_get_value_name(i, "reason", reason, sizeof(reason));
+        cache_get_value_name(i, "action", action, sizeof(action));
+        cache_get_value_name(i, "zeit", zeit, sizeof(zeit));
+        format(msg, sizeof(msg), "%s | %s | %s | %s", zeit, name, action, reason);
+        SendClientMessage(playerid, COLOR_WHITE, msg);
+    }
+    return 1;
+}
+
+CMD:ac_reload(playerid, params[])
+{
+    if(SpielerInfo[playerid][sAdmin] < 4) return 0;
+    
+    for(new i = 0; i < MAX_PLAYERS; i++)
+    {
+        PlayerSpeedWarnings[i] = 0;
+        PlayerTeleportWarnings[i] = 0;
+        AntiCheat_Grace(i);
+    }
+    AntiCheat_Initialize();
+    SendClientMessage(playerid, COLOR_GREEN, "[ANTI-CHEAT] Timer neu gestartet, Verwarnungen zurückgesetzt.");
     return 1;
 }
 
@@ -633,7 +756,7 @@ CMD:ac_ban(playerid, params[])
     if(SpielerInfo[playerid][sAdmin] < 5) return 0;
     
     new targetid, reason[64];
-    if(sscanf(params, "us[64]", targetid, reason) != 2)
+    if(sscanf(params, "us[64]", targetid, reason))
     {
         SendClientMessage(playerid, COLOR_WHITE, "NUTZE: /ac_ban [playerid] [grund]");
         return 1;
@@ -657,3 +780,96 @@ CMD:ac_ban(playerid, params[])
     Ban(targetid);
     return 1;
 }
+
+// Geld des Spielers auf den Serverwert zuruecksetzen, ohne die Pruefung zu pausieren.
+// Sonst wuerde ein Geld-Cheat den Anti-Cheat jede Sekunde selbst abschalten.
+stock AntiCheat_SyncMoney(playerid, money)
+{
+    PlayerLastMoney[playerid] = money;
+    ResetPlayerMoney(playerid);
+    return GivePlayerMoney(playerid, money);
+}
+
+// Ab hier melden sich alle Server-Funktionen, die Werte aendern, beim Anti-Cheat
+stock AC_SetPlayerPos(playerid, Float:x, Float:y, Float:z)
+{
+    AntiCheat_Grace(playerid);
+    return SetPlayerPos(playerid, x, y, z);
+}
+#define SetPlayerPos AC_SetPlayerPos
+
+stock AC_SetPlayerHealth(playerid, Float:health)
+{
+    AntiCheat_Grace(playerid);
+    return SetPlayerHealth(playerid, health);
+}
+#define SetPlayerHealth AC_SetPlayerHealth
+
+stock AC_SetPlayerArmour(playerid, Float:armour)
+{
+    AntiCheat_Grace(playerid);
+    return SetPlayerArmour(playerid, armour);
+}
+#define SetPlayerArmour AC_SetPlayerArmour
+
+stock AC_GivePlayerMoney(playerid, money)
+{
+    AntiCheat_Grace(playerid);
+    return GivePlayerMoney(playerid, money);
+}
+#define GivePlayerMoney AC_GivePlayerMoney
+
+stock AC_ResetPlayerMoney(playerid)
+{
+    AntiCheat_Grace(playerid);
+    return ResetPlayerMoney(playerid);
+}
+#define ResetPlayerMoney AC_ResetPlayerMoney
+
+stock AC_PutPlayerInVehicle(playerid, vehicleid, seatid)
+{
+    AntiCheat_Grace(playerid);
+    return PutPlayerInVehicle(playerid, vehicleid, seatid);
+}
+#define PutPlayerInVehicle AC_PutPlayerInVehicle
+
+stock AC_SetVehiclePos(vehicleid, Float:x, Float:y, Float:z)
+{
+    for(new i = 0; i < MAX_PLAYERS; i++)
+    {
+        if(IsPlayerConnected(i) && IsPlayerInVehicle(i, vehicleid)) AntiCheat_Grace(i);
+    }
+    return SetVehiclePos(vehicleid, x, y, z);
+}
+#define SetVehiclePos AC_SetVehiclePos
+
+stock AC_GivePlayerWeapon(playerid, WEAPON:weaponid, ammo)
+{
+    if(0 <= playerid < MAX_PLAYERS && 0 < _:weaponid < 47) PlayerWeaponAllowed[playerid][_:weaponid] = true;
+    return GivePlayerWeapon(playerid, weaponid, ammo);
+}
+#define GivePlayerWeapon AC_GivePlayerWeapon
+
+stock AC_ResetPlayerWeapons(playerid)
+{
+    if(0 <= playerid < MAX_PLAYERS)
+    {
+        AntiCheat_ClearWeapons(playerid);
+        PlayerWeaponExcused[playerid] = _:GetPlayerWeapon(playerid);
+        PlayerWeaponResetTime[playerid] = gettime();
+    }
+    return ResetPlayerWeapons(playerid);
+}
+#define ResetPlayerWeapons AC_ResetPlayerWeapons
+
+stock AC_RemovePlayerWeapon(playerid, WEAPON:weaponid)
+{
+    if(0 <= playerid < MAX_PLAYERS && 0 < _:weaponid < 47)
+    {
+        PlayerWeaponAllowed[playerid][_:weaponid] = false;
+        PlayerWeaponExcused[playerid] = _:GetPlayerWeapon(playerid);
+        PlayerWeaponResetTime[playerid] = gettime();
+    }
+    return RemovePlayerWeapon(playerid, weaponid);
+}
+#define RemovePlayerWeapon AC_RemovePlayerWeapon

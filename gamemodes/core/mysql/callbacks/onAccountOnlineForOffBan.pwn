@@ -13,7 +13,7 @@ public onAccountOnlineForOffBan(playerid, const _playerName[MAX_PLAYER_NAME], co
         getdate(Year, Month, Day);
         format(Uhrzeit,sizeof(Uhrzeit),"%02d:%02d:%02d",Hour,Minute,Second);
         format(Datum,sizeof(Datum),"%d/%02d/%02d",Day,Month,Year);
-        mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accbans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`) VALUES ('%s', '%s', '%s', '%s', '%s')", _playerName, SpielerInfo[playerid][sName], _banReason, Uhrzeit, Datum);
+        mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accbans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`) VALUES ('%e', '%e', '%e', '%e', '%e')", _playerName, SpielerInfo[playerid][sName], _banReason, Uhrzeit, Datum);
         mysql_tquery(sqlHandle, query);
         format(query,sizeof(query),"Der Account '%s' wurde von %s %s Offline gebannt. Grund: %s",_playerName, AdminName(playerid), SpielerInfo[playerid][sName], _banReason);
         SendClientMessageToAll(COLOR_RED,query);

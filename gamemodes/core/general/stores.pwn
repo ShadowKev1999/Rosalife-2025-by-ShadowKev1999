@@ -4,7 +4,7 @@ stock SaveStores()
 	for(new mf=1;mf<MAX_STORES;mf++)
     {
         if(StoreInfo[mf][siErstellt] == false)continue;
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `stores` SET `Besitzer`='%s', `Kasse`='%d', `Preis`='%d', `Navi`='%d', `Handy`='%d', `Telefonbuch`='%d', `Repairkit`='%d', `Kamera`='%d' WHERE `ID`='%d'",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `stores` SET `Besitzer`='%e', `Kasse`='%d', `Preis`='%d', `Navi`='%d', `Handy`='%d', `Telefonbuch`='%d', `Repairkit`='%d', `Kamera`='%d' WHERE `ID`='%d'",
 	    StoreInfo[mf][siBesitzer],StoreInfo[mf][siKasse],StoreInfo[mf][siPreis],StoreInfo[mf][siNavi],StoreInfo[mf][siHandy],StoreInfo[mf][siTelefonbuch],StoreInfo[mf][siRepairkit],StoreInfo[mf][siKamera],mf);
 		mysql_tquery(sqlHandle, query);
 	}
@@ -15,7 +15,7 @@ SaveStoreById(mf)
 {
 	new query[364];
 	if(StoreInfo[mf][siErstellt] == false) return 1;
-	mysql_format(sqlHandle, query,sizeof query,"UPDATE `stores` SET `Besitzer`='%s', `Kasse`='%d', `Preis`='%d', `Navi`='%d', `Handy`='%d', `Telefonbuch`='%d', `Repairkit`='%d', `Kamera`='%d' WHERE `ID`='%d'",
+	mysql_format(sqlHandle, query,sizeof query,"UPDATE `stores` SET `Besitzer`='%e', `Kasse`='%d', `Preis`='%d', `Navi`='%d', `Handy`='%d', `Telefonbuch`='%d', `Repairkit`='%d', `Kamera`='%d' WHERE `ID`='%d'",
 	StoreInfo[mf][siBesitzer],StoreInfo[mf][siKasse],StoreInfo[mf][siPreis],StoreInfo[mf][siNavi],StoreInfo[mf][siHandy],StoreInfo[mf][siTelefonbuch],StoreInfo[mf][siRepairkit],StoreInfo[mf][siKamera],mf);
 	mysql_tquery(sqlHandle, query);
 	return 1;
@@ -52,6 +52,11 @@ public LoadStores()
 	for(new i = 0; i < cache_num_rows(); i++)
 	{
 		cache_get_value_name(i, "ID",var);	an = strval(var);
+		if(an < 1 || an >= MAX_STORES)
+		{
+			printf("24/7 mit ID %d wurde uebersprungen (hoechste erlaubte ID: %d).",an,MAX_STORES-1);
+			continue;
+		}
 		cache_get_value_name(i, "Besitzer",StoreInfo[an][siBesitzer]);
 		cache_get_value_name(i, "Preis",var); StoreInfo[an][siPreis] = strval(var);
 		cache_get_value_name(i, "Kasse",var); StoreInfo[an][siKasse] = strval(var);

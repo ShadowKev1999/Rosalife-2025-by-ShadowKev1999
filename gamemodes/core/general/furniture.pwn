@@ -130,14 +130,14 @@ Furnitures_DialogResponse(playerid, dialogid, response, listitem) {
             SendClientMessage(playerid, -1, "{3399FF}[MÖBELSYSTEM]: {FFFFFF}Bestellung von {3399FF}'%s'{FFFFFF} erfolgreich (-%i$).", query, GetPVarInt(playerid, "Furniture_Price"));
             SendClientMessage(playerid, -1, "{3399FF}[MÖBELSYSTEM]: {FFFFFF}Die Bestellung wird in maximal 24 Stunden zugestellt.");
 
-            mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `furnitures_orders` (`userId`, `house_id`, `furniture_id`) VALUES (%i, %i)", SpielerInfo[playerid][sDBID], SpielerInfo[playerid][sHaus], _id);
+            mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `furniture_orders` (`userId`, `house_id`, `furniture_id`) VALUES (%i, %i, %i)", SpielerInfo[playerid][sDBID], SpielerInfo[playerid][sHaus], _id);
             mysql_tquery(sqlHandle, query);
 
             foreach(new i : Player) {
-                if(SpielerInfo[playerid][sNebenjob] != 1) continue;
+                if(SpielerInfo[i][sNebenjob] != 1) continue;
 
-                SendClientMessage(playerid, -1, "{33ff99}TRUCKER: {FFFFFF}Ein neuer Lieferauftrag ist verfügbar - dieser kann mit /beliefern (- Möbellieferung) angenommen werden.");
-                SendClientMessage(playerid, -1, "{33ff99}TRUCKER: {FFFFFF}Dieser Auftrag ist für 24 Stunden verfügbar und kann ausschließlich einmalig ausgeführt werden.");
+                SendClientMessage(i, -1, "{33ff99}TRUCKER: {FFFFFF}Ein neuer Lieferauftrag ist verfügbar - dieser kann mit /beliefern (- Möbellieferung) angenommen werden.");
+                SendClientMessage(i, -1, "{33ff99}TRUCKER: {FFFFFF}Dieser Auftrag ist für 24 Stunden verfügbar und kann ausschließlich einmalig ausgeführt werden.");
             }
 
             DeletePVar(playerid, "Furniture_ID");

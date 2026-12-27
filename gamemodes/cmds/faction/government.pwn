@@ -52,7 +52,7 @@ CMD:setkfzsteuern(playerid,params[])
 	if(SpielerInfo[playerid][sFraktion] == 1 && SpielerInfo[playerid][sRank] == 7)
 	{
 	    new taxes;
-	    if(sscanf(params,"i",taxes))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/setkfzsteuer [mal X pro Fahrzeug] (z.B. 2 Fahrzeuge * 400 = 800$ Steuern)");
+	    if(sscanf(params,"i",taxes))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/setkfzsteuern [mal X pro Fahrzeug] (z.B. 2 Fahrzeuge * 400 = 800$ Steuern)");
 		if(taxes < 0 || taxes > 1500)return SendClientMessage(playerid,COLOR_GREY,"[Info]: KFZ-Steuern müssen zwischen 1$ und 1.500 liegen.");
 		GovVars[govSteuernKFZ] = taxes;
 		new string[128];

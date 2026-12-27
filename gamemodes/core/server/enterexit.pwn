@@ -133,7 +133,7 @@ stock addEnterExit(Float:enterX, Float:enterY, Float:enterZ, Float:enterA, enter
 
     sEnterExits[slot][sEnterCreated] = true;
 
-    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `server_enterexits` (`Enter`, `Exit`, `Name`) VALUES ('%f|%f|%f|%f|%d|%d', '%f|%f|%f|%f|%d|%d', '%s');",
+    mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `server_enterexits` (`Enter`, `Exit`, `Name`) VALUES ('%f|%f|%f|%f|%d|%d', '%f|%f|%f|%f|%d|%d', '%e');",
     enterX, enterY, enterZ, enterA, enterInt, enterWorld, exitX, exitY, exitZ, exitA, exitInt, exitWorld, enterExitName);
     mysql_tquery(sqlHandle, query, "onServerEnterExitInsert", "i", slot);
     return 1;

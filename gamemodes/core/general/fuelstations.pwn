@@ -2,7 +2,7 @@ stock SaveTankstelleByID(mf)
 {
 	new query[364];
 	if(TankstellenInfo[mf][tsErstellt] == false) return 0;
-	mysql_format(sqlHandle, query,sizeof query,"UPDATE `tankstellen` SET `Besitzer`='%s', `Beschreibung`='%s', `Preis`='%d', `Benzin`='%d', `Diesel`='%d', `Kerosin`='%d', `Benzin Preis`='%d', `Diesel Preis`='%d', `Kerosin Preis`='%d', `Benzin Liter`='%d', `Diesel Liter`='%d', `Kerosin Liter`='%d', `Kasse`='%d' WHERE `ID`='%d'",
+	mysql_format(sqlHandle, query,sizeof query,"UPDATE `tankstellen` SET `Besitzer`='%e', `Beschreibung`='%e', `Preis`='%d', `Benzin`='%d', `Diesel`='%d', `Kerosin`='%d', `Benzin Preis`='%d', `Diesel Preis`='%d', `Kerosin Preis`='%d', `Benzin Liter`='%d', `Diesel Liter`='%d', `Kerosin Liter`='%d', `Kasse`='%d' WHERE `ID`='%d'",
 	TankstellenInfo[mf][tsBesitzer],TankstellenInfo[mf][tsBeschreibung],TankstellenInfo[mf][tsPreis],TankstellenInfo[mf][tsBenzin],TankstellenInfo[mf][tsDiesel],TankstellenInfo[mf][tsKerosin],TankstellenInfo[mf][tsBenzinPreis],TankstellenInfo[mf][tsDieselPreis],TankstellenInfo[mf][tsKerosinPreis],
 	TankstellenInfo[mf][tsBenzinLiter],TankstellenInfo[mf][tsDieselLiter],TankstellenInfo[mf][tsKerosinLiter],TankstellenInfo[mf][tsKasse],mf);
 	mysql_tquery(sqlHandle, query);
@@ -15,7 +15,7 @@ stock SaveTankstellen()
 	for(new mf=1;mf<MAX_TSTELLEN;mf++)
     {
         if(TankstellenInfo[mf][tsErstellt] == false)continue;
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `tankstellen` SET `Besitzer`='%s', `Beschreibung`='%s', `Preis`='%d', `Benzin`='%d', `Diesel`='%d', `Kerosin`='%d', `Benzin Preis`='%d', `Diesel Preis`='%d', `Kerosin Preis`='%d', `Benzin Liter`='%d', `Diesel Liter`='%d', `Kerosin Liter`='%d', `Kasse`='%d' WHERE `ID`='%d'",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `tankstellen` SET `Besitzer`='%e', `Beschreibung`='%e', `Preis`='%d', `Benzin`='%d', `Diesel`='%d', `Kerosin`='%d', `Benzin Preis`='%d', `Diesel Preis`='%d', `Kerosin Preis`='%d', `Benzin Liter`='%d', `Diesel Liter`='%d', `Kerosin Liter`='%d', `Kasse`='%d' WHERE `ID`='%d'",
 	    TankstellenInfo[mf][tsBesitzer],TankstellenInfo[mf][tsBeschreibung],TankstellenInfo[mf][tsPreis],TankstellenInfo[mf][tsBenzin],TankstellenInfo[mf][tsDiesel],TankstellenInfo[mf][tsKerosin],TankstellenInfo[mf][tsBenzinPreis],TankstellenInfo[mf][tsDieselPreis],TankstellenInfo[mf][tsKerosinPreis],
 		TankstellenInfo[mf][tsBenzinLiter],TankstellenInfo[mf][tsDieselLiter],TankstellenInfo[mf][tsKerosinLiter],TankstellenInfo[mf][tsKasse],mf);
 		mysql_tquery(sqlHandle, query);
@@ -75,6 +75,11 @@ public LoadTankstellen()
 	for(new i = 0; i < cache_num_rows(); i++)
 	{
 		cache_get_value_name(i, "ID",var);	ts = strval(var);
+		if(ts < 1 || ts >= MAX_TSTELLEN)
+		{
+			printf("Tankstelle mit ID %d wurde uebersprungen (hoechste erlaubte ID: %d).",ts,MAX_TSTELLEN-1);
+			continue;
+		}
 		cache_get_value_name(i, "Besitzer",TankstellenInfo[ts][tsBesitzer]);
 		cache_get_value_name(i, "Beschreibung",TankstellenInfo[ts][tsBeschreibung]);
 		cache_get_value_name(i, "Preis",var); TankstellenInfo[ts][tsPreis] = strval(var);
@@ -214,6 +219,30 @@ public LoadTankstellen()
 	printf(" Es wurden %d Tankstellen erfolgreich geladen und erstellt.",tstelleninfos);
 }
 
+//Liste fuer Trucker: alle Tankstellen, die Treibstoff brauchen, seitenweise (Seite beginnt bei 0)
+stock ShowTankstellenInfo(playerid, seite)
+{
+	new tstelledialog[2400], zeile[230], ort[30], anzahl, gezeigt;
+	if(seite < 0)seite = 0;
+	for(new tsid = 1;tsid<MAX_TSTELLEN;tsid++)
+	{
+		if(TankstellenInfo[tsid][tsErstellt] == false)continue;
+		if(TankstellenInfo[tsid][tsBenzinLiter] >= 10000 && TankstellenInfo[tsid][tsDieselLiter] >= 10000 && TankstellenInfo[tsid][tsKerosinLiter] >= 10000)continue;
+		anzahl++;
+		if(anzahl <= seite*8 || gezeigt >= 8)continue;
+		gezeigt++;
+		Get2DZoneName(TankstellenInfo[tsid][tsPos_X][0],TankstellenInfo[tsid][tsPos_Y][0],ort,sizeof(ort));
+		format(zeile,sizeof(zeile),"{FFFFFF}Tankstelle: {007DFF}%d{FFFFFF} (%s) | Benzin: {007DFF}%d{FFFFFF}L/10000L | Diesel: {007DFF}%d{FFFFFF}L/10000L | Kerosin: {007DFF}%d{FFFFFF}L/10000L\n",tsid,ort,TankstellenInfo[tsid][tsBenzinLiter],TankstellenInfo[tsid][tsDieselLiter],TankstellenInfo[tsid][tsKerosinLiter]);
+		strcat(tstelledialog,zeile);
+	}
+	if(anzahl == 0)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Im Moment benötigt keine Tankstelle Treibstoff.");
+	if(gezeigt == 0)return ShowTankstellenInfo(playerid,0);
+	SetPVarInt(playerid,"TankstellenInfoSeite",seite);
+	ShowPlayerDialog(playerid,DIALOG_TANKSTELLENINFO,DIALOG_STYLE_MSGBOX,"{007DFF}"SERV_NAME"{FFFFFF} - Tankstelleninfo",tstelledialog,(anzahl > (seite+1)*8) ? ("Weiter") : ("Schliessen"),(seite > 0) ? ("Zurück") : (""));
+	SetPVarInt(playerid,"TankstellenInfoWeiter",(anzahl > (seite+1)*8) ? 1 : 0);
+	return 1;
+}
+
 stock TankstellenTafelUpdate(itankid)
 {
 	if(IsValidDynamicObject(TankstellenInfo[itankid][tsTafel])) {
@@ -229,6 +258,7 @@ stock TankstellenTafelUpdate(itankid)
 forward onFuelstationBoardUpdate(itankid);
 public onFuelstationBoardUpdate(itankid) {
 	new rows;
+	cache_get_row_count(rows);
 	
 	if(!rows) return 1;
 	

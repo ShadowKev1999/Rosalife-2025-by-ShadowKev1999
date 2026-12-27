@@ -1,5 +1,28 @@
-stock const VISAGE_INTERIOR = 15;
-stock const VISAGE_WORLD = 79;
+#define VISAGE_INTERIOR 	( 15 )
+#define VISAGE_WORLD 	( 79 )
+
+#define CALIGULA_INTERIOR 	( 1 )
+#define CALIGULA_WORLD 	( 80 )
+
+#define DRAGONS_INTERIOR 	( 10 )
+#define DRAGONS_WORLD 	( 81 )
+
+// Eingaenge: ausserhalb X, Y, Z, Blickrichtung beim Verlassen, dann dasselbe innen
+enum E_CASINO_DOOR_DATA
+{
+	E_CASINO_NAME[ 24 ],		E_CASINO_INTERIOR,				E_CASINO_WORLD,
+	Float: E_OUT_X,				Float: E_OUT_Y,					Float: E_OUT_Z,			Float: E_OUT_A,
+	Float: E_IN_X,				Float: E_IN_Y,					Float: E_IN_Z,			Float: E_IN_A
+};
+
+new const
+	g_casinoDoors[ ] [ E_CASINO_DOOR_DATA ] =
+	{
+		{ "Visage Casino",		VISAGE_INTERIOR,	VISAGE_WORLD,	2017.1334, 1916.4141, 12.3424, 85.0523,	2633.7986, 1714.6560, 1512.4630, 85.0523 },
+		{ "Caligula's Palace",	CALIGULA_INTERIOR,	CALIGULA_WORLD,	2194.9200, 1676.4200, 12.3672, 90.0,	2233.9100, 1712.7300, 1012.3828, 180.0 },
+		{ "The Four Dragons",	DRAGONS_INTERIOR,	DRAGONS_WORLD,	2021.4900, 1007.1100, 10.8203, 270.0,	2016.9500, 1017.0900, 996.8750, 90.0 }
+	}
+;
 
 Casino_Init()
 {
@@ -50,13 +73,67 @@ Casino_Init()
 	CreateBlackjackTable( 10000000, 2565.780029, 1600.453002, 1506.15600, -90.000, VISAGE_WORLD ); // high roller
 	CreateBlackjackTable( 5000000, 2567.663085, 1598.750000, 1506.15600, 0.000000, VISAGE_WORLD ); // high roller
 
-    AddStaticPickup(19130, 1, 2633.7986, 1714.6560, 1512.4630, -1); //Casino Eingang
-	CreateDynamic3DTextLabel("{FFFFFF}Visage Casino - Ausgang\nBenutze '{FF0000}ENTER{FFFFFF}' zum verlassen", 0x008080FF, 2633.7986, 1714.6560, 1512.4630, 5.0);
+	// Caligula's Palace: Tische stehen genau auf den Plaetzen der Tische aus dem Originalspiel
+	CreateRouletteTable( 2230.5703, 1589.1875, 1006.2266, -90.0, CALIGULA_WORLD, .maxbet = 50000 );
+	CreateRouletteTable( 2230.5703, 1594.7578, 1006.2266, -90.0, CALIGULA_WORLD, .maxbet = 50000 );
+	CreateRouletteTable( 2230.5703, 1614.5938, 1006.2266, -90.0, CALIGULA_WORLD, .maxbet = 50000 );
+	CreateRouletteTable( 2230.5703, 1619.6562, 1006.2266, 90.00, CALIGULA_WORLD, .maxbet = 50000 );
+	CreateRouletteTable( 2241.4453, 1614.5547, 1006.2266, -90.0, CALIGULA_WORLD, .maxbet = 100000 );
+	CreateRouletteTable( 2241.4453, 1619.6094, 1006.2266, 90.00, CALIGULA_WORLD, .maxbet = 100000 );
+	CreateRouletteTable( 2242.3672, 1589.1875, 1006.2266, -90.0, CALIGULA_WORLD, .maxbet = 100000 );
+	CreateRouletteTable( 2242.3672, 1594.7578, 1006.2266, -90.0, CALIGULA_WORLD, .maxbet = 100000 );
 
-    AddStaticPickup(19130, 1, 2017.1334, 1916.4141, 12.3424, -1); //Casino Eingang
-	CreateDynamic3DTextLabel("{FFFFFF}Visage Casino - Eingang\nBenutze '{FF0000}ENTER{FFFFFF}' zum betreten", 0x008080FF, 2017.1334, 1916.4141, 12.3424, 5.0);
-    SetPlayerMapIconEx(12, 2017.1334, 1916.4141, 12.3424, 12, -1, -1, -1, -1);
+	CreateBlackjackTable( 5000,  2230.3750, 1602.7500, 1006.1562, 0.0000, CALIGULA_WORLD );
+	CreateBlackjackTable( 5000,  2230.3750, 1606.2734, 1006.1562, 180.00, CALIGULA_WORLD );
+	CreateBlackjackTable( 10000, 2228.4922, 1604.4531, 1006.1562, -90.00, CALIGULA_WORLD );
+	CreateBlackjackTable( 10000, 2232.1875, 1604.4375, 1006.1562, 90.000, CALIGULA_WORLD );
+	CreateBlackjackTable( 25000, 2241.3125, 1602.7500, 1006.1562, 0.0000, CALIGULA_WORLD );
+	CreateBlackjackTable( 25000, 2241.3125, 1606.2734, 1006.1562, 180.00, CALIGULA_WORLD );
+	CreateBlackjackTable( 50000, 2239.4297, 1604.4531, 1006.1562, -90.00, CALIGULA_WORLD );
+	CreateBlackjackTable( 50000, 2243.1250, 1604.4375, 1006.1562, 90.000, CALIGULA_WORLD );
+
+	// The Four Dragons: kleine Einsaetze
+	CreateRouletteTable( 1959.3984, 1010.1172, 992.5078, 0.0, DRAGONS_WORLD, .maxbet = 10000, .minbet = 100 );
+	CreateRouletteTable( 1959.3984, 1025.6953, 992.5078, 0.0, DRAGONS_WORLD, .maxbet = 10000, .minbet = 100 );
+	CreateRouletteTable( 1963.7109, 1010.1172, 992.5078, 0.0, DRAGONS_WORLD, .maxbet = 10000, .minbet = 100 );
+	CreateRouletteTable( 1963.7109, 1025.6953, 992.5078, 0.0, DRAGONS_WORLD, .maxbet = 10000, .minbet = 100 );
+
+	CreateBlackjackTable( 500,  1960.3672, 1015.6641, 992.4688, -90.0, DRAGONS_WORLD );
+	CreateBlackjackTable( 1000, 1960.3672, 1020.1719, 992.4688, -90.0, DRAGONS_WORLD );
+	CreateBlackjackTable( 2500, 1962.3438, 1015.6641, 992.4688, 90.00, DRAGONS_WORLD );
+	CreateBlackjackTable( 5000, 1962.3438, 1020.1797, 992.4688, 90.00, DRAGONS_WORLD );
+
+	// Eingaenge und Ausgaenge
+	for ( new i = 0; i < sizeof( g_casinoDoors ); i ++ )
+	{
+		AddStaticPickup( 19130, 1, g_casinoDoors[ i ] [ E_OUT_X ], g_casinoDoors[ i ] [ E_OUT_Y ], g_casinoDoors[ i ] [ E_OUT_Z ], 0 );
+		CreateDynamic3DTextLabel( sprintf( "{FFFFFF}%s - Eingang\nBenutze '{FF0000}ENTER{FFFFFF}' zum betreten", g_casinoDoors[ i ] [ E_CASINO_NAME ] ), 0x008080FF, g_casinoDoors[ i ] [ E_OUT_X ], g_casinoDoors[ i ] [ E_OUT_Y ], g_casinoDoors[ i ] [ E_OUT_Z ], 5.0, .worldid = 0 );
+		SetPlayerMapIconEx( 25, g_casinoDoors[ i ] [ E_OUT_X ], g_casinoDoors[ i ] [ E_OUT_Y ], g_casinoDoors[ i ] [ E_OUT_Z ], 25, -1, -1, -1, -1 );
+
+		AddStaticPickup( 19130, 1, g_casinoDoors[ i ] [ E_IN_X ], g_casinoDoors[ i ] [ E_IN_Y ], g_casinoDoors[ i ] [ E_IN_Z ], g_casinoDoors[ i ] [ E_CASINO_WORLD ] );
+		CreateDynamic3DTextLabel( sprintf( "{FFFFFF}%s - Ausgang\nBenutze '{FF0000}ENTER{FFFFFF}' zum verlassen", g_casinoDoors[ i ] [ E_CASINO_NAME ] ), 0x008080FF, g_casinoDoors[ i ] [ E_IN_X ], g_casinoDoors[ i ] [ E_IN_Y ], g_casinoDoors[ i ] [ E_IN_Z ], 5.0, .worldid = g_casinoDoors[ i ] [ E_CASINO_WORLD ] );
+	}
     return 1;
+}
+
+Casino_Exit()
+{
+	SlotMachines_Exit();
+	return 1;
+}
+
+CMD:casino( playerid, params[ ] )
+{
+	new szCasino[ 1100 ];
+
+	strcat( szCasino, "{FFFFFF}Alle Casinos liegen in Las Venturas und sind auf der Karte mit einem Symbol markiert.\n\n" );
+	strcat( szCasino, ""COL_GOLD"The Four Dragons{FFFFFF} - kleine Einsätze\nAutomaten 500$ und 1.000$, Roulette 100$ bis 10.000$, Blackjack 500$ bis 5.000$\n\n" );
+	strcat( szCasino, ""COL_GOLD"Caligula's Palace{FFFFFF} - mittlere Einsätze\nAutomaten 2.500$ und 5.000$, Roulette 1.000$ bis 100.000$, Blackjack 5.000$ bis 50.000$\n\n" );
+	strcat( szCasino, ""COL_GOLD"Visage Casino{FFFFFF} - hohe Einsätze\nAutomaten 10.000$ bis 50.000$, Roulette 1.000$ bis 1.000.000$, Blackjack 25.000$ bis 25.000.000$\n\n" );
+	strcat( szCasino, "Stell dich an einen Automaten oder Tisch und drücke ENTER. Die Tasten werden dir dann angezeigt.\nDie aktuellen Jackpots siehst du mit /jackpots." );
+
+	ShowPlayerDialog( playerid, DIALOG_NULL, DIALOG_STYLE_MSGBOX, ""COL_GOLD"Casinos", szCasino, "Okay", "" );
+	return 1;
 }
 
 Casino_OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys )
@@ -64,34 +141,37 @@ Casino_OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys )
 	Blackjack_OnPlayerKeyStateChange( playerid, newkeys, oldkeys );
 	Roulette_OnPlayerKeyStateChange( playerid, newkeys, oldkeys );
 	SlotMachines_OnPlayerKeyStateChange( playerid, newkeys, oldkeys );
-    if(newkeys & KEY:16)//Entertaste
+	if ( PRESSED( KEY_SECONDARY_ATTACK ) && GetPlayerState( playerid ) == PLAYER_STATE_ONFOOT && ! IsPlayerOnSlotMachine( playerid ) && ! IsPlayerOnRoulette( playerid ) && p_blackjackTable[ playerid ] == -1 )
 	{
-	    if(IsPlayerInRangeOfPoint(playerid, 3.0, 2017.1334, 1916.4141, 12.3424))//Casino Enter
-	    {
-	        if(IsAntiInteriorFlucht(playerid)) return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF} Anti-Interiorflucht: Warte bis du das Gebäude betrittst/verlässt.");
-	    	SetTimerEx("Unfreeze",5000,false,"i",playerid);
-   		    TogglePlayerControllable(playerid, false);
-	        SetPlayerPos(playerid,2633.7986, 1714.6560, 1512.4630);
-		    SetPlayerFacingAngle(playerid, 85.0523);
-		    SetPlayerInterior(playerid,VISAGE_INTERIOR);
-            SetPlayerVirtualWorld(playerid, VISAGE_WORLD);
-		    SetCameraBehindPlayer(playerid);
-		    return 1;
-	    }
-        else if(IsPlayerInRangeOfPoint(playerid, 3.0, 2633.7986, 1714.6560, 1512.4630))//Casino Exit
-	    {
-	        if(IsAntiInteriorFlucht(playerid)) return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF} Anti-Interiorflucht: Warte bis du das Gebäude betrittst/verlässt.");
-	    	SetTimerEx("Unfreeze",5000,false,"i",playerid);
-   		    TogglePlayerControllable(playerid, false);
-	        SetPlayerPos(playerid,2017.1334, 1916.4141, 12.3424);
-		    SetPlayerFacingAngle(playerid, 85.0523);
-		    SetPlayerInterior(playerid, 0);
-            SetPlayerVirtualWorld(playerid, 0);
-		    SetCameraBehindPlayer(playerid);
-		    return 1;
-	    }
-    }
+		new world = GetPlayerVirtualWorld( playerid );
+
+		for ( new i = 0; i < sizeof( g_casinoDoors ); i ++ )
+		{
+			// Betreten
+			if ( world == 0 && IsPlayerInRangeOfPoint( playerid, 3.0, g_casinoDoors[ i ] [ E_OUT_X ], g_casinoDoors[ i ] [ E_OUT_Y ], g_casinoDoors[ i ] [ E_OUT_Z ] ) )
+				return Casino_Teleport( playerid, g_casinoDoors[ i ] [ E_IN_X ], g_casinoDoors[ i ] [ E_IN_Y ], g_casinoDoors[ i ] [ E_IN_Z ], g_casinoDoors[ i ] [ E_IN_A ], g_casinoDoors[ i ] [ E_CASINO_INTERIOR ], g_casinoDoors[ i ] [ E_CASINO_WORLD ] );
+
+			// Verlassen
+			if ( world == g_casinoDoors[ i ] [ E_CASINO_WORLD ] && IsPlayerInRangeOfPoint( playerid, 3.0, g_casinoDoors[ i ] [ E_IN_X ], g_casinoDoors[ i ] [ E_IN_Y ], g_casinoDoors[ i ] [ E_IN_Z ] ) )
+				return Casino_Teleport( playerid, g_casinoDoors[ i ] [ E_OUT_X ], g_casinoDoors[ i ] [ E_OUT_Y ], g_casinoDoors[ i ] [ E_OUT_Z ], g_casinoDoors[ i ] [ E_OUT_A ], 0, 0 );
+		}
+	}
     return 1;
+}
+
+stock Casino_Teleport( playerid, Float: X, Float: Y, Float: Z, Float: A, interior, world )
+{
+	if ( IsAntiInteriorFlucht( playerid ) )
+		return SendClientMessage( playerid, COLOR_RED, "[Info]: {FFFFFF} Anti-Interiorflucht: Warte bis du das Gebäude betrittst/verlässt." );
+
+	SetTimerEx( "Unfreeze", 5000, false, "i", playerid );
+	TogglePlayerControllable( playerid, false );
+	SetPlayerPos( playerid, X, Y, Z );
+	SetPlayerFacingAngle( playerid, A );
+	SetPlayerInterior( playerid, interior );
+	SetPlayerVirtualWorld( playerid, world );
+	SetCameraBehindPlayer( playerid );
+	return 1;
 }
 
 Casino_OnPlayerConnect(playerid)
@@ -101,6 +181,14 @@ Casino_OnPlayerConnect(playerid)
 
     RemoveBuildingForPlayer( playerid, 7584, 1947.3828, 1916.1953, 78.1953, 0.25 );
 	RemoveBuildingForPlayer( playerid, 7716, 1947.3828, 1916.1953, 78.1953, 0.25 );
+
+	// Tische und Automaten der beiden Originalcasinos, an ihrer Stelle stehen die bespielbaren
+	new const originale[ ] = { 1978, 2188, 2325 };
+	for ( new i = 0; i < sizeof( originale ); i ++ )
+	{
+		RemoveBuildingForPlayer( playerid, originale[ i ], 2245.0, 1604.0, 1006.0, 45.0 );
+		RemoveBuildingForPlayer( playerid, originale[ i ], 1961.0, 1018.0, 992.5, 45.0 );
+	}
     return 1;
 }
 
@@ -408,6 +496,8 @@ stock IsPlayerInCasino( playerid ) {
 	new world = GetPlayerVirtualWorld( playerid );
 	if ( GetPlayerState( playerid ) != PLAYER_STATE_ONFOOT ) return 0;
 	if ( GetPlayerInterior( playerid ) == VISAGE_INTERIOR && world == VISAGE_WORLD ) return 1; // visage itself
+	if ( GetPlayerInterior( playerid ) == CALIGULA_INTERIOR && world == CALIGULA_WORLD ) return 1;
+	if ( GetPlayerInterior( playerid ) == DRAGONS_INTERIOR && world == DRAGONS_WORLD ) return 1;
 	if ( IsPlayerInRangeOfPoint( playerid, 100.0, 1993.0846, 1904.5693, 84.2848 ) && world != 0 ) return 1; // visage apartments
 	if ( IsPlayerInRangeOfPoint( playerid, 10.0, -792.8680, 661.2518, 19.3380 ) && world == 0 ) return 1; // roycegate mansion
 	return 0;

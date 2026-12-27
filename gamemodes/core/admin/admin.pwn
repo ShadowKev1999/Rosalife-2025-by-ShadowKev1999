@@ -6,7 +6,7 @@ stock WarnPlayer(playerid,const admin[],const Reason[])
 	getdate(Year, Month, Day);
 	format(Uhrzeit,sizeof(Uhrzeit),"%02d:%02d:%02d",Hour,Minute,Second);
 	format(Datum,sizeof(Datum),"%d/%02d/%02d",Day,Month,Year);
-	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accwarns` (`Name`, `Teammitglied`, `Warngrund`, `Uhrzeit`, `Datum`) VALUES ('%s', '%s', '%s', '%s', '%s')", SpielerInfo[playerid][sName], admin , Reason, Uhrzeit, Datum);
+	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accwarns` (`Name`, `Teammitglied`, `Warngrund`, `Uhrzeit`, `Datum`) VALUES ('%e', '%e', '%e', '%e', '%e')", SpielerInfo[playerid][sName], admin , Reason, Uhrzeit, Datum);
     mysql_tquery(sqlHandle, query);
     return 1;
 }
@@ -42,7 +42,7 @@ stock BanPlayer(playerid, const admin[], const Reason[])
 	getdate(Year, Month, Day);
 	format(Uhrzeit,sizeof(Uhrzeit),"%02d:%02d:%02d",Hour,Minute,Second);
 	format(Datum,sizeof(Datum),"%d/%02d/%02d",Day,Month,Year);
-	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accbans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`) VALUES ('%s', '%s', '%s', '%s', '%s')", SpielerInfo[playerid][sName], admin , Reason, Uhrzeit, Datum);
+	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `accbans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`) VALUES ('%e', '%e', '%e', '%e', '%e')", SpielerInfo[playerid][sName], admin , Reason, Uhrzeit, Datum);
     mysql_tquery(sqlHandle, query);
 	SetTimerEx("EndIPBan",100,false,"i",playerid);
 	return 1;
@@ -57,7 +57,7 @@ stock TBanPlayer(playerid,dauer,admin[],grund[])
 	getdate(Year, Month, Day);
 	format(Uhrzeit,sizeof(Uhrzeit),"%02d:%02d:%02d",Hour,Minute,Second);
 	format(Datum,sizeof(Datum),"%d/%02d/%02d",Day,Month,Year);
-	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `timebans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`, `serv_Data`) VALUES ('%s', '%s', '%s', '%s', '%s', '%i')", SpielerInfo[playerid][sName], admin , grund , Uhrzeit, Datum, timestamp);
+	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `timebans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`, `serv_Data`) VALUES ('%e', '%e', '%e', '%e', '%e', '%i')", SpielerInfo[playerid][sName], admin , grund , Uhrzeit, Datum, timestamp);
     mysql_tquery(sqlHandle, query);
 	KickPlayer(playerid,"");
 	return 1;
@@ -72,9 +72,9 @@ stock GiveVIP(const name[], dauer, const admin[])
 	getdate(Year, Month, Day);
 	format(Uhrzeit,sizeof(Uhrzeit),"%02d:%02d:%02d",Hour,Minute,Second);
 	format(Datum,sizeof(Datum),"%d/%02d/%02d",Day,Month,Year);
-	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `vip` (`Name`, `Teammitglied`, `Uhrzeit`, `Datum`, `serv_Data`) VALUES ('%s', '%s', '%s', '%s', '%i')", name, admin, Uhrzeit, Datum, timestamp);
+	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `vip` (`Name`, `Teammitglied`, `Uhrzeit`, `Datum`, `serv_Data`) VALUES ('%e', '%e', '%e', '%e', '%i')", name, admin, Uhrzeit, Datum, timestamp);
     mysql_tquery(sqlHandle, query);
-   	mysql_format(sqlHandle, query,sizeof(query),"UPDATE `accounts` SET `VIP`='1' WHERE `Name`='%s'", name);
+   	mysql_format(sqlHandle, query,sizeof(query),"UPDATE `accounts` SET `VIP`='1' WHERE `Name`='%e'", name);
 	mysql_tquery(sqlHandle, query);
 	return 1;
 }

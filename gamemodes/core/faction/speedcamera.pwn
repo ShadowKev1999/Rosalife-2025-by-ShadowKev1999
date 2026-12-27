@@ -11,16 +11,16 @@ stock CreateBlitzer(playerid,geschwindigkeit,ortschaft[])
 		    Blitzer[i][Rauch] = -1;
 		    Blitzer[i][Geschwindigkeit] = geschwindigkeit;
 		    Blitzer[i][ObjectID] = -1;
-		    strmid(Blitzer[i][BlitzerOrt],ortschaft,0,strlen(ortschaft),64);
-		    strmid(Blitzer[i][Ersteller],SpielerInfo[playerid][sName],0,strlen(SpielerInfo[playerid][sName]),64);
+		    strmid(Blitzer[i][BlitzerOrt],ortschaft,0,strlen(ortschaft),32);
+		    strmid(Blitzer[i][Ersteller],SpielerInfo[playerid][sName],0,strlen(SpielerInfo[playerid][sName]),MAX_PLAYER_NAME);
 		    new Float:angle;
 		    GetPlayerFacingAngle(playerid, angle);
 		    Blitzer[i][ID] = CreateDynamicObject(18880,Blitzer[i][oPosX],Blitzer[i][oPosY],Blitzer[i][oPosZ]-2.0,0.0,0.0,angle);
-		    format(string,sizeof(string),"Blitzer %i\nRichtgeschwindigkeit: %iKm/h\n\nToleranz: %iKm/h",i,Blitzer[i][Geschwindigkeit]);
+		    format(string,sizeof(string),"Blitzer %i\nRichtgeschwindigkeit: %iKm/h\n\nToleranz: %iKm/h",i,Blitzer[i][Geschwindigkeit],10);
 			BlitzerLabel[i] = CreateDynamic3DTextLabel(string,0x7DC5007A,Blitzer[i][oPosX],Blitzer[i][oPosY],Blitzer[i][oPosZ],10.0,INVALID_PLAYER_ID,INVALID_VEHICLE_ID,1,0);
 			format(string,sizeof(string),"%s %s hat einen Blitzer aufgestellt. Geschwindigkeit: %i KM/H - Ort: %s",RangName(playerid),SpielerInfo[playerid][sName],geschwindigkeit,ortschaft);
 			foreach(new id : Player){if(SpielerInfo[id][sFraktion] == 8){SendClientMessage(id,COLOR_INFO,string);}}
-			mysql_format(sqlHandle, query,sizeof(query),"INSERT INTO `blitzer` (`ID`,`Ersteller`,`Geschwindigkeit`,`Ort`,`PosX`,`PosY`,`PosZ`) VALUES ('%d','%s','%d','%s','%f','%f','%f')",i,Blitzer[i][Ersteller],Blitzer[i][Geschwindigkeit],Blitzer[i][BlitzerOrt],Blitzer[i][oPosX],Blitzer[i][oPosY],Blitzer[i][oPosZ]);
+			mysql_format(sqlHandle, query,sizeof(query),"INSERT INTO `blitzer` (`ID`,`Ersteller`,`Geschwindigkeit`,`Ort`,`PosX`,`PosY`,`PosZ`,`PosA`) VALUES ('%d','%e','%d','%e','%f','%f','%f','%f')",i,Blitzer[i][Ersteller],Blitzer[i][Geschwindigkeit],Blitzer[i][BlitzerOrt],Blitzer[i][oPosX],Blitzer[i][oPosY],Blitzer[i][oPosZ]);
 		    mysql_tquery(sqlHandle, query);
 			return i;
 		}
@@ -93,7 +93,7 @@ stock ReturnBlitzerID(playerid)
 	{
 	 	if(Blitzer[i][Erstellt] == true)
 		{
-			if(IsPlayerInRangeOfPoint(playerid,2.5,Blitzer[i][sperreX],Blitzer[i][sperreY],Blitzer[i][sperreZ]))
+			if(IsPlayerInRangeOfPoint(playerid,2.5,Blitzer[i][oPosX],Blitzer[i][oPosY],Blitzer[i][oPosZ]))
 			return i;
 		}
 	}
@@ -115,7 +115,7 @@ public LoadBlitzer()
 			cache_get_value_name(0, "ID",var); fc = strval(var);
 			cache_get_value_name(0, "Ersteller",Blitzer[fc][Ersteller]);
 			cache_get_value_name(0, "Geschwindigkeit",var); Blitzer[fc][Geschwindigkeit] = strval(var);
-			cache_get_value_name(0, "Ort",var); Blitzer[fc][BlitzerOrt] = strval(var);
+			cache_get_value_name(0, "Ort",Blitzer[fc][BlitzerOrt],32);
 			cache_get_value_name(0, "PosX",var); Blitzer[fc][oPosX] = floatstr(var);
 			cache_get_value_name(0, "PosY",var); Blitzer[fc][oPosY] = floatstr(var);
 			cache_get_value_name(0, "PosZ",var); Blitzer[fc][oPosZ] = floatstr(var);

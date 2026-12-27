@@ -17,10 +17,10 @@ stock CreateSupTicket(playerid, const message[])
 	getdate(Year, Month, Day);
 	format(Uhrzeit,sizeof(Uhrzeit),"%02d:%02d:%02d",Hour,Minute,Second);
 	format(Datum,sizeof(Datum),"%d/%02d/%02d",Day,Month,Year);
-	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `oldtickets` (`Name`, `Text`, `Uhrzeit`, `Datum`) VALUES ('%s', '%s', '%s', '%s')", SpielerInfo[playerid][sName], message, Uhrzeit, Datum);
+	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `oldtickets` (`Name`, `Text`, `Uhrzeit`, `Datum`) VALUES ('%e', '%e', '%e', '%e')", SpielerInfo[playerid][sName], message, Uhrzeit, Datum);
     mysql_tquery(sqlHandle, query);
 
-	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `suptickets` (`Name`, `Text`) VALUES ('%s', '%s')", SpielerInfo[playerid][sName], message);
+	mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `suptickets` (`Name`, `Text`) VALUES ('%e', '%e')", SpielerInfo[playerid][sName], message);
     mysql_tquery(sqlHandle, query);
 	return 1;
 }

@@ -6,7 +6,7 @@ CMD:contracts(playerid,params[])
 	{
 	    new string[128], str[144], Auftrag[24], var[64], Preis;
 	    if(SpielerInfo[i][sContract] != 1)continue;
-     	mysql_format(sqlHandle, string, sizeof(string),"SELECT * FROM `contracts` WHERE `Contract` = '%s'", SpielerInfo[i][sName]);
+     	mysql_format(sqlHandle, string, sizeof(string),"SELECT * FROM `contracts` WHERE `Contract` = '%e'", SpielerInfo[i][sName]);
    	 	new Cache:result = mysql_query(sqlHandle, string);
 		new rows = cache_num_rows();
 		for(new c = 0; c < rows; c++)
@@ -40,7 +40,7 @@ CMD:contract(playerid,params[])
 	if(IsPlayerNPC(pID))return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du kannst keinen Contract auf Bots aussetzen.");
 	if(GetPlayerScore(pID) < 2)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du kannst keinen Contract auf Neulinge unter Level 2 aussetzen.");
 	if(CopHasBeenContracted == true)return SendClientMessage(playerid,COLOR_RED,"[Info]: {FFFFFF}Du kannst zurzeit keinen Contract auf diese Person aussetzen!");
-    mysql_format(sqlHandle, query, 128, "SELECT `Contract` FROM `contracts` WHERE `Contract` = '%s'", SpielerInfo[pID][sName]);
+    mysql_format(sqlHandle, query, 128, "SELECT `Contract` FROM `contracts` WHERE `Contract` = '%e'", SpielerInfo[pID][sName]);
    	new Cache:result = mysql_query(sqlHandle, query);
 
 	if(cache_num_rows() > 0)
@@ -53,9 +53,9 @@ CMD:contract(playerid,params[])
 	    SpielerInfo[pID][sContract] = 1;
 	    SetPVarInt(playerid,"NoPAYBACK",1);
 	    GivePlayerMoneyEx(playerid,-Preis);
-		mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `contracts` (`Name`, `Contract`, `Preis`) VALUES ('%s', '%s', '%d')", SpielerInfo[playerid][sName], SpielerInfo[pID][sName], Preis);
+		mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `contracts` (`Name`, `Contract`, `Preis`) VALUES ('%e', '%e', '%d')", SpielerInfo[playerid][sName], SpielerInfo[pID][sName], Preis);
   		mysql_tquery(sqlHandle, query);
-   		mysql_format(sqlHandle, query,sizeof(query),"UPDATE `accounts` SET `Contract`='1' WHERE `Name`='%s'",SpielerInfo[pID][sName]);
+   		mysql_format(sqlHandle, query,sizeof(query),"UPDATE `accounts` SET `Contract`='1' WHERE `Name`='%e'",SpielerInfo[pID][sName]);
 		mysql_tquery(sqlHandle, query);
 
 		format(query,sizeof(query),"[Info]: {FFFFFF}Du hast erfolgreich ein Contract in Höhe von %d$ auf den Spieler %s ausgesetzt.",Preis, SpielerInfo[pID][sName]);

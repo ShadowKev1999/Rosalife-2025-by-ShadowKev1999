@@ -204,7 +204,7 @@ CMD:ogivevip(playerid,params[])
 	    foreach(new i : Player)
 	    {
 	        if(strcmp(Name, SpielerInfo[i][sName], true, strlen(Name)) == 0)return SendClientMessage(playerid,COLOR_INFO,"[Info]: {FFFFFF}Der angegebene Spieler ist online. Benutze /givevip [SpielerID] [Tage]");
-		    mysql_format(sqlHandle, query, 128, "SELECT `Name` FROM `accounts` WHERE `Name` = '%s'", Name);
+		    mysql_format(sqlHandle, query, 128, "SELECT `Name` FROM `accounts` WHERE `Name` = '%e'", Name);
 		   	new Cache:result = mysql_query(sqlHandle, query);
 
 	 		if(cache_num_rows() > 0)
@@ -236,7 +236,7 @@ CMD:otakevip(playerid,params[])
 	if(sscanf(params,"s[64]s[64]",Name,Grund))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/otakevip [Name] [Grund]");
 	{
   		new query[128];
-	    mysql_format(sqlHandle, query,sizeof(query), "SELECT `Name` FROM `vip` WHERE `Name` = '%s'", Name);
+	    mysql_format(sqlHandle, query,sizeof(query), "SELECT `Name` FROM `vip` WHERE `Name` = '%e'", Name);
 	   	new Cache:result = mysql_query(sqlHandle, query);
    		
  		if(cache_num_rows() > 0)
@@ -266,7 +266,7 @@ CMD:takevip(playerid,params[])
 	if(sscanf(params,"us[64]",pID,Grund))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/takevip [SpielerID] [Grund]");
 	{
 	    if(!IsPlayerConnectedEx(pID))return NichtOnline
-	    mysql_format(sqlHandle, query,sizeof(query), "SELECT `Name` FROM `vip` WHERE `Name` = '%s'", SpielerInfo[pID][sName]);
+	    mysql_format(sqlHandle, query,sizeof(query), "SELECT `Name` FROM `vip` WHERE `Name` = '%e'", SpielerInfo[pID][sName]);
 	   	new Cache:result = mysql_query(sqlHandle, query);
    		
  		if(cache_num_rows() > 0)

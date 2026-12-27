@@ -492,7 +492,7 @@ CMD:oban(playerid,params[])
 	if(SpielerInfo[playerid][sAdmin] < 3)return NichtBerechtigt
 	new Name[24], Grund[64], query[200];
 	if(sscanf(params,"s[24]s[64]",Name,Grund))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/oban [SpielerName] [Grund]");
-	mysql_format(sqlHandle, query, sizeof(query), "SELECT `Name` FROM `accounts` WHERE `Name` = '%s'", Name);
+	mysql_format(sqlHandle, query, sizeof(query), "SELECT `Name` FROM `accounts` WHERE `Name` = '%e'", Name);
 	mysql_tquery(sqlHandle, query, "onAccountExistsForOffBan", "iss", playerid, Name, Grund);
 	return 1;
 }
@@ -503,7 +503,7 @@ CMD:unban(playerid,params[])
 	new Name[24], Grund[64];
 	if(sscanf(params,"s[24]s[64]",Name,Grund))return SendClientMessage(playerid,COLOR_YELLOW,"Benutze: {FFFFFF}/unban [Name] [Grund]");
 	new query[144];
-    mysql_format(sqlHandle, query, sizeof(query), "SELECT `Name` FROM `accbans` WHERE `Name` = '%s' LIMIT 1;", Name);
+    mysql_format(sqlHandle, query, sizeof(query), "SELECT `Name` FROM `accbans` WHERE `Name` = '%e' LIMIT 1;", Name);
    	mysql_tquery(sqlHandle, query, "onUnbanPlayer", "is", playerid, Grund);
 	return 1;
 }
@@ -517,7 +517,7 @@ CMD:otban(playerid,params[])
 	    foreach(new i : Player)
 	    {
 	        if(strcmp(Name, SpielerInfo[i][sName], true, strlen(Name)) == 0)return SendClientMessage(playerid,COLOR_INFO,"Der angegebene Spieler ist online. Benutze /ban [SpielerID] [Grund]");
-		    mysql_format(sqlHandle, query, 128, "SELECT `Name` FROM `accounts` WHERE `Name` = '%s'", Name);
+		    mysql_format(sqlHandle, query, 128, "SELECT `Name` FROM `accounts` WHERE `Name` = '%e'", Name);
 		   	new Cache:result = mysql_query(sqlHandle, query);
 	   		
 	 		if(cache_num_rows() > 0)
@@ -533,7 +533,7 @@ CMD:otban(playerid,params[])
 				getdate(Year, Month, Day);
 				format(Uhrzeit,sizeof(Uhrzeit),"%02d:%02d:%02d",Hour,Minute,Second);
 				format(Datum,sizeof(Datum),"%d/%02d/%02d",Day,Month,Year);
-				mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `timebans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`, `serv_Data`) VALUES ('%s', '%s', '%s', '%s', '%s', '%i')", Name, SpielerInfo[playerid][sName] , Grund , Uhrzeit, Datum, timestamp);
+				mysql_format(sqlHandle, query, sizeof(query), "INSERT INTO `timebans` (`Name`, `Teammitglied`, `Bangrund`, `Uhrzeit`, `Datum`, `serv_Data`) VALUES ('%e', '%e', '%e', '%e', '%e', '%i')", Name, SpielerInfo[playerid][sName] , Grund , Uhrzeit, Datum, timestamp);
 			    mysql_tquery(sqlHandle, query);
 				return 1;
 			}

@@ -140,7 +140,7 @@ COMMAND:stoprace(playerid,params[])
 COMMAND:searchracecp(playerid,params[])
 {
 	if(SpielerInfo[playerid][sAdmin] < 2)return NichtBerechtigt
-	new rcp,r = MakeRace[playerid],string[64];
+	new rcp,r = MakeRace[playerid],string[144];
 
     
     if(MakeRace[playerid] == -1)return SendClientMessage(playerid,COLOR_GREY,"Du erstellt momentan kein Rennen.");
@@ -208,7 +208,7 @@ COMMAND:crace(playerid,params[])
                 RaceInfo[r][rcp][1] = 0;
                 RaceInfo[r][rcp][2] = 0;
             }
-            mysql_format(sqlHandle, query,sizeof(query),"INSERT INTO races (`race`) VALUES ('%s')",nameofrace);
+            mysql_format(sqlHandle, query,sizeof(query),"INSERT INTO races (`race`) VALUES ('%e')",nameofrace);
 		    mysql_tquery(sqlHandle, query);
             return 1;
         }
@@ -234,7 +234,7 @@ COMMAND:drace(playerid,params[]) {
         RaceInfo[r][rcp][1] = 0;
         RaceInfo[r][rcp][2] = 0;
     }
-    mysql_format(sqlHandle, query,sizeof(query),"DELETE FROM races WHERE race = '%s'", RaceName[r]);
+    mysql_format(sqlHandle, query,sizeof(query),"DELETE FROM races WHERE race = '%e'", RaceName[r]);
     mysql_tquery(sqlHandle, query);
     return 1;
 }

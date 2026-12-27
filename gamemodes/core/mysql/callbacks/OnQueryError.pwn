@@ -6,9 +6,9 @@ public OnQueryError(errorid, const error[], const callback[], const query[], MyS
 		{
 			printf("Lost connection to server");
 		}
-		case ER_SYNTAX_ERROR:
+		default:
 		{
-			printf("QUERY ERROR: %s",query);
+			printf("[MYSQL] Fehler %d: %s | Callback: %s | Query: %s",errorid,error,callback,query);
 		}
 	}
 	return 1;

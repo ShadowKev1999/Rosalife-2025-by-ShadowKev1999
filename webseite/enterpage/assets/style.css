@@ -1,0 +1,52 @@
+/* Farben wie im UCP */
+:root{color-scheme:light dark;--rosa:#b91d5c;--grund:light-dark(#fff,#1d0d20);--flaeche:light-dark(#fdeef1,#2f1733);--text:light-dark(#2b0c33,#fbe9ee);--leise:light-dark(#6d4a68,#cfaac2);--linie:light-dark(#efcfd8,#4d2b50);--akzent:light-dark(#b91d5c,#ff8fb0);--gut:light-dark(#176b3a,#7fdba0)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--grund);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.15;margin:0 0 28px;text-wrap:balance}
+h3{font-size:22px;line-height:1.3;margin:0 0 8px}h4{font-size:17px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}a{color:var(--akzent)}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+code{font:600 .95em Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+kbd{padding:1px 8px;font:inherit;font-weight:600;border:1px solid var(--leise);border-bottom-width:3px;border-radius:5px}
+
+.ankunft{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(100vh,860px)}
+.ankunft>img{width:100%;height:100%;object-fit:cover;position:relative}
+header{display:flex;flex-direction:column;padding:20px clamp(18px,5vw,80px) 48px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{padding:10px 0;color:var(--text);font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.begruessung{margin-block:auto;padding-top:36px}.begruessung>p{font-size:19px;max-width:44ch}
+
+.ortsschild{display:inline-block;max-width:100%;margin:14px 0 22px;padding:14px 26px 18px;color:#1a1405;background:#ffd23f;border-radius:14px;box-shadow:inset 0 0 0 5px #ffd23f,inset 0 0 0 8px #1a1405}
+.ortsschild span{display:block}.ortsschild strong{display:block;font-size:clamp(21px,2.7vw,36px);line-height:1.2;overflow-wrap:anywhere}
+
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.knopf{display:inline-block;min-height:48px;padding:10px 22px;font:inherit;font-weight:600;line-height:28px;color:#fff;background:var(--rosa);border:0;border-radius:8px;text-decoration:none;cursor:pointer}
+.knopf:hover{background:#98144a}.knopf[hidden]{display:none}
+.zweit{color:var(--text);background:none;box-shadow:inset 0 0 0 1px var(--leise)}.zweit:hover{background:var(--flaeche)}
+.begruessung>.status{font-size:16px;color:var(--leise);margin:0}
+.status i{display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:var(--leise)}.status .an{background:var(--gut)}
+
+main,footer{width:100%;max-width:1000px;margin-inline:auto;padding-inline:max(18px,3vw)}
+section{padding-top:clamp(56px,8vw,96px)}
+.schritte{list-style:none;margin:0;padding:0;counter-reset:schritt}
+.schritte>li{counter-increment:schritt;position:relative;padding:0 0 40px 84px}
+.schritte>li::before{content:counter(schritt);position:absolute;left:0;top:-7px;width:46px;height:46px;border-radius:50%;background:var(--rosa);color:#fff;font-size:21px;font-weight:700;line-height:46px;text-align:center}
+.schritte>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:49px;bottom:17px;border-left:4px dashed var(--linie)}
+.schritte ul{margin:0 0 14px;padding-left:20px}
+.launcher{margin-top:22px;padding:18px 22px 6px;background:var(--flaeche);border-radius:12px}
+
+dl{margin:0}dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 20px;padding:13px 0;border-top:1px solid var(--linie)}
+dt{font:600 17px/1.6 Consolas,ui-monospace,monospace;color:var(--akzent)}dd{margin:0}
+
+details{border-top:1px solid var(--linie)}
+summary{padding:15px 0;font-weight:600;cursor:pointer}summary:hover{color:var(--akzent)}
+details p{padding-left:20px}details:last-of-type{border-bottom:1px solid var(--linie);margin-bottom:22px}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:56px 32px;font-size:15px;color:var(--leise)}
+
+@media(max-width:800px){.ankunft{grid-template-columns:minmax(0,1fr);min-height:0}.ankunft>img{order:-1;height:200px}
+header{padding-block:10px 0}.begruessung{padding-top:18px}
+.schritte>li{padding-left:58px}.schritte>li::before{width:40px;height:40px;line-height:40px;font-size:19px;top:-5px}.schritte>li:not(:last-child)::after{left:18px;top:44px}
+dl div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -6,7 +6,7 @@ public onCheckPlayerVIPStatus(playerid) {
         cache_get_value_name_int(0, "serv_Data", unvip);
         if(gettime() > unvip) {
             new string[128];
-            mysql_format(sqlHandle, string, sizeof(string), "DELETE FROM `vip` WHERE `Name` = '%s' ", SpielerInfo[playerid][sName]);
+            mysql_format(sqlHandle, string, sizeof(string), "DELETE FROM `vip` WHERE `Name` = '%e' ", SpielerInfo[playerid][sName]);
             mysql_tquery(sqlHandle, string);
             SendClientMessage(playerid,COLOR_RED,"[Wichtige Info]: {FFFFFF}Dein VIP ist ausgelaufen. Du kannst jederzeit wieder VIP holen!");
             GameTextForPlayer(playerid,"~r~VIP AUSGELAUFEN",3000,4);

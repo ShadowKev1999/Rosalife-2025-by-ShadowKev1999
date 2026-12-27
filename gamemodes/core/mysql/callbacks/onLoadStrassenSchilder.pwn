@@ -7,14 +7,14 @@ public onLoadStrassenSchilder() {
 			if(i >= MAX_SCHILDER) break;
 			cache_get_value_name_int(i, "ID", Database);
 			cache_get_value_name_int(i, "ModelID", ModelID);
-			cache_get_value_name_float(i, "PosX", SchildInfo[Database][oPosX]); 
-			cache_get_value_name_float(i, "PosY", SchildInfo[Database][oPosY]); 
-			cache_get_value_name_float(i, "PosZ", SchildInfo[Database][oPosZ]); 
-			cache_get_value_name_float(i, "PosA", SchildInfo[Database][oPosA]);
+			cache_get_value_name_float(i, "PosX", SchildInfo[i][oPosX]); 
+			cache_get_value_name_float(i, "PosY", SchildInfo[i][oPosY]); 
+			cache_get_value_name_float(i, "PosZ", SchildInfo[i][oPosZ]); 
+			cache_get_value_name_float(i, "PosA", SchildInfo[i][oPosA]);
 
-			SchildInfo[Database][dbID] = Database;
-			SchildInfo[Database][Erstellt] = true;
-			SchildInfo[Database][ID] = CreateDynamicObject(ModelID,SchildInfo[Database][oPosX],SchildInfo[Database][oPosY],SchildInfo[Database][oPosZ],0.0,0.0,SchildInfo[Database][oPosA]);
+			SchildInfo[i][dbID] = Database;
+			SchildInfo[i][Erstellt] = true;
+			SchildInfo[i][ID] = CreateDynamicObject(ModelID,SchildInfo[i][oPosX],SchildInfo[i][oPosY],SchildInfo[i][oPosZ],0.0,0.0,SchildInfo[i][oPosA]);
 		}
 	}
 	printf("MYSQL: Es wurden '%d' Strassenschilder geladen und erstellt.", rows);

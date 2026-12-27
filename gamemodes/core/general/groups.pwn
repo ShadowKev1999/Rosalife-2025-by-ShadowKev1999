@@ -27,7 +27,7 @@ stock SaveGruppen()
 	for(new mf=1;mf<MAX_GRUPPEN;mf++)
     {
         if(GruppenInfo[mf][gErstellt] == false)continue;
-   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `gruppen` SET `Kasse`='%d', `GehaltUpgrade`='%d', `Kennzeichen`='%s' WHERE `ID`='%d'",
+   		mysql_format(sqlHandle, query,sizeof query,"UPDATE `gruppen` SET `Kasse`='%d', `GehaltUpgrade`='%d', `Kennzeichen`='%e' WHERE `ID`='%d'",
 	    GruppenInfo[mf][gKasse],GruppenInfo[mf][gUpgrade][0],GruppenInfo[mf][gSchild],mf);
 		mysql_tquery(sqlHandle, query);
 	}
@@ -37,7 +37,7 @@ stock SaveGruppen()
 stock GRangName(playerid)
 {
 	new rstring1[3], rstring2[3], r1[24];
-	if(SpielerInfo[playerid][sRank] < 1)
+	if(SpielerInfo[playerid][sGRank] < 1)
 	{
 	    format(r1,sizeof(r1),"Kein Rang");
 	    return r1;
@@ -82,7 +82,7 @@ Group_DialogResponse(playerid, dialogid, response, const inputtext[]) {
 			new query[164], GruppenName[24];
 			GetPVarString(playerid, "GruppenName", GruppenName, sizeof(GruppenName));
 
-			mysql_format(sqlHandle, query, sizeof(query), "SELECT `Name` FROM `gruppen` WHERE `Name` = '%s'", GruppenName);
+			mysql_format(sqlHandle, query, sizeof(query), "SELECT `Name` FROM `gruppen` WHERE `Name` = '%e'", GruppenName);
 			mysql_tquery(sqlHandle, query, "onCheckGroupName", "is", playerid, inputtext);
 			return 1;
 			
