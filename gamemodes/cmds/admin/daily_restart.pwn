@@ -8,13 +8,13 @@ cmd:dailyrestart(playerid, params[])
 {
     if(SpielerInfo[playerid][sAdmin] < 5) return NichtBerechtigt
     
-    if(DailyRestartActive)
+    if(IsDailyRestartActive())
     {
         SendClientMessage(playerid, COLOR_ERRORTEXT, "[ERROR] Der taegliche Neustart ist bereits aktiv!");
         return 1;
     }
     
-    new string[128];
+    new string[160];
     format(string, sizeof(string), "{FFFF00}Moechtest du den taeglichen Neustart jetzt manuell ausloesen?\n\n{FFFFFF}Der Server wird in 2 Minuten neugestartet.");
     ShowPlayerDialog(playerid, DIALOG_ADMIN_DAILY_RESTART, DIALOG_STYLE_MSGBOX, "{164863}redv-reallife.de: {FFFFFF}Taeglicher Neustart", string, "Ausloesen", "Abbrechen");
     return 1;
@@ -25,7 +25,7 @@ cmd:canceldailyrestart(playerid, params[])
 {
     if(SpielerInfo[playerid][sAdmin] < 5) return NichtBerechtigt
     
-    if(!DailyRestartActive)
+    if(!IsDailyRestartActive())
     {
         SendClientMessage(playerid, COLOR_ERRORTEXT, "[ERROR] Der taegliche Neustart ist aktuell nicht aktiv!");
         return 1;
@@ -60,7 +60,7 @@ cmd:dailyrestartstatus(playerid, params[])
     gettime(hour, minute, second);
     
     format(string, sizeof(string), "DailyRestartActive: %s\nZeit: %02d:%02d:%02d\nZielzeit: %02d:00:00", 
-        DailyRestartActive ? "JA" : "NEIN",
+        IsDailyRestartActive() ? "JA" : "NEIN",
         hour, minute, second,
         DailyRestartHour);
         
@@ -78,9 +78,9 @@ cmd:setdailyrestarttime(playerid, params[])
     
     if(time < 0 || time > 23) return SendError(playerid, "Bitte eine Stunde zwischen 0 und 23 angeben.");
     
-    DailyRestartHour = time;
+    SetDailyRestartHour(time);
     
-    new string[128];
+    new string[160];
     format(string, sizeof(string), "Taegliche Neustart-Zeit auf %02d:00 Uhr gesetzt.", DailyRestartHour);
     SendClientMessage(playerid, -1, string);
     return 1;

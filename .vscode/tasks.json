@@ -6,7 +6,7 @@
             "type": "shell",
             "command": "${workspaceRoot}/qawno/pawncc.exe",
             "args": [
-                "${file}",
+                "${workspaceRoot}\\gamemodes\\skg.pwn",
                 "--%",
                 "-Dgamemodes",
                 "-;+",
@@ -17,6 +17,26 @@
                 "kind": "build",
                 "isDefault": true
             },
+            "isBackground": false,
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated"
+            },
+            "problemMatcher": "$pawncc"
+        },
+        {
+            "label": "build-open-file",
+            "type": "shell",
+            "command": "${workspaceRoot}/qawno/pawncc.exe",
+            "args": [
+                "${file}",
+                "--%",
+                "-Dgamemodes",
+                "-;+",
+                "-(+",
+                "-d3"
+            ],
+            "group": "build",
             "isBackground": false,
             "presentation": {
                 "reveal": "silent",

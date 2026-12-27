@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<?xml-stylesheet href="file:///C|/Users/Shadow/Desktop/Rosalife-2027-by-ShadowKev1999-main/qawno/xml/pawndoc.xsl" type="text/xsl"?>
-<doc source="C:\Users\Shadow\Desktop\Rosalife-2027-by-ShadowKev1999-main\gamemodes\skg.pwn">
+<?xml-stylesheet href="file:///C|/Users/Shadow/Documents/GitHub/Rosalife-2025-by-ShadowKev1999/qawno/xml/pawndoc.xsl" type="text/xsl"?>
+<doc source="C:\Users\Shadow\Documents\GitHub\Rosalife-2025-by-ShadowKev1999\gamemodes\skg.pwn">
 	<assembly>
 		<name>skg.pwn</name>
 	</assembly>
@@ -814,6 +814,52 @@
 			<member name="C:E_CALLBACK_DATA_ALLOC" value="0">
 			</member>
 		</member>
+		<member name="T:E_CASINO_DOOR_DATA" value="34">
+			<tagname value="E_CASINO_DOOR_DATA"/>
+			<member name="C:E_CASINO_NAME" value="0">
+				<size value="24"/>
+			</member>
+			<member name="C:E_CASINO_INTERIOR" value="24">
+			</member>
+			<member name="C:E_CASINO_WORLD" value="25">
+			</member>
+			<member name="C:E_OUT_X" value="26">
+				<tagname value="Float"/>
+			</member>
+			<member name="C:E_OUT_Y" value="27">
+				<tagname value="Float"/>
+			</member>
+			<member name="C:E_OUT_Z" value="28">
+				<tagname value="Float"/>
+			</member>
+			<member name="C:E_OUT_A" value="29">
+				<tagname value="Float"/>
+			</member>
+			<member name="C:E_IN_X" value="30">
+				<tagname value="Float"/>
+			</member>
+			<member name="C:E_IN_Y" value="31">
+				<tagname value="Float"/>
+			</member>
+			<member name="C:E_IN_Z" value="32">
+				<tagname value="Float"/>
+			</member>
+			<member name="C:E_IN_A" value="33">
+				<tagname value="Float"/>
+			</member>
+		</member>
+		<member name="T:E_CASINO_POOL_CONFIG" value="27">
+			<tagname value="E_CASINO_POOL_CONFIG"/>
+			<member name="C:E_POOL_NAME" value="0">
+				<size value="24"/>
+			</member>
+			<member name="C:E_JACKPOT_ODDS" value="24">
+			</member>
+			<member name="C:E_JACKPOT_START" value="25">
+			</member>
+			<member name="C:E_JACKPOT_MAX" value="26">
+			</member>
+		</member>
 		<member name="T:E_CASINO_POOL_DATA" value="14">
 			<tagname value="E_CASINO_POOL_DATA"/>
 			<member name="C:E_SQL_ID" value="0">
@@ -1257,7 +1303,7 @@
 				<tagname value="bool"/>
 			</member>
 		</member>
-		<member name="T:E_ROULETTE_DATA" value="11">
+		<member name="T:E_ROULETTE_DATA" value="12">
 			<tagname value="E_ROULETTE_DATA"/>
 			<member name="C:E_OBJECT" value="0">
 			</member>
@@ -1274,16 +1320,18 @@
 			</member>
 			<member name="C:E_MAX_BET" value="6">
 			</member>
-			<member name="C:E_X" value="7">
+			<member name="C:E_MIN_BET" value="7">
+			</member>
+			<member name="C:E_X" value="8">
 				<tagname value="Float"/>
 			</member>
-			<member name="C:E_Y" value="8">
+			<member name="C:E_Y" value="9">
 				<tagname value="Float"/>
 			</member>
-			<member name="C:E_Z" value="9">
+			<member name="C:E_Z" value="10">
 				<tagname value="Float"/>
 			</member>
-			<member name="C:E_ROTATION" value="10">
+			<member name="C:E_ROTATION" value="11">
 				<tagname value="Float"/>
 			</member>
 		</member>
@@ -1508,34 +1556,48 @@
 			<member name="C:E_ENTRY_FEE" value="17">
 			</member>
 		</member>
-		<member name="T:E_SLOT_ODD_DATA" value="19">
+		<member name="T:E_SLOT_ODD_DATA" value="17">
 			<tagname value="E_SLOT_ODD_DATA"/>
 			<member name="C:E_ENTRY_FEE" value="0">
 			</member>
 			<member name="C:E_SAMPLE_SIZE" value="1">
 			</member>
-			<member name="C:E_TAX" value="2">
+			<member name="C:E_SINGLE_BRICK" value="2">
+				<size value="2"/>
+			</member>
+			<member name="C:E_GOLD_BELLS" value="4">
+				<size value="2"/>
+			</member>
+			<member name="C:E_CHERRY" value="6">
+				<size value="2"/>
+			</member>
+			<member name="C:E_GRAPES" value="8">
+				<size value="2"/>
+			</member>
+			<member name="C:E_69" value="10">
+				<size value="2"/>
+			</member>
+			<member name="C:E_PAYOUTS" value="12">
+				<size value="5"/>
+			</member>
+		</member>
+		<member name="T:E_SLOT_SPAWN_DATA" value="6">
+			<tagname value="E_SLOT_SPAWN_DATA"/>
+			<member name="C:E_SPAWN_POOL" value="0">
+			</member>
+			<member name="C:E_SPAWN_FEE" value="1">
+			</member>
+			<member name="C:E_SPAWN_X" value="2">
 				<tagname value="Float"/>
 			</member>
-			<member name="C:E_DOUBLE_BRICK" value="3">
+			<member name="C:E_SPAWN_Y" value="3">
+				<tagname value="Float"/>
 			</member>
-			<member name="C:E_SINGLE_BRICK" value="4">
-				<size value="2"/>
+			<member name="C:E_SPAWN_Z" value="4">
+				<tagname value="Float"/>
 			</member>
-			<member name="C:E_GOLD_BELLS" value="6">
-				<size value="2"/>
-			</member>
-			<member name="C:E_CHERRY" value="8">
-				<size value="2"/>
-			</member>
-			<member name="C:E_GRAPES" value="10">
-				<size value="2"/>
-			</member>
-			<member name="C:E_69" value="12">
-				<size value="2"/>
-			</member>
-			<member name="C:E_PAYOUTS" value="14">
-				<size value="5"/>
+			<member name="C:E_SPAWN_A" value="5">
+				<tagname value="Float"/>
 			</member>
 		</member>
 		<member name="T:E_TELEFONPUNKTE_ENUM" value="7">
@@ -3610,6 +3672,40 @@
 				<tagname value="Menu"/>
 			</member>
 		</member>
+		<member name="T:UCPB_Daten" value="193">
+			<tagname value="UCPB_Daten"/>
+			<member name="C:ubID" value="0">
+			</member>
+			<member name="C:ubAktion" value="1">
+				<size value="25"/>
+			</member>
+			<member name="C:ubZiel" value="26">
+				<size value="25"/>
+			</member>
+			<member name="C:ubWert" value="51">
+			</member>
+			<member name="C:ubGrund" value="52">
+				<size value="64"/>
+			</member>
+			<member name="C:ubTeam" value="116">
+				<size value="25"/>
+			</member>
+			<member name="C:ubTeamRang" value="141">
+			</member>
+			<member name="C:ubZielDBID" value="142">
+			</member>
+			<member name="C:ubZielRang" value="143">
+			</member>
+			<member name="C:ubZielIP" value="144">
+				<size value="46"/>
+			</member>
+			<member name="C:ubAlter" value="190">
+			</member>
+			<member name="C:ubGesperrt" value="191">
+			</member>
+			<member name="C:ubZeitGesperrt" value="192">
+			</member>
+		</member>
 		<member name="T:Vectors3D" value="4">
 			<tagname value="Vectors3D"/>
 			<member name="C:v3DX" value="0">
@@ -5583,6 +5679,7 @@
 			<referrer name="ShowTollPassDialog"/>
 			<referrer name="FisherJob_OnDialogResponse"/>
 			<referrer name="pc_cmd_jackpots"/>
+			<referrer name="pc_cmd_casino"/>
 			<referrer name="pc_cmd_races"/>
 			<referrer name="pc_cmd_stoprace"/>
 			<referrer name="pc_cmd_actoranimations"/>
@@ -5840,6 +5937,7 @@
 			<referrer name="MP_OPC"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUpdate"/>
+			<referrer name="UCPB_IstIPv4"/>
 		</member>
 		<member name="C:E_STREAMER_EXTRA_ID" value="15">
 			<referrer name="CreateButton"/>
@@ -6356,7 +6454,7 @@
 			<referrer name="_Hooks_RepairStubGM"/>
 			<library>y_emit</library>  <remarks>  The JIT plugin address translation register value for use in <c>LCTRL</c>  and <c>SCTRL</c>.  </remarks> 
 		</member>
-		<member name="C:__line" value="379">
+		<member name="C:__line" value="382">
 			<referrer name="GetAge"/>
 			<referrer name="pc_cmd_ac_ban"/>
 			<referrer name="onLoadEnterExits"/>
@@ -7007,15 +7105,18 @@
 			<referrer name="ATM_BeingEdited"/>
 			<referrer name="RandomDefekte"/>
 			<referrer name="boxingCountDown"/>
+			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
 			<referrer name="GetClosestSlotMachine"/>
-			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestBlackjackTable"/>
 			<referrer name="DrawPlayerBlackjackCard"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<referrer name="BlackjackPlayerTurn"/>
 			<referrer name="CheckForBlackjack"/>
 			<referrer name="RemovePlayerFromBlackjack"/>
+			<referrer name="SendClientMessageToBlackjack"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestRouletteTable"/>
 			<referrer name="OnSpinRouletteTable"/>
 			<referrer name="OnRouletteWheelStop"/>
 			<referrer name="CountOnlineCops"/>
@@ -7068,6 +7169,7 @@
 			<referrer name="pc_cmd_delallschilder"/>
 			<referrer name="pc_cmd_verlassen"/>
 			<referrer name="pc_cmd_lock"/>
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="RemoveServerBuildingsForPlayer"/>
 			<referrer name="__WE_OnGameModeInit"/>
 			<referrer name="OnPlayerDeath"/>
@@ -7099,6 +7201,8 @@
 			<referrer name="CanGangFightAgain"/>
 			<referrer name="PDInnenHackingT"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_AktionGeld"/>
 		</member>
 		<member name="C:cellmin" value="-2147483648">
 			<referrer name="operator-(Float:)"/>
@@ -7174,7 +7278,7 @@
 			<referrer name="GetTickCountDifference"/>
 			<referrer name="CreateItem"/>
 			<referrer name="AllocNextItemID"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="CreateRouletteTable"/>
 		</member>
@@ -7521,6 +7625,8 @@
 			<referrer name="InitBots"/>
 			<referrer name="SaveAmmunations"/>
 			<referrer name="SaveAmmunationById"/>
+			<referrer name="AnAmmunation"/>
+			<referrer name="GetNearAmmunationID"/>
 			<referrer name="SaveTankstelleByID"/>
 			<referrer name="SaveTankstellen"/>
 			<referrer name="ShowTankstellenInfo"/>
@@ -7585,7 +7691,7 @@
 			<referrer name="OnSpinRouletteTable"/>
 			<referrer name="OnRouletteWheelStop"/>
 			<referrer name="RemovePlayerFromRoulette"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="IsPlayerInHighRoller"/>
 			<referrer name="IsAllowedForCommand"/>
 			<referrer name="onLoadGangzones"/>
@@ -7716,7 +7822,6 @@
 			<referrer name="pc_cmd_fenster"/>
 			<referrer name="pc_cmd_usirene"/>
 			<referrer name="pc_cmd_sirene"/>
-			<referrer name="NoobSpawn_LosSantos_Init"/>
 			<referrer name="Database_Initialize"/>
 			<referrer name="__WE_OnGameModeInit"/>
 			<referrer name="OnPlayerRequestClass"/>
@@ -7787,6 +7892,16 @@
 			<referrer name="GetPlayerZone"/>
 			<referrer name="DestroyVars"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_IstIPv4"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_OnReserviert"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_OnOfflineGebucht"/>
 			<referrer name="IsJobDuty"/>
 			<referrer name="DeletePlayerJobCheckpoint"/>
 		</member>
@@ -8288,7 +8403,6 @@
 			<referrer name="pc_cmd_fenster"/>
 			<referrer name="pc_cmd_usirene"/>
 			<referrer name="pc_cmd_sirene"/>
-			<referrer name="NoobSpawn_LosSantos_Init"/>
 			<referrer name="Database_SetupComplete"/>
 			<referrer name="__WE_OnGameModeInit"/>
 			<referrer name="OnPlayerRequestClass"/>
@@ -8357,6 +8471,14 @@
 			<referrer name="TuningAnmelden"/>
 			<referrer name="CreateFCar"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_Start"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_GeldFertig"/>
 			<referrer name="IsJobDuty"/>
 			<referrer name="SetPlayerJobCheckpoint"/>
 		</member>
@@ -9120,6 +9242,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:DeadTimer">
 			<referrer name="pc_cmd_wiederbeleben"/>
@@ -9326,8 +9449,8 @@
 			<referrer name="onLoadServerParties"/>
 			<referrer name="createPartey"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateCasinoPool"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="UpdateCasinoPoolData"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
@@ -9336,7 +9459,7 @@
 			<referrer name="pc_cmd_delplayerobj"/>
 			<referrer name="pc_cmd_createactor"/>
 			<referrer name="pc_cmd_deleteactor"/>
-			<referrer name="@Load_RemoveBuildings"/>
+			<referrer name="RemoveBuildingEx"/>
 			<library>y_shortvar</library>  <remarks>  <c>false</c>, but usable in tests without a constant expression warning.  </remarks> 
 		</member>
 		<member name="F:FBIDuty">
@@ -9882,6 +10005,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:I@">
 			<referrer name="Files_DoCopy"/>
@@ -10119,7 +10243,7 @@
 			<referrer name="CA_DestroyObject_DC"/>
 		</member>
 		<member name="F:Iter_Single@CasinoPool">
-			<referrer name="OnCasinoPoolsLoad"/>
+			<referrer name="CreateCasinoPool"/>
 		</member>
 		<member name="F:Iter_Single@Character">
 			<referrer name="Android_OnYSIInit"/>
@@ -10172,10 +10296,12 @@
 			<referrer name="pc_cmd_delplayerobj"/>
 		</member>
 		<member name="F:Iter_Single@ServerRemovesItter">
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="@Load_RemoveBuildings"/>
 		</member>
 		<member name="F:Iter_Single@SlotMachines">
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="SlotMachines_Init"/>
+			<referrer name="CreateSlotMachine"/>
 		</member>
 		<member name="F:Iter_Single@StreamedActor">
 			<referrer name="Android_OnYSIInit"/>
@@ -10258,7 +10384,7 @@
 		<member name="F:Iterator@CasinoPool">
 			<tagname value="_no_itertag"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="OnCasinoPoolsLoad"/>
+			<referrer name="CreateCasinoPool"/>
 			<referrer name="UpdateCasinoPoolData"/>
 		</member>
 		<member name="F:Iterator@Character">
@@ -10360,12 +10486,14 @@
 			<referrer name="ATM_BeingEdited"/>
 			<referrer name="RandomDefekte"/>
 			<referrer name="boxingCountDown"/>
+			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
 			<referrer name="DrawPlayerBlackjackCard"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<referrer name="BlackjackPlayerTurn"/>
 			<referrer name="CheckForBlackjack"/>
 			<referrer name="RemovePlayerFromBlackjack"/>
+			<referrer name="SendClientMessageToBlackjack"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
 			<referrer name="OnSpinRouletteTable"/>
 			<referrer name="OnRouletteWheelStop"/>
@@ -10449,6 +10577,7 @@
 			<referrer name="CanGangFightAgain"/>
 			<referrer name="PDInnenHackingT"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
 		</member>
 		<member name="F:Iterator@PlayersFromVehicles">
 			<tagname value="_no_itertag"/>
@@ -10479,12 +10608,12 @@
 		</member>
 		<member name="F:Iterator@ServerRemovesItter">
 			<tagname value="_no_itertag"/>
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="RemoveServerBuildingsForPlayer"/>
-			<referrer name="@Load_RemoveBuildings"/>
 		</member>
 		<member name="F:Iterator@SlotMachines">
 			<tagname value="_no_itertag"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="GetClosestSlotMachine"/>
 		</member>
 		<member name="F:Iterator@StreamedActor">
@@ -10538,7 +10667,7 @@
 		</member>
 		<member name="F:Iterator@blackjacktables">
 			<tagname value="_no_itertag"/>
-			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestBlackjackTable"/>
 			<referrer name="CreateBlackjackTable"/>
 		</member>
 		<member name="F:Iterator@btn_Index">
@@ -10645,6 +10774,7 @@
 		<member name="F:Iterator@roulettetables">
 			<tagname value="_no_itertag"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestRouletteTable"/>
 			<referrer name="CreateRouletteTable"/>
 			<referrer name="OnRouletteMarkerUpdate"/>
 		</member>
@@ -10975,6 +11105,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:ModName">
 			<referrer name="GetComponentName"/>
@@ -11003,6 +11134,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:Motor">
 			<tagname value="bool"/>
@@ -11870,6 +12002,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:ServerActors">
 			<referrer name="onLoadServerActors"/>
@@ -11942,8 +12075,8 @@
 			<referrer name="IsPlayerAtPickupByType"/>
 		</member>
 		<member name="F:ServerRemoves">
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="RemoveServerBuildingsForPlayer"/>
-			<referrer name="@Load_RemoveBuildings"/>
 		</member>
 		<member name="F:ServerRestartFolgt">
 			<referrer name="RestartServerTimer"/>
@@ -12716,6 +12849,13 @@
 			<referrer name="ResetPlayerDuty"/>
 			<referrer name="DestroyVars"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_LaedtGerade"/>
+			<referrer name="UCPB_Geladen"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="DeleteJobFahrzeug"/>
 			<referrer name="Job_OnPlayerDisconnect"/>
 			<referrer name="SetPlayerJobCheckpoint"/>
@@ -12999,6 +13139,40 @@
 			<tagname value="PlayerText"/>
 			<referrer name="ShowPlayerTutorial"/>
 		</member>
+		<member name="F:UCPB_Auftrag">
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Ist"/>
+			<referrer name="UCPB_Rang"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_GeldFertig"/>
+		</member>
+		<member name="F:UCPB_Bereit">
+			<tagname value="bool"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_Start"/>
+		</member>
+		<member name="F:UCPB_Beschaeftigt">
+			<tagname value="bool"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_OnReserviert"/>
+		</member>
+		<member name="F:UCPB_Gewartet">
+			<referrer name="UCPB_OnGelesen"/>
+		</member>
+		<member name="F:UCPB_Seit">
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+		</member>
 		<member name="F:UNIQUE_SYMBOL_DOESNT_EXIST">
 		</member>
 		<member name="F:UNIQUE_SYMBOL_LESS_THAN_0063">
@@ -13008,16 +13182,6 @@
 		<member name="F:UNIQUE_SYMBOL_LESS_THAN_0063">
 		</member>
 		<member name="F:UNIQUE_SYMBOL_LESS_THAN_0063">
-		</member>
-		<member name="F:VISAGE_INTERIOR">
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
-			<referrer name="IsPlayerInCasino"/>
-		</member>
-		<member name="F:VISAGE_WORLD">
-			<referrer name="Casino_Init"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
-			<referrer name="InitializeCasinoInterior"/>
-			<referrer name="IsPlayerInCasino"/>
 		</member>
 		<member name="F:VehicleData">
 			<referrer name="TankArtName"/>
@@ -13696,6 +13860,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:ZiviSpawnLinks">
 			<referrer name="Actor_Init"/>
@@ -13830,6 +13995,8 @@
 		</member>
 		<member name="F:__date">
 			<referrer name="YVers_PrintHeader"/>
+		</member>
+		<member name="F:__file">
 		</member>
 		<member name="F:__file">
 		</member>
@@ -15998,7 +16165,9 @@
 		</member>
 		<member name="F:g_blackjackData">
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestBlackjackTable"/>
 			<referrer name="CreateBlackjackTable"/>
+			<referrer name="DrawPlayerBlackjackCard"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<referrer name="BlackjackPlayerTurn"/>
 			<referrer name="ResetBlackjackTable"/>
@@ -16042,6 +16211,7 @@
 		</member>
 		<member name="F:g_blackjackPlayerState">
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
+			<referrer name="DrawPlayerBlackjackCard"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<referrer name="GetNextAvailableBlackjackPlayer"/>
 			<referrer name="BlackjackPlayerTurn"/>
@@ -16052,6 +16222,7 @@
 		<member name="F:g_blackjackSlotData">
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="CreateBlackjackTable"/>
+			<referrer name="DrawPlayerBlackjackCard"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<referrer name="GetNextAvailableBlackjackPlayer"/>
 			<referrer name="ResetBlackjackTable"/>
@@ -16095,12 +16266,28 @@
 			<referrer name="DrawPlayerBlackjackCard"/>
 			<referrer name="BeginBlackJackTurn"/>
 		</member>
-		<member name="F:g_casinoPoolData">
+		<member name="F:g_casinoDoors">
+			<referrer name="Casino_Init"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
+		</member>
+		<member name="F:g_casinoPoolConfig">
+			<referrer name="SlotMachines_Init"/>
 			<referrer name="pc_cmd_jackpots"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
 			<referrer name="OnCasinoPoolsLoad"/>
+			<referrer name="UpdateCasinoPoolData"/>
+			<referrer name="SaveCasinoPool"/>
+			<referrer name="RollSlotMachine"/>
+		</member>
+		<member name="F:g_casinoPoolData">
+			<referrer name="SlotMachines_Init"/>
+			<referrer name="pc_cmd_jackpots"/>
+			<referrer name="OnPlayerUseSlotMachine"/>
+			<referrer name="OnCasinoPoolsLoad"/>
+			<referrer name="CreateCasinoPool"/>
 			<referrer name="UpdateCasinoPoolLabels"/>
 			<referrer name="UpdateCasinoPoolData"/>
+			<referrer name="SaveCasinoPool"/>
 		</member>
 		<member name="F:g_nargs">
 			<referrer name="Push"/>
@@ -16160,13 +16347,14 @@
 		</member>
 		<member name="F:g_rouletteTableData">
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestRouletteTable"/>
 			<referrer name="CreateRouletteTable"/>
 			<referrer name="OnSpinRouletteTable"/>
 			<referrer name="OnRouletteMarkerUpdate"/>
 		</member>
 		<member name="F:g_slotOddsPayout">
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="TriggerPlayerSlotMachine"/>
+			<referrer name="GetSlotOddsID"/>
 			<referrer name="RollSlotMachine"/>
 		</member>
 		<member name="F:g_slotmachineColors">
@@ -16176,11 +16364,14 @@
 		<member name="F:g_slotmachineData">
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="TriggerPlayerSlotMachine"/>
 			<referrer name="RollSlotMachine"/>
 			<referrer name="rollMachine"/>
 			<referrer name="GetClosestSlotMachine"/>
+		</member>
+		<member name="F:g_slotmachineSpawns">
+			<referrer name="SlotMachines_Init"/>
 		</member>
 		<member name="F:g_slotmachineTypes">
 			<referrer name="rollMachine"/>
@@ -16188,7 +16379,8 @@
 		<member name="F:g_szSprintfBuffer">
 			<referrer name="PunishPlayer"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="pc_cmd_jackpots"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="UpdateCasinoPoolLabels"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="CreateBlackjackTable"/>
@@ -16201,6 +16393,7 @@
 			<referrer name="CreateRouletteTable"/>
 			<referrer name="GenerateRandomRouletteNumber"/>
 			<referrer name="OnRouletteWheelStop"/>
+			<referrer name="Casino_Init"/>
 		</member>
 		<member name="F:gsCodSize">
 			<referrer name="Indirect_Call__"/>
@@ -16677,6 +16870,7 @@
 			<referrer name="BlackjackPlayerTurn"/>
 			<referrer name="RemovePlayerFromBlackjack"/>
 			<referrer name="SendClientMessageToBlackjack"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
 		</member>
 		<member name="F:p_rouletteBetLocked">
 			<tagname value="bool"/>
@@ -16691,6 +16885,7 @@
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="SlotMachines_OnPlayerDisconnect"/>
 			<referrer name="TriggerPlayerSlotMachine"/>
+			<referrer name="rollMachine"/>
 			<referrer name="StopPlayerUsingSlotMachine"/>
 			<referrer name="IsPlayerOnSlotMachine"/>
 		</member>
@@ -16924,8 +17119,8 @@
 			<referrer name="SavePlayerJobSkillById"/>
 			<referrer name="onSavePlayerJobSkillById"/>
 			<referrer name="SlotMachines_Init"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="UpdateCasinoPoolData"/>
+			<referrer name="OnCasinoPoolsCheck"/>
+			<referrer name="SaveCasinoPool"/>
 			<referrer name="LoadFrakInfo"/>
 			<referrer name="SaveFrakInfo"/>
 			<referrer name="SaveFrakInfoById"/>
@@ -17020,8 +17215,6 @@
 			<referrer name="pc_cmd_delammu"/>
 			<referrer name="pc_cmd_airdroppos"/>
 			<referrer name="createObjectTable"/>
-			<referrer name="RemoveBuildingForPlayerEx"/>
-			<referrer name="RemoveBuildingEx"/>
 			<referrer name="MappingsInit"/>
 			<referrer name="Database_CheckTables"/>
 			<referrer name="Database_CreateTables"/>
@@ -17040,6 +17233,14 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="PayDay"/>
 			<referrer name="mysql_connection"/>
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_Start"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="LoadJobInfos"/>
 		</member>
 		<member name="F:src_l">
@@ -17190,8 +17391,8 @@
 			<referrer name="onLoadServerParties"/>
 			<referrer name="createPartey"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateCasinoPool"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="UpdateCasinoPoolData"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
@@ -17200,7 +17401,7 @@
 			<referrer name="pc_cmd_delplayerobj"/>
 			<referrer name="pc_cmd_createactor"/>
 			<referrer name="pc_cmd_deleteactor"/>
-			<referrer name="@Load_RemoveBuildings"/>
+			<referrer name="RemoveBuildingEx"/>
 			<param name="a">
 				<paraminfo>_no_itertag </paraminfo>
 			</param>
@@ -17426,7 +17627,7 @@
 			<referrer name="AirTrafficking_OnObjectMoved"/>
 			<referrer name="FillATM"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="rollMachine"/>
 			<referrer name="Kilometer"/>
 			<referrer name="Robbery"/>
@@ -17485,7 +17686,6 @@
 			<referrer name="GetXYInFrontOfVehicle"/>
 			<referrer name="GetXYInFrontOfActor"/>
 			<referrer name="ATM_onDialogResponse"/>
-			<referrer name="OnSlotMachinesLoad"/>
 			<referrer name="GetVehicleBoot"/>
 			<referrer name="DynamicRobberyDialog"/>
 			<referrer name="pc_cmd_createactor"/>
@@ -17604,8 +17804,7 @@
 			<referrer name="Airdrop_DynObjectMoved"/>
 			<referrer name="AirTrafficking_OnPlayerKeyStateChange"/>
 			<referrer name="ATM_onDialogResponse"/>
-			<referrer name="OnSlotMachinesLoad"/>
-			<referrer name="TriggerPlayerSlotMachine"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="RollSlotMachine"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="CreateBlackjackTable"/>
@@ -17622,6 +17821,7 @@
 			<referrer name="DynamicRobberyDialog"/>
 			<referrer name="pc_cmd_sperre"/>
 			<referrer name="pc_cmd_airdrop"/>
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="LSPDSchrankeT"/>
@@ -17764,7 +17964,7 @@
 			<referrer name="ATM_OnPlayerEditDynamicObject"/>
 			<referrer name="ATM_onDialogResponse"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="RollSlotMachine"/>
 			<referrer name="rollMachine"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
@@ -17961,8 +18161,7 @@
 			<referrer name="GetXYInFrontOfActor"/>
 			<referrer name="ATM_onDialogResponse"/>
 			<referrer name="EndMatch"/>
-			<referrer name="OnSlotMachinesLoad"/>
-			<referrer name="TriggerPlayerSlotMachine"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="RollSlotMachine"/>
 			<referrer name="rollMachine"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
@@ -18706,7 +18905,10 @@
 			<referrer name="FisherJob_OnDialogResponse"/>
 			<referrer name="pc_cmd_boxing"/>
 			<referrer name="GetClosestSlotMachine"/>
+			<referrer name="GetClosestBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestRouletteTable"/>
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="pc_cmd_hotdogkaufen"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<referrer name="OnDialogResponse"/>
@@ -19869,25 +20071,14 @@
 		</member>
 		<member name="M:@Load_RemoveBuildings" syntax="@Load_RemoveBuildings()">
 			<attribute name="public"/>
-			<stacksize value="9"/>
-			<dependency name="operator*(_no_itertag:,_:)"/>
-			<dependency name="FALSE"/>
-			<dependency name="Iter_Add_InternalC"/>
+			<stacksize value="47"/>
 			<dependency name="Iter_Single@ServerRemovesItter"/>
-			<dependency name="Iterator@ServerRemovesItter"/>
-			<dependency name="ServerRemoves"/>
-			<dependency name="ServerRemoves"/>
+			<dependency name="RemoveBuildingEx"/>
 			<dependency name="__printf"/>
 			<dependency name="cache_get_row_count"/>
 			<dependency name="cache_get_value_name"/>
 			<dependency name="cache_get_value_name_float"/>
 			<dependency name="cache_get_value_name_int"/>
-			<dependency name="remCenterX"/>
-			<dependency name="remCenterY"/>
-			<dependency name="remCenterZ"/>
-			<dependency name="remKommentar"/>
-			<dependency name="remModelId"/>
-			<dependency name="remRadius"/>
 		</member>
 		<member name="M:@_yHAction" syntax="@_yHAction()">
 			<attribute name="public"/>
@@ -20340,6 +20531,15 @@
 			<param name="p">
 			</param>
 		</member>
+		<member name="M:@yT_UCPB_Abfrage" syntax="@yT_UCPB_Abfrage(g, p)">
+			<attribute name="public"/>
+			<stacksize value="7"/>
+			<dependency name="_Timer_I"/>
+			<param name="g">
+			</param>
+			<param name="p">
+			</param>
+		</member>
 		<member name="M:@yT_airdropTimer" syntax="@yT_airdropTimer(g, p)">
 			<attribute name="public"/>
 			<stacksize value="7"/>
@@ -20726,7 +20926,7 @@
 			<referrer name="boxing_ForfeitMatch"/>
 			<referrer name="SetBoxingPlayerConfig"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="Evidence_EnterExit"/>
 			<referrer name="pc_cmd_spec"/>
 			<referrer name="pc_cmd_gotomark"/>
@@ -23535,9 +23735,11 @@
 			<dependency name="AmmunationInfo"/>
 			<dependency name="AmmunationInfo"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
+			<dependency name="amErstellt"/>
 			<dependency name="amPos_X"/>
 			<dependency name="amPos_Y"/>
 			<dependency name="amPos_Z"/>
+			<dependency name="false"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -23932,7 +24134,6 @@
 			<referrer name="Actor_Init"/>
 			<referrer name="Actor_OnActorStreamIn"/>
 			<referrer name="FastFoodStood_ClickTextDraw"/>
-			<referrer name="NoobSpawn_LosSantos_Init"/>
 			<param name="actorid">
 				The ID of the actor to apply the animation to
 			</param>
@@ -27393,9 +27594,10 @@
 		</member>
 		<member name="M:BeginBlackJackTurn" syntax="BeginBlackJackTurn(tableid)">
 			<attribute name="public"/>
-			<stacksize value="16"/>
+			<stacksize value="14"/>
 			<dependency name="ApplyDynamicActorAnimation"/>
 			<dependency name="CalculateDealerHand"/>
+			<dependency name="Casino_TakeMoney"/>
 			<dependency name="CheckForBlackjack"/>
 			<dependency name="DrawPlayerBlackjackCard"/>
 			<dependency name="E_ACTOR"/>
@@ -27408,7 +27610,6 @@
 			<dependency name="GetBlackjackPlayers"/>
 			<dependency name="GetNextAvailableBlackjackPlayer"/>
 			<dependency name="GetPlayerMoneyEx"/>
-			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="Iterator@Player"/>
 			<dependency name="PlayerPlaySound"/>
 			<dependency name="RemovePlayerFromBlackjack"/>
@@ -27696,21 +27897,18 @@
 			<dependency name="E_GAME_TIMER"/>
 			<dependency name="E_PAYOUT"/>
 			<dependency name="E_ROTATION"/>
-			<dependency name="E_WORLD"/>
 			<dependency name="E_X"/>
 			<dependency name="E_Y"/>
 			<dependency name="E_Z"/>
 			<dependency name="GetBlackjackPlayerIndex"/>
-			<dependency name="GetBlackjackPlayers"/>
+			<dependency name="GetClosestBlackjackTable"/>
 			<dependency name="GetPlayerCameraFrontVector"/>
 			<dependency name="GetPlayerCameraPos"/>
 			<dependency name="GetPlayerMoneyEx"/>
-			<dependency name="GetPlayerVirtualWorld"/>
 			<dependency name="InterpolateCameraLookAt"/>
 			<dependency name="InterpolateCameraPos"/>
 			<dependency name="IsPlayerInCasino"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
-			<dependency name="Iterator@blackjacktables"/>
 			<dependency name="RemovePlayerFromBlackjack"/>
 			<dependency name="ReturnPlayerName"/>
 			<dependency name="ReturnPlayerName"/>
@@ -27720,7 +27918,6 @@
 			<dependency name="SetTimerEx"/>
 			<dependency name="ShowPlayerHelpDialog"/>
 			<dependency name="TextDrawShowForPlayer"/>
-			<dependency name="cellmax"/>
 			<dependency name="degrees"/>
 			<dependency name="false"/>
 			<dependency name="floatcos"/>
@@ -29577,8 +29774,13 @@
 			</param>
 			<library>omp_textdraw</library>  <summary>Cancel textdraw selection with the mouse.</summary>    <seealso name="SelectTextDraw" />  <seealso name="TextDrawSetSelectable" />  <seealso name="OnPlayerClickTextDraw" />  <remarks>This function calls <a href="#OnPlayerClickTextDraw">OnPlayerClickTextDraw</a> with <b><c>INVALID_TEXT_DRAW</c></b>  (<b><c>65535</c></b>).  Using this function inside <a href="#OnPlayerClickTextDraw">OnPlayerClickTextDraw</a>  without catching this case will cause clients to go into an infinite loop.</remarks> 
 		</member>
+		<member name="M:Casino_Exit" syntax="Casino_Exit()">
+			<stacksize value="3"/>
+			<referrer name="T3_OnGameModeExit"/>
+			<dependency name="SlotMachines_Exit"/>
+		</member>
 		<member name="M:Casino_Init" syntax="Casino_Init()">
-			<stacksize value="17"/>
+			<stacksize value="18"/>
 			<referrer name="__WE_OnGameModeInit"/>
 			<dependency name="AddStaticPickup"/>
 			<dependency name="Blackjack_Init"/>
@@ -29586,14 +29788,25 @@
 			<dependency name="CreateBlackjackTable"/>
 			<dependency name="CreateDynamic3DTextLabel"/>
 			<dependency name="CreateRouletteTable"/>
+			<dependency name="E_CASINO_NAME"/>
+			<dependency name="E_CASINO_WORLD"/>
+			<dependency name="E_IN_X"/>
+			<dependency name="E_IN_Y"/>
+			<dependency name="E_IN_Z"/>
+			<dependency name="E_OUT_X"/>
+			<dependency name="E_OUT_Y"/>
+			<dependency name="E_OUT_Z"/>
 			<dependency name="InitializeCasinoInterior"/>
 			<dependency name="Roulette_Init"/>
 			<dependency name="SetPlayerMapIconEx"/>
 			<dependency name="SlotMachines_Init"/>
-			<dependency name="VISAGE_WORLD"/>
+			<dependency name="format"/>
+			<dependency name="g_casinoDoors"/>
+			<dependency name="g_casinoDoors"/>
+			<dependency name="g_szSprintfBuffer"/>
 		</member>
 		<member name="M:Casino_OnPlayerConnect" syntax="Casino_OnPlayerConnect(playerid)">
-			<stacksize value="8"/>
+			<stacksize value="12"/>
 			<referrer name="MP_OPC"/>
 			<dependency name="Boxer_OnPlayerConnect"/>
 			<dependency name="RemoveBuildingForPlayer"/>
@@ -29638,29 +29851,79 @@
 			</param>
 		</member>
 		<member name="M:Casino_OnPlayerKeyStateChange" syntax="Casino_OnPlayerKeyStateChange(playerid, newkeys, oldkeys)">
-			<stacksize value="7"/>
+			<stacksize value="12"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
-			<dependency name="AC_SetPlayerPos"/>
 			<dependency name="Blackjack_OnPlayerKeyStateChange"/>
-			<dependency name="IsAntiInteriorFlucht"/>
+			<dependency name="Casino_Teleport"/>
+			<dependency name="E_CASINO_INTERIOR"/>
+			<dependency name="E_CASINO_WORLD"/>
+			<dependency name="E_IN_A"/>
+			<dependency name="E_IN_X"/>
+			<dependency name="E_IN_Y"/>
+			<dependency name="E_IN_Z"/>
+			<dependency name="E_OUT_A"/>
+			<dependency name="E_OUT_X"/>
+			<dependency name="E_OUT_Y"/>
+			<dependency name="E_OUT_Z"/>
+			<dependency name="GetPlayerState"/>
+			<dependency name="GetPlayerVirtualWorld"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
+			<dependency name="IsPlayerOnRoulette"/>
+			<dependency name="IsPlayerOnSlotMachine"/>
 			<dependency name="Roulette_OnPlayerKeyStateChange"/>
+			<dependency name="SlotMachines_OnPlayerKeyStateChange"/>
+			<dependency name="g_casinoDoors"/>
+			<dependency name="g_casinoDoors"/>
+			<dependency name="p_blackjackTable"/>
+			<param name="playerid">
+			</param>
+			<param name="newkeys">
+			</param>
+			<param name="oldkeys">
+			</param>
+		</member>
+		<member name="M:Casino_TakeMoney" syntax="Casino_TakeMoney(playerid, amount)">
+			<stacksize value="5"/>
+			<referrer name="TriggerPlayerSlotMachine"/>
+			<referrer name="BeginBlackJackTurn"/>
+			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<dependency name="GivePlayerMoneyEx"/>
+			<dependency name="SetPVarInt"/>
+			<param name="playerid">
+			</param>
+			<param name="amount">
+			</param>
+		</member>
+		<member name="M:Casino_Teleport" syntax="Casino_Teleport(playerid, X, Y, Z, A, interior, world)">
+			<stacksize value="7"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<dependency name="AC_SetPlayerPos"/>
+			<dependency name="IsAntiInteriorFlucht"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetCameraBehindPlayer"/>
 			<dependency name="SetPlayerFacingAngle"/>
 			<dependency name="SetPlayerInterior"/>
 			<dependency name="SetPlayerVirtualWorld"/>
 			<dependency name="SetTimerEx"/>
-			<dependency name="SlotMachines_OnPlayerKeyStateChange"/>
 			<dependency name="TogglePlayerControllable"/>
-			<dependency name="VISAGE_INTERIOR"/>
-			<dependency name="VISAGE_WORLD"/>
 			<dependency name="false"/>
 			<param name="playerid">
 			</param>
-			<param name="newkeys">
+			<param name="X">
+				<paraminfo>Float </paraminfo>
 			</param>
-			<param name="oldkeys">
+			<param name="Y">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="Z">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="A">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="interior">
+			</param>
+			<param name="world">
 			</param>
 		</member>
 		<member name="M:Cell_Abs" syntax="Cell_Abs(number, tag)">
@@ -30007,12 +30270,14 @@
 			</param>
 		</member>
 		<member name="M:CheckForBlackjack" syntax="CheckForBlackjack(tableid)">
-			<stacksize value="77"/>
+			<tagname value="bool"/>
+			<stacksize value="81"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<dependency name="operator*(Float:,Float:)"/>
 			<dependency name="CalculateDealerHand"/>
 			<dependency name="CalculatePlayerHand"/>
+			<dependency name="E_CARDS_DRAWN"/>
 			<dependency name="E_PAYOUT"/>
 			<dependency name="GameTextForPlayer"/>
 			<dependency name="GivePlayerMoneyEx"/>
@@ -30244,7 +30509,7 @@
 			<dependency name="SetObjectMaterialTextEx"/>
 		</member>
 		<member name="M:City_Hall_LS_Removes" syntax="City_Hall_LS_Removes()">
-			<stacksize value="10"/>
+			<stacksize value="9"/>
 			<referrer name="CityHall_LosSantos_Init"/>
 			<dependency name="RemoveBuildingEx"/>
 		</member>
@@ -31666,6 +31931,24 @@
 			<param name="testlos">
 			</param>
 		</member>
+		<member name="M:CreateCasinoPool" syntax="CreateCasinoPool(poolid)">
+			<stacksize value="17"/>
+			<referrer name="SlotMachines_Init"/>
+			<dependency name="operator*(_no_itertag:,_:)"/>
+			<dependency name="CreateDynamic3DTextLabel"/>
+			<dependency name="CreateDynamicObject"/>
+			<dependency name="E_LABEL"/>
+			<dependency name="E_OBJECT"/>
+			<dependency name="FALSE"/>
+			<dependency name="Iter_Add_InternalC"/>
+			<dependency name="Iter_Single@CasinoPool"/>
+			<dependency name="Iterator@CasinoPool"/>
+			<dependency name="UpdateCasinoPoolLabels"/>
+			<dependency name="g_casinoPoolData"/>
+			<dependency name="g_casinoPoolData"/>
+			<param name="poolid">
+			</param>
+		</member>
 		<member name="M:CreateDynamic3DTextLabel" syntax="CreateDynamic3DTextLabel(text[], color, x, y, z, drawdistance, attachedplayer, attachedvehicle, testlos, worldid, interiorid, playerid, streamdistance, areaid, priority)">
 			<tagname value="Text3D"/>
 			<attribute name="native"/>
@@ -31689,8 +31972,8 @@
 			<referrer name="onServerLoadATMs"/>
 			<referrer name="ATM_onDialogResponse"/>
 			<referrer name="Boxing_Init"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateCasinoPool"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
 			<referrer name="CreateRouletteTable"/>
@@ -31904,8 +32187,8 @@
 			<referrer name="onServerLoadATMs"/>
 			<referrer name="ATM_onDialogResponse"/>
 			<referrer name="RandomDefekte"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateCasinoPool"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
 			<referrer name="CreateRouletteTable"/>
@@ -32753,8 +33036,8 @@
 			<dependency name="sqlHandle"/>
 			<dependency name="strcat"/>
 		</member>
-		<member name="M:CreateRouletteTable" syntax="CreateRouletteTable(X, Y, Z, Angle, world, maxbet)">
-			<stacksize value="45"/>
+		<member name="M:CreateRouletteTable" syntax="CreateRouletteTable(X, Y, Z, Angle, world, maxbet, minbet)">
+			<stacksize value="78"/>
 			<referrer name="Casino_Init"/>
 			<dependency name="operator*(_no_itertag:,_:)"/>
 			<dependency name="operator-(Float:,Float:)"/>
@@ -32765,6 +33048,7 @@
 			<dependency name="CreateDynamicObject"/>
 			<dependency name="E_ACTOR"/>
 			<dependency name="E_MAX_BET"/>
+			<dependency name="E_MIN_BET"/>
 			<dependency name="E_OBJECT"/>
 			<dependency name="E_ROTATION"/>
 			<dependency name="E_SPINNER_OBJECT"/>
@@ -32808,6 +33092,8 @@
 			<param name="world">
 			</param>
 			<param name="maxbet">
+			</param>
+			<param name="minbet">
 			</param>
 		</member>
 		<member name="M:CreateServerLogEntry" syntax="CreateServerLogEntry(logfile[], event[])">
@@ -32888,6 +33174,9 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="KickPlayer"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_GeldFertig"/>
 			<dependency name="fclose"/>
 			<dependency name="fopen"/>
 			<dependency name="format"/>
@@ -32901,6 +33190,59 @@
 			</param>
 			<param name="event">
 				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:CreateSlotMachine" syntax="CreateSlotMachine(poolid, entryFee, X, Y, Z, rZ)">
+			<stacksize value="47"/>
+			<referrer name="SlotMachines_Init"/>
+			<dependency name="operator*(_no_itertag:,_:)"/>
+			<dependency name="operator*(Float:,_:)"/>
+			<dependency name="operator-(Float:,Float:)"/>
+			<dependency name="operator+(Float:,Float:)"/>
+			<dependency name="operator*(Float:,Float:)"/>
+			<dependency name="CreateDynamic3DTextLabel"/>
+			<dependency name="CreateDynamicObject"/>
+			<dependency name="E_A"/>
+			<dependency name="E_ENTRY_FEE"/>
+			<dependency name="E_POOL_ID"/>
+			<dependency name="E_SPIN"/>
+			<dependency name="E_SPIN_ROTATE"/>
+			<dependency name="E_TIMER"/>
+			<dependency name="E_X"/>
+			<dependency name="E_Y"/>
+			<dependency name="E_Z"/>
+			<dependency name="FALSE"/>
+			<dependency name="Iter_Add_InternalC"/>
+			<dependency name="Iter_Free_Internal"/>
+			<dependency name="Iter_Single@SlotMachines"/>
+			<dependency name="Iterator@SlotMachines"/>
+			<dependency name="__printf"/>
+			<dependency name="cellmin"/>
+			<dependency name="degrees"/>
+			<dependency name="floatcos"/>
+			<dependency name="floatsin"/>
+			<dependency name="format"/>
+			<dependency name="g_slotmachineData"/>
+			<dependency name="g_slotmachineData"/>
+			<dependency name="g_szSprintfBuffer"/>
+			<dependency name="number_format"/>
+			<dependency name="number_format"/>
+			<dependency name="random"/>
+			<param name="poolid">
+			</param>
+			<param name="entryFee">
+			</param>
+			<param name="X">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="Y">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="Z">
+				<paraminfo>Float </paraminfo>
+			</param>
+			<param name="rZ">
+				<paraminfo>Float </paraminfo>
 			</param>
 		</member>
 		<member name="M:CreateSupTicket" syntax="CreateSupTicket(playerid, message[])">
@@ -34541,7 +34883,6 @@
 			<dependency name="GlobalVars"/>
 			<dependency name="HealthTimer"/>
 			<dependency name="IsPlayerAttachedObjectSlotUsed"/>
-			<dependency name="IsValidVehicle"/>
 			<dependency name="KillTimer"/>
 			<dependency name="KnastTimer"/>
 			<dependency name="KrankenhausTimer"/>
@@ -34923,6 +35264,7 @@
 			<referrer name="FillATM"/>
 			<referrer name="FisherJob_OnDialogResponse"/>
 			<referrer name="pc_cmd_jackpots"/>
+			<referrer name="pc_cmd_casino"/>
 			<referrer name="ShowFrakVerwaltung"/>
 			<referrer name="ShowNewsPaperCreation"/>
 			<referrer name="Vehicles_OnDialogResponse"/>
@@ -35687,16 +36029,21 @@
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<dependency name="CalculatePlayerHand"/>
+			<dependency name="E_CARDS_DRAWN"/>
 			<dependency name="Iterator@Player"/>
 			<dependency name="PlayerPlaySound"/>
 			<dependency name="SetBlackjackPlayerLabelValue"/>
 			<dependency name="TextDrawSetString"/>
 			<dependency name="TextDrawShowForPlayer"/>
 			<dependency name="cellmax"/>
+			<dependency name="g_blackjackData"/>
 			<dependency name="g_blackjackPlayerCardIndex"/>
 			<dependency name="g_blackjackPlayerCardIndex"/>
 			<dependency name="g_blackjackPlayerCards"/>
 			<dependency name="g_blackjackPlayerCards"/>
+			<dependency name="g_blackjackPlayerState"/>
+			<dependency name="g_blackjackPlayerState"/>
+			<dependency name="g_blackjackSlotData"/>
 			<dependency name="g_cardTextdrawData"/>
 			<dependency name="g_cardTextdrawData"/>
 			<dependency name="p_blackjackTable"/>
@@ -38030,9 +38377,7 @@
 		</member>
 		<member name="M:GetBlackjackPlayers" syntax="GetBlackjackPlayers(tableid)">
 			<stacksize value="3"/>
-			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="BeginBlackJackTurn"/>
-			<referrer name="ResetBlackjackTable"/>
 			<referrer name="RemovePlayerFromBlackjack"/>
 			<dependency name="g_blackjackSlotData"/>
 			<param name="tableid">
@@ -38187,6 +38532,40 @@
 			<referrer name="SetCurrentParameterCount"/>
 			<referrer name="GetCurrentFrameFunction"/>
 			<dependency name="cellbytes"/>
+		</member>
+		<member name="M:GetClosestBlackjackTable" syntax="GetClosestBlackjackTable(playerid)">
+			<stacksize value="12"/>
+			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
+			<dependency name="operator&lt;(Float:,Float:)"/>
+			<dependency name="E_WORLD"/>
+			<dependency name="E_X"/>
+			<dependency name="E_Y"/>
+			<dependency name="E_Z"/>
+			<dependency name="GetDistanceFromPlayerSquared"/>
+			<dependency name="GetPlayerVirtualWorld"/>
+			<dependency name="Iterator@blackjacktables"/>
+			<dependency name="cellmax"/>
+			<dependency name="g_blackjackData"/>
+			<dependency name="g_blackjackData"/>
+			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:GetClosestRouletteTable" syntax="GetClosestRouletteTable(playerid)">
+			<stacksize value="12"/>
+			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<dependency name="operator&lt;(Float:,Float:)"/>
+			<dependency name="E_WORLD"/>
+			<dependency name="E_X"/>
+			<dependency name="E_Y"/>
+			<dependency name="E_Z"/>
+			<dependency name="GetDistanceFromPlayerSquared"/>
+			<dependency name="GetPlayerVirtualWorld"/>
+			<dependency name="Iterator@roulettetables"/>
+			<dependency name="cellmax"/>
+			<dependency name="g_rouletteTableData"/>
+			<dependency name="g_rouletteTableData"/>
+			<param name="playerid">
+			</param>
 		</member>
 		<member name="M:GetClosestSlotMachine" syntax="GetClosestSlotMachine(playerid, &amp;distance)">
 			<stacksize value="10"/>
@@ -38542,7 +38921,9 @@
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="TriggerPlayerSlotMachine"/>
 			<referrer name="GetClosestSlotMachine"/>
+			<referrer name="GetClosestBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestRouletteTable"/>
 			<dependency name="operator-(Float:,Float:)"/>
 			<dependency name="operator+(Float:,Float:)"/>
 			<dependency name="operator*(Float:,Float:)"/>
@@ -39659,9 +40040,11 @@
 			<dependency name="AmmunationInfo"/>
 			<dependency name="AmmunationInfo"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
+			<dependency name="amErstellt"/>
 			<dependency name="amPos_X"/>
 			<dependency name="amPos_Y"/>
 			<dependency name="amPos_Z"/>
+			<dependency name="false"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -40371,6 +40754,8 @@
 			<referrer name="DestroyVars"/>
 			<referrer name="AC_CheckStatus"/>
 			<referrer name="IsAntiInteriorFlucht"/>
+			<referrer name="UCPB_LaedtGerade"/>
+			<referrer name="UCPB_Geladen"/>
 			<referrer name="DeleteJobFahrzeug"/>
 			<referrer name="IsJobDuty"/>
 			<param name="playerid">
@@ -40900,6 +41285,7 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="OnPlayerModelSelection"/>
 			<referrer name="MP_OPCPTD"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="sBargeld"/>
@@ -41265,6 +41651,7 @@
 			<referrer name="AntiCheat_IsCheckable"/>
 			<referrer name="CheckSpeedHack"/>
 			<referrer name="UpdateSpectateStatus"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
 			<referrer name="IsPlayerInCasino"/>
 			<referrer name="Kilometer"/>
 			<referrer name="pc_cmd_eject"/>
@@ -41459,8 +41846,9 @@
 			<referrer name="UpdateSpectateStatus"/>
 			<referrer name="ReturnTelefonzellenID"/>
 			<referrer name="Partie_DialogResponse"/>
-			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
-			<referrer name="Roulette_OnPlayerKeyStateChange"/>
+			<referrer name="GetClosestBlackjackTable"/>
+			<referrer name="GetClosestRouletteTable"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
 			<referrer name="IsPlayerInCasino"/>
 			<referrer name="DynamicRobberyDialog"/>
 			<referrer name="PlayerBankrob"/>
@@ -41944,6 +42332,15 @@
 			<param name="npcid">
 			</param>
 		</member>
+		<member name="M:GetSlotOddsID" syntax="GetSlotOddsID(entryFee)">
+			<stacksize value="2"/>
+			<referrer name="OnPlayerUseSlotMachine"/>
+			<referrer name="RollSlotMachine"/>
+			<dependency name="E_ENTRY_FEE"/>
+			<dependency name="g_slotOddsPayout"/>
+			<param name="entryFee">
+			</param>
+		</member>
 		<member name="M:GetTagIDFromIndex" syntax="GetTagIDFromIndex(index)">
 			<stacksize value="8"/>
 			<referrer name="GetTagIDFromName"/>
@@ -42076,7 +42473,6 @@
 			<referrer name="ShowModelSelectionMenu"/>
 			<referrer name="ShowModelSelectionMenuEx"/>
 			<referrer name="OnPlayerClickPlayerTextDraw"/>
-			<referrer name="OnSlotMachinesLoad"/>
 			<referrer name="pc_cmd_afk"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUpdate"/>
@@ -42820,10 +43216,8 @@
 			<referrer name="EndMatch"/>
 			<referrer name="boxing_ForfeitMatch"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="TriggerPlayerSlotMachine"/>
-			<referrer name="BeginBlackJackTurn"/>
+			<referrer name="Casino_TakeMoney"/>
 			<referrer name="CheckForBlackjack"/>
-			<referrer name="Roulette_OnPlayerKeyStateChange"/>
 			<referrer name="OnRouletteWheelStop"/>
 			<referrer name="buylottoschein"/>
 			<referrer name="Lottostart"/>
@@ -42869,6 +43263,7 @@
 			<referrer name="PayDay"/>
 			<referrer name="TuningAnmelden"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<dependency name="AC_GivePlayerMoney"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="AnticheatInfo"/>
@@ -44809,7 +45204,6 @@
 			<dependency name="CreateDynamicObject"/>
 			<dependency name="SetDynamicObjectMaterial"/>
 			<dependency name="SetDynamicObjectMaterialText"/>
-			<dependency name="VISAGE_WORLD"/>
 		</member>
 		<member name="M:Inline_Debug" syntax="Inline_Debug(ptr)">
 			<stacksize value="6"/>
@@ -46031,7 +46425,7 @@
 		<member name="M:IsAntiInteriorFlucht" syntax="IsAntiInteriorFlucht(playerid)">
 			<stacksize value="9"/>
 			<referrer name="InteractEnterExit"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<dependency name="DeletePVar"/>
 			<dependency name="GetPVarInt"/>
@@ -46524,6 +46918,7 @@
 			<referrer name="Heilen"/>
 			<referrer name="SendAdminMessage"/>
 			<referrer name="Afktimered"/>
+			<referrer name="UCPB_SpielerID"/>
 			<dependency name="IsPlayerConnected"/>
 			<dependency name="IsPlayerNPC"/>
 			<dependency name="false"/>
@@ -46758,8 +47153,6 @@
 			<dependency name="GetPlayerState"/>
 			<dependency name="GetPlayerVirtualWorld"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
-			<dependency name="VISAGE_INTERIOR"/>
-			<dependency name="VISAGE_WORLD"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -47119,12 +47512,14 @@
 		</member>
 		<member name="M:IsPlayerOnRoulette" syntax="IsPlayerOnRoulette(playerid)">
 			<stacksize value="1"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
 			<dependency name="p_RouletteTable"/>
 			<param name="playerid">
 			</param>
 		</member>
 		<member name="M:IsPlayerOnSlotMachine" syntax="IsPlayerOnSlotMachine(playerid)">
 			<stacksize value="1"/>
+			<referrer name="Casino_OnPlayerKeyStateChange"/>
 			<dependency name="p_usingSlotMachine"/>
 			<param name="playerid">
 			</param>
@@ -47451,7 +47846,6 @@
 			<referrer name="pc_cmd_orten"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<referrer name="OnDialogResponse"/>
-			<referrer name="DestroyVars"/>
 			<param name="vehicleid">
 				The ID of the vehicle to check
 			</param>
@@ -47684,12 +48078,12 @@
 			<referrer name="FastFoodStood_OnDialogResponse"/>
 			<referrer name="onLoadServerParties"/>
 			<referrer name="createPartey"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateCasinoPool"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="CreateRouletteTable"/>
 			<referrer name="pc_cmd_createactor"/>
-			<referrer name="@Load_RemoveBuildings"/>
+			<referrer name="RemoveBuildingEx"/>
 			<dependency name="Iter_Prev_InternalD"/>
 			<dependency name="cellmin"/>
 			<param name="count">
@@ -47944,7 +48338,6 @@
 			<referrer name="CA_SetObjectRot_DC"/>
 			<referrer name="FastFoodStood_OnDialogResponse"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="OnCasinoPoolsLoad"/>
 			<referrer name="UpdateCasinoPoolData"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
 			<referrer name="OnRouletteMarkerUpdate"/>
@@ -48265,11 +48658,12 @@
 			<referrer name="FastFoodStood_EditDynamicObject"/>
 			<referrer name="FastFoodStood_ModelSelectionEx"/>
 			<referrer name="createPartey"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="CreateRouletteTable"/>
 			<referrer name="pc_cmd_createactor"/>
 			<referrer name="pc_cmd_saveact"/>
+			<referrer name="RemoveBuildingEx"/>
 			<dependency name="cellmin"/>
 			<param name="array">
 				<paraminfo> [] </paraminfo>
@@ -49751,6 +50145,8 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="SaveAll"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
 			<dependency name="CreateServerLogEntry"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetTimerEx"/>
@@ -52311,11 +52707,8 @@
 		<member name="M:NoobSpawn_LosSantos_Init" syntax="NoobSpawn_LosSantos_Init()">
 			<stacksize value="16"/>
 			<referrer name="MappingsInit"/>
-			<dependency name="ApplyActorAnimation"/>
 			<dependency name="CreateDynamicObject"/>
 			<dependency name="Iter_CreateActor"/>
-			<dependency name="false"/>
-			<dependency name="true"/>
 		</member>
 		<member name="M:NotrufTimer1" syntax="NotrufTimer1(playerid)">
 			<attribute name="public"/>
@@ -52673,30 +53066,29 @@
 			<dependency name="SSCANF_RunInit"/>
 			<library>sscanf</library>  <remarks>  Called when the script starts if it is (legacy) YSI cached mode.  </remarks> 
 		</member>
+		<member name="M:OnCasinoPoolsCheck" syntax="OnCasinoPoolsCheck()">
+			<attribute name="public"/>
+			<stacksize value="7"/>
+			<dependency name="cache_get_row_count"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+		</member>
 		<member name="M:OnCasinoPoolsLoad" syntax="OnCasinoPoolsLoad()">
 			<attribute name="public"/>
-			<stacksize value="20"/>
-			<dependency name="operator*(_no_itertag:,_:)"/>
-			<dependency name="CreateDynamic3DTextLabel"/>
-			<dependency name="CreateDynamicObject"/>
-			<dependency name="E_LABEL"/>
-			<dependency name="E_OBJECT"/>
+			<stacksize value="9"/>
+			<dependency name="E_JACKPOT_MAX"/>
+			<dependency name="E_JACKPOT_START"/>
 			<dependency name="E_POOL"/>
 			<dependency name="E_TOTAL_GAMBLED"/>
 			<dependency name="E_TOTAL_WINNINGS"/>
-			<dependency name="FALSE"/>
-			<dependency name="Iter_Add_InternalC"/>
-			<dependency name="Iter_Contains_InternalC"/>
-			<dependency name="Iter_Single@CasinoPool"/>
-			<dependency name="Iterator@CasinoPool"/>
 			<dependency name="UpdateCasinoPoolLabels"/>
-			<dependency name="__printf"/>
 			<dependency name="cache_get_row_count"/>
 			<dependency name="cache_get_value_name_int"/>
+			<dependency name="clamp"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolConfig"/>
 			<dependency name="g_casinoPoolData"/>
 			<dependency name="g_casinoPoolData"/>
-			<dependency name="mysql_tquery"/>
-			<dependency name="sqlHandle"/>
 		</member>
 		<member name="M:OnClientCheckResponse" syntax="OnClientCheckResponse(playerid, actionid, memaddr, retndata)">
 			<attribute name="public"/>
@@ -56090,12 +56482,14 @@
 			<stacksize value="73"/>
 			<dependency name="operator*(_no_itertag:,_:)"/>
 			<dependency name="E_ENTRY_FEE"/>
-			<dependency name="E_ENTRY_FEE"/>
+			<dependency name="E_JACKPOT_START"/>
 			<dependency name="E_PAYOUTS"/>
 			<dependency name="E_POOL"/>
 			<dependency name="E_POOL_ID"/>
+			<dependency name="E_POOL_NAME"/>
 			<dependency name="FALSE"/>
 			<dependency name="GameTextForPlayer"/>
+			<dependency name="GetSlotOddsID"/>
 			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="Iter_Contains_InternalC"/>
 			<dependency name="Iterator@CasinoPool"/>
@@ -56103,12 +56497,17 @@
 			<dependency name="PlayerPlaySound"/>
 			<dependency name="ReturnPlayerName"/>
 			<dependency name="ReturnPlayerName"/>
+			<dependency name="SaveCasinoPool"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="TriggerPlayerSlotMachine"/>
 			<dependency name="UpdateCasinoPoolData"/>
 			<dependency name="cellmax"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolData"/>
 			<dependency name="g_casinoPoolData"/>
 			<dependency name="g_slotOddsPayout"/>
+			<dependency name="g_slotmachineData"/>
 			<dependency name="g_slotmachineData"/>
 			<dependency name="number_format"/>
 			<dependency name="number_format"/>
@@ -56262,7 +56661,7 @@
 		</member>
 		<member name="M:OnRouletteWheelStop" syntax="OnRouletteWheelStop(rouletteid, winner)">
 			<attribute name="public"/>
-			<stacksize value="83"/>
+			<stacksize value="81"/>
 			<dependency name="DestroyDynamic3DTextLabel"/>
 			<dependency name="DestroyDynamicObject"/>
 			<dependency name="E_VALUE"/>
@@ -56340,48 +56739,6 @@
 				<paraminfo>bool </paraminfo>
 			</param>
 			<summary>This callback is called for each connected player when a script is unloaded.</summary>  <seealso name="OnFilterScriptInit" />  <seealso name="OnFilterScriptExit" />  <seealso name="OnGameModeInit" />  <seealso name="OnGameModeExit" />  <returns>This callback does not handle returns.</returns> 
-		</member>
-		<member name="M:OnSlotMachinesLoad" syntax="OnSlotMachinesLoad()">
-			<attribute name="public"/>
-			<stacksize value="54"/>
-			<dependency name="operator*(_no_itertag:,_:)"/>
-			<dependency name="operator*(Float:,_:)"/>
-			<dependency name="operator-(Float:)"/>
-			<dependency name="operator-(Float:,Float:)"/>
-			<dependency name="operator+(Float:,Float:)"/>
-			<dependency name="operator*(Float:,Float:)"/>
-			<dependency name="CreateDynamic3DTextLabel"/>
-			<dependency name="CreateDynamicObject"/>
-			<dependency name="E_A"/>
-			<dependency name="E_ENTRY_FEE"/>
-			<dependency name="E_POOL_ID"/>
-			<dependency name="E_SPIN"/>
-			<dependency name="E_SPIN_ROTATE"/>
-			<dependency name="E_TIMER"/>
-			<dependency name="E_X"/>
-			<dependency name="E_Y"/>
-			<dependency name="E_Z"/>
-			<dependency name="FALSE"/>
-			<dependency name="GetTickCount"/>
-			<dependency name="Iter_Add_InternalC"/>
-			<dependency name="Iter_Free_Internal"/>
-			<dependency name="Iter_Single@SlotMachines"/>
-			<dependency name="Iterator@SlotMachines"/>
-			<dependency name="__printf"/>
-			<dependency name="cache_get_row_count"/>
-			<dependency name="cache_get_value_name_float"/>
-			<dependency name="cache_get_value_name_int"/>
-			<dependency name="cellmin"/>
-			<dependency name="degrees"/>
-			<dependency name="floatcos"/>
-			<dependency name="floatsin"/>
-			<dependency name="format"/>
-			<dependency name="g_slotmachineData"/>
-			<dependency name="g_slotmachineData"/>
-			<dependency name="g_szSprintfBuffer"/>
-			<dependency name="number_format"/>
-			<dependency name="number_format"/>
-			<dependency name="random"/>
 		</member>
 		<member name="M:OnSpinRouletteTable" syntax="OnSpinRouletteTable(rouletteid, elapsed, steps)">
 			<attribute name="public"/>
@@ -59870,12 +60227,30 @@
 			<dependency name="true"/>
 		</member>
 		<member name="M:RemoveBuildingEx" syntax="RemoveBuildingEx(modelid, centerX, centerY, centerZ, radius, kommentar[])">
-			<stacksize value="512"/>
+			<stacksize value="8"/>
+			<referrer name="@Load_RemoveBuildings"/>
 			<referrer name="RemovesNoobSpawn_LosSantos"/>
 			<referrer name="City_Hall_LS_Removes"/>
-			<dependency name="mysql_format"/>
-			<dependency name="mysql_tquery"/>
-			<dependency name="sqlHandle"/>
+			<dependency name="operator*(_no_itertag:,_:)"/>
+			<dependency name="operator-(Float:,Float:)"/>
+			<dependency name="operator&lt;(Float:,Float:)"/>
+			<dependency name="FALSE"/>
+			<dependency name="Iter_Add_InternalC"/>
+			<dependency name="Iter_Free_Internal"/>
+			<dependency name="Iter_Single@ServerRemovesItter"/>
+			<dependency name="Iterator@ServerRemovesItter"/>
+			<dependency name="ServerRemoves"/>
+			<dependency name="ServerRemoves"/>
+			<dependency name="__printf"/>
+			<dependency name="cellmax"/>
+			<dependency name="floatabs"/>
+			<dependency name="format"/>
+			<dependency name="remCenterX"/>
+			<dependency name="remCenterY"/>
+			<dependency name="remCenterZ"/>
+			<dependency name="remKommentar"/>
+			<dependency name="remModelId"/>
+			<dependency name="remRadius"/>
 			<param name="modelid">
 			</param>
 			<param name="centerX">
@@ -59929,11 +60304,8 @@
 			<library>omp_player</library>  <summary>Removes a standard San Andreas model for a single player within a specified range.</summary>              <seealso name="DestroyObject" />  <seealso name="DestroyPlayerObject" />  <remarks>There appears to be a limit of around <b><c>1000</c></b> lines/objects.  There is no workaround.  </remarks>  <remarks>When removing the same object for a player, they will crash.  Commonly, players crash when  reconnecting to the server because the server removes buildings on <a href="#OnPlayerConnect">OnPlayerConnect</a>.  </remarks>  <remarks>You can use <b><c>-1</c></b> for the modelid to remove all objects  within the specified radius.</remarks> 
 		</member>
 		<member name="M:RemoveBuildingForPlayerEx" syntax="RemoveBuildingForPlayerEx(playerid, modelid, centerX, centerY, centerZ, radius, kommentar[])">
-			<stacksize value="512"/>
+			<stacksize value="8"/>
 			<dependency name="RemoveBuildingForPlayer"/>
-			<dependency name="mysql_format"/>
-			<dependency name="mysql_tquery"/>
-			<dependency name="sqlHandle"/>
 			<param name="playerid">
 			</param>
 			<param name="modelid">
@@ -60433,7 +60805,6 @@
 			<dependency name="E_DRAW_CARD_TIMER"/>
 			<dependency name="E_GAME_TIMER"/>
 			<dependency name="E_RESET_TIMER"/>
-			<dependency name="GetBlackjackPlayers"/>
 			<dependency name="KillTimer"/>
 			<dependency name="SetBlackjackDealerLabelValue"/>
 			<dependency name="SetBlackjackPlayerLabelValue"/>
@@ -61011,21 +61382,23 @@
 			<dependency name="operator*(Float:,Float:)"/>
 			<dependency name="E_69"/>
 			<dependency name="E_CHERRY"/>
-			<dependency name="E_DOUBLE_BRICK"/>
-			<dependency name="E_ENTRY_FEE"/>
 			<dependency name="E_ENTRY_FEE"/>
 			<dependency name="E_GOLD_BELLS"/>
 			<dependency name="E_GRAPES"/>
+			<dependency name="E_JACKPOT_ODDS"/>
+			<dependency name="E_POOL_ID"/>
 			<dependency name="E_RANDOM_ROTATE"/>
 			<dependency name="E_ROLLING"/>
 			<dependency name="E_SAMPLE_SIZE"/>
 			<dependency name="E_SINGLE_BRICK"/>
 			<dependency name="E_TIMER"/>
+			<dependency name="GetSlotOddsID"/>
 			<dependency name="KillTimer"/>
 			<dependency name="SetTimerEx"/>
-			<dependency name="__printf"/>
 			<dependency name="false"/>
 			<dependency name="float"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolConfig"/>
 			<dependency name="g_slotOddsPayout"/>
 			<dependency name="g_slotmachineData"/>
 			<dependency name="g_slotmachineData"/>
@@ -61093,6 +61466,7 @@
 			<dependency name="operator&lt;(Float:,Float:)"/>
 			<dependency name="ApplyAnimation"/>
 			<dependency name="ApplyDynamicActorAnimation"/>
+			<dependency name="Casino_TakeMoney"/>
 			<dependency name="ConvertRouletteChipValue"/>
 			<dependency name="CreateDynamic3DTextLabel"/>
 			<dependency name="CreateDynamicObject"/>
@@ -61101,6 +61475,7 @@
 			<dependency name="E_ACTOR"/>
 			<dependency name="E_ANGLE"/>
 			<dependency name="E_MAX_BET"/>
+			<dependency name="E_MIN_BET"/>
 			<dependency name="E_NO_MORE_BETS"/>
 			<dependency name="E_OFFSET"/>
 			<dependency name="E_ROTATION"/>
@@ -61111,13 +61486,12 @@
 			<dependency name="E_Z"/>
 			<dependency name="FALSE"/>
 			<dependency name="GenerateRandomRouletteNumber"/>
+			<dependency name="GetClosestRouletteTable"/>
 			<dependency name="GetDistanceFromPlayerSquared"/>
 			<dependency name="GetPlayerCameraFrontVector"/>
 			<dependency name="GetPlayerCameraPos"/>
 			<dependency name="GetPlayerMoneyEx"/>
 			<dependency name="GetPlayerTotalRouletteBet"/>
-			<dependency name="GetPlayerVirtualWorld"/>
-			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="InterpolateCameraLookAt"/>
 			<dependency name="InterpolateCameraPos"/>
 			<dependency name="IsPlayerInCasino"/>
@@ -62135,6 +62509,25 @@
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
 			<dependency name="sqlHandle"/>
+		</member>
+		<member name="M:SaveCasinoPool" syntax="SaveCasinoPool(poolid)">
+			<stacksize value="412"/>
+			<referrer name="OnPlayerUseSlotMachine"/>
+			<referrer name="SlotMachines_Exit"/>
+			<referrer name="UpdateCasinoPoolData"/>
+			<dependency name="E_POOL"/>
+			<dependency name="E_POOL_NAME"/>
+			<dependency name="E_TOTAL_GAMBLED"/>
+			<dependency name="E_TOTAL_WINNINGS"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolData"/>
+			<dependency name="g_casinoPoolData"/>
+			<dependency name="mysql_format"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<param name="poolid">
+			</param>
 		</member>
 		<member name="M:SaveDrogen" syntax="SaveDrogen()">
 			<stacksize value="239"/>
@@ -63225,6 +63618,7 @@
 			<referrer name="OnRconCommand"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="OnPlayerTakeDamage"/>
+			<referrer name="UCPB_OnEntsperrt"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="SendSplitMessage"/>
 			<dependency name="SpielerInfo"/>
@@ -63362,7 +63756,7 @@
 			<referrer name="SendClientMessageToBlackjack"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
 			<referrer name="OnRouletteWheelStop"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="SendCopMessage"/>
 			<referrer name="GangfightTime"/>
 			<referrer name="AddNagelBand"/>
@@ -63945,6 +64339,9 @@
 			<referrer name="HandschellenKnacken"/>
 			<referrer name="TuningAnmelden"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="playerid">
 				The ID of the player to display the message to
 			</param>
@@ -64015,6 +64412,8 @@
 			<referrer name="ServerNews"/>
 			<referrer name="ServerZwischenSpeichern"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
 			<param name="colour">
 				The colour of the message (<b>RGBA</b>)
 			</param>
@@ -64032,7 +64431,9 @@
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="BeginBlackJackTurn"/>
 			<referrer name="CheckForBlackjack"/>
+			<dependency name="Iterator@Player"/>
 			<dependency name="SendClientMessage"/>
+			<dependency name="cellmax"/>
 			<dependency name="p_blackjackTable"/>
 			<param name="tableid">
 			</param>
@@ -64147,6 +64548,7 @@
 			<referrer name="ServerRestart"/>
 			<referrer name="ServerLaden"/>
 			<referrer name="mysql_connection"/>
+			<referrer name="UCPB_OnEntsperrt"/>
 			<param name="format">
 				<paraminfo> [] </paraminfo>
 				The RCON command to be executed.  May be optionally formatted.
@@ -64996,7 +65398,7 @@
 			<referrer name="SetBoxingPlayerConfig"/>
 			<referrer name="RemovePlayerFromBlackjack"/>
 			<referrer name="RemovePlayerFromRoulette"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="OnPlayerTuningKey"/>
 			<referrer name="TuningEnterPress"/>
 			<referrer name="TuningSelectedMenuRow"/>
@@ -65726,6 +66128,7 @@
 			<referrer name="WerkzeugHolen"/>
 			<referrer name="FisherJob_OnDialogResponse"/>
 			<referrer name="FishingJob_OnPlayerEnterDynamicCP"/>
+			<referrer name="Casino_TakeMoney"/>
 			<referrer name="showlottoschein"/>
 			<referrer name="Lottostart"/>
 			<referrer name="Vehicles_OnDialogResponse"/>
@@ -65874,6 +66277,7 @@
 			<referrer name="CreateFCar"/>
 			<referrer name="ShowAchievement"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="playerid">
 				The ID of the player whose player variable will be set
 			</param>
@@ -66272,7 +66676,7 @@
 			<referrer name="InteractEnterExit"/>
 			<referrer name="SetBoxingPlayerConfig"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="Evidence_EnterExit"/>
 			<referrer name="pc_cmd_marker"/>
 			<referrer name="pc_cmd_gotoort"/>
@@ -66345,7 +66749,7 @@
 			<referrer name="Utils_ChaosMod"/>
 			<referrer name="InteractEnterExit"/>
 			<referrer name="UpdateSpectateStatus"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="Evidence_EnterExit"/>
 			<referrer name="pc_cmd_spec"/>
 			<referrer name="pc_cmd_marker"/>
@@ -66672,7 +67076,7 @@
 			<attribute name="native"/>
 			<referrer name="InteractEnterExit"/>
 			<referrer name="UpdateSpectateStatus"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="pc_cmd_spec"/>
 			<referrer name="pc_cmd_marker"/>
 			<referrer name="pc_cmd_gotoort"/>
@@ -66956,7 +67360,7 @@
 			<referrer name="BlackjackPlayerTurn"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
 			<referrer name="OnSpinRouletteTable"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="onLoadGangzones"/>
 			<referrer name="GangfightTime"/>
 			<referrer name="OpenPlayerTuning"/>
@@ -67019,6 +67423,7 @@
 			<referrer name="LoadObjectsForPlayer"/>
 			<referrer name="CreateFCar"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_OnGesperrt"/>
 			<param name="functionName">
 				<paraminfo> [] </paraminfo>
 				The name of a public function to call when the timer expires
@@ -67808,9 +68213,25 @@
 			</param>
 			<library>y_utils - strings</library>      <returns>  The end of the whitespace.  </returns>  <remarks>  Doesn't skip over NULL terminators.  </remarks> 
 		</member>
+		<member name="M:SlotMachines_Exit" syntax="SlotMachines_Exit()">
+			<stacksize value="5"/>
+			<referrer name="Casino_Exit"/>
+			<dependency name="SaveCasinoPool"/>
+		</member>
 		<member name="M:SlotMachines_Init" syntax="SlotMachines_Init()">
-			<stacksize value="6"/>
+			<stacksize value="10"/>
 			<referrer name="Casino_Init"/>
+			<dependency name="CreateCasinoPool"/>
+			<dependency name="CreateSlotMachine"/>
+			<dependency name="E_JACKPOT_START"/>
+			<dependency name="E_POOL"/>
+			<dependency name="E_SPAWN_A"/>
+			<dependency name="E_SPAWN_FEE"/>
+			<dependency name="E_SPAWN_POOL"/>
+			<dependency name="E_SPAWN_X"/>
+			<dependency name="E_SPAWN_Y"/>
+			<dependency name="E_SPAWN_Z"/>
+			<dependency name="Iter_Single@SlotMachines"/>
 			<dependency name="TextDrawAlignment"/>
 			<dependency name="TextDrawBackgroundColour"/>
 			<dependency name="TextDrawBoxColour"/>
@@ -67823,10 +68244,16 @@
 			<dependency name="TextDrawSetShadow"/>
 			<dependency name="TextDrawTextSize"/>
 			<dependency name="TextDrawUseBox"/>
+			<dependency name="__printf"/>
 			<dependency name="g_SlotMachineBoxTD"/>
 			<dependency name="g_SlotMachineOneTD"/>
 			<dependency name="g_SlotMachineThreeTD"/>
 			<dependency name="g_SlotMachineTwoTD"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolData"/>
+			<dependency name="g_casinoPoolData"/>
+			<dependency name="g_slotmachineSpawns"/>
+			<dependency name="g_slotmachineSpawns"/>
 			<dependency name="mysql_tquery"/>
 			<dependency name="p_SlotMachineFigureTD"/>
 			<dependency name="sqlHandle"/>
@@ -67868,6 +68295,7 @@
 			<dependency name="GetPlayerPos"/>
 			<dependency name="IsPlayerInCasino"/>
 			<dependency name="IsPlayerInRangeOfPoint"/>
+			<dependency name="Iterator@Player"/>
 			<dependency name="KillTimer"/>
 			<dependency name="PlayerPlaySound"/>
 			<dependency name="SendClientMessage"/>
@@ -67878,6 +68306,7 @@
 			<dependency name="TextDrawShowForPlayer"/>
 			<dependency name="TogglePlayerControllable"/>
 			<dependency name="TriggerPlayerSlotMachine"/>
+			<dependency name="cellmax"/>
 			<dependency name="degrees"/>
 			<dependency name="false"/>
 			<dependency name="floatcos"/>
@@ -72219,6 +72648,7 @@
 		<member name="M:T3_OnGameModeExit" syntax="T3_OnGameModeExit()">
 			<attribute name="public"/>
 			<stacksize value="5"/>
+			<dependency name="Casino_Exit"/>
 			<dependency name="DynamicRobberyExit"/>
 			<dependency name="FastFoodStood_Exit"/>
 			<dependency name="GameTextForAll"/>
@@ -73846,7 +74276,7 @@
 		</member>
 		<member name="M:Timers_OnPlayerDisconnect" syntax="Timers_OnPlayerDisconnect(playerid, reason)">
 			<attribute name="public"/>
-			<stacksize value="422"/>
+			<stacksize value="550"/>
 			<dependency name="AdmDutyLabel"/>
 			<dependency name="AdminName"/>
 			<dependency name="AdminName"/>
@@ -73955,7 +74385,7 @@
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="StopPlayerUsingSlotMachine"/>
 			<referrer name="RemovePlayerFromBlackjack"/>
-			<referrer name="Casino_OnPlayerKeyStateChange"/>
+			<referrer name="Casino_Teleport"/>
 			<referrer name="OpenPlayerTuning"/>
 			<referrer name="OnPlayerTuningKey"/>
 			<referrer name="TuningEnterPress"/>
@@ -74102,33 +74532,26 @@
 			<dependency name="g_DatabaseSetupComplete"/>
 		</member>
 		<member name="M:TriggerPlayerSlotMachine" syntax="TriggerPlayerSlotMachine(playerid, machineid)">
-			<stacksize value="47"/>
+			<stacksize value="45"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<dependency name="operator-(Float:,Float:)"/>
-			<dependency name="operator*(Float:,Float:)"/>
 			<dependency name="operator&gt;(Float:,Float:)"/>
 			<dependency name="ApplyAnimation"/>
-			<dependency name="E_ENTRY_FEE"/>
+			<dependency name="Casino_TakeMoney"/>
 			<dependency name="E_ENTRY_FEE"/>
 			<dependency name="E_POOL_ID"/>
 			<dependency name="E_ROLLING"/>
-			<dependency name="E_TAX"/>
 			<dependency name="E_X"/>
 			<dependency name="E_Y"/>
 			<dependency name="E_Z"/>
 			<dependency name="GetDistanceFromPlayerSquared"/>
 			<dependency name="GetPlayerMoneyEx"/>
-			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="PlayerPlaySound"/>
 			<dependency name="RollSlotMachine"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="StopPlayerUsingSlotMachine"/>
 			<dependency name="UpdateCasinoPoolData"/>
 			<dependency name="false"/>
-			<dependency name="float"/>
-			<dependency name="floatround"/>
-			<dependency name="g_slotOddsPayout"/>
 			<dependency name="g_slotmachineData"/>
 			<dependency name="g_slotmachineData"/>
 			<dependency name="number_format"/>
@@ -74374,6 +74797,378 @@
 			</param>
 			<library>y_utils - maths</library>      <returns>  An unsigned comparison between the two values.  </returns> 
 		</member>
+		<member name="M:UCPB_Abfrage" syntax="UCPB_Abfrage()">
+			<attribute name="public"/>
+			<stacksize value="263"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Bereit"/>
+			<dependency name="UCPB_Beschaeftigt"/>
+			<dependency name="UCPB_NaechsterAuftrag"/>
+			<dependency name="UCPB_Seit"/>
+			<dependency name="UCPB_Start"/>
+			<dependency name="gettime"/>
+			<dependency name="mysql_format"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="ubID"/>
+		</member>
+		<member name="M:UCPB_AktionEntsperren" syntax="UCPB_AktionEntsperren()">
+			<stacksize value="135"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="false"/>
+			<dependency name="mysql_format"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="ubGesperrt"/>
+			<dependency name="ubTeamRang"/>
+			<dependency name="ubZeitGesperrt"/>
+			<dependency name="ubZiel"/>
+		</member>
+		<member name="M:UCPB_AktionGeld" syntax="UCPB_AktionGeld(pID, bank)">
+			<stacksize value="445"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<dependency name="GetPlayerMoneyEx"/>
+			<dependency name="GivePlayerMoneyEx"/>
+			<dependency name="SendClientMessage"/>
+			<dependency name="SetPVarInt"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_Geladen"/>
+			<dependency name="UCPB_GeldFertig"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="cellmax"/>
+			<dependency name="false"/>
+			<dependency name="format"/>
+			<dependency name="mysql_format"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sBankkonto"/>
+			<dependency name="sPayBackCard"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubTeamRang"/>
+			<dependency name="ubWert"/>
+			<dependency name="ubZiel"/>
+			<param name="pID">
+			</param>
+			<param name="bank">
+				<paraminfo>bool </paraminfo>
+			</param>
+		</member>
+		<member name="M:UCPB_AktionKick" syntax="UCPB_AktionKick(pID)">
+			<stacksize value="175"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<dependency name="KickPlayer"/>
+			<dependency name="SendClientMessage"/>
+			<dependency name="SendClientMessageToAll"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="false"/>
+			<dependency name="format"/>
+			<dependency name="sKicks"/>
+			<dependency name="strlen"/>
+			<dependency name="true"/>
+			<dependency name="ubAlter"/>
+			<dependency name="ubGrund"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubTeamRang"/>
+			<dependency name="ubZiel"/>
+			<dependency name="ubZielRang"/>
+			<param name="pID">
+			</param>
+		</member>
+		<member name="M:UCPB_AktionSperren" syntax="UCPB_AktionSperren(pID, dauer)">
+			<stacksize value="561"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<dependency name="Day"/>
+			<dependency name="Hour"/>
+			<dependency name="Minute"/>
+			<dependency name="Month"/>
+			<dependency name="Second"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_Ist"/>
+			<dependency name="Year"/>
+			<dependency name="false"/>
+			<dependency name="format"/>
+			<dependency name="getdate"/>
+			<dependency name="gettime"/>
+			<dependency name="mysql_format"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="strlen"/>
+			<dependency name="ubGesperrt"/>
+			<dependency name="ubGrund"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubTeamRang"/>
+			<dependency name="ubZiel"/>
+			<dependency name="ubZielRang"/>
+			<param name="pID">
+			</param>
+			<param name="dauer">
+			</param>
+		</member>
+		<member name="M:UCPB_Ausfuehren" syntax="UCPB_Ausfuehren()">
+			<stacksize value="7"/>
+			<referrer name="UCPB_OnReserviert"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="UCPB_AktionEntsperren"/>
+			<dependency name="UCPB_AktionGeld"/>
+			<dependency name="UCPB_AktionKick"/>
+			<dependency name="UCPB_AktionSperren"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_Geladen"/>
+			<dependency name="UCPB_Ist"/>
+			<dependency name="UCPB_LaedtGerade"/>
+			<dependency name="UCPB_SpielerID"/>
+			<dependency name="false"/>
+			<dependency name="sAdmin"/>
+			<dependency name="true"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubTeamRang"/>
+			<dependency name="ubWert"/>
+			<dependency name="ubZiel"/>
+			<dependency name="ubZielDBID"/>
+			<dependency name="ubZielRang"/>
+		</member>
+		<member name="M:UCPB_Fertig" syntax="UCPB_Fertig(erfolg, ergebnis[])">
+			<stacksize value="521"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_OnOfflineGebucht"/>
+			<referrer name="UCPB_GeldFertig"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_NaechsterAuftrag"/>
+			<dependency name="mysql_format"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="ubID"/>
+			<param name="erfolg">
+				<paraminfo>bool </paraminfo>
+			</param>
+			<param name="ergebnis">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:UCPB_Geladen" syntax="UCPB_Geladen(playerid)">
+			<tagname value="bool"/>
+			<stacksize value="4"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<dependency name="GetPVarInt"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="sDBID"/>
+			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:UCPB_GeldFertig" syntax="UCPB_GeldFertig(spalte[])">
+			<stacksize value="233"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_OnOfflineGebucht"/>
+			<dependency name="CreateServerLogEntry"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="format"/>
+			<dependency name="true"/>
+			<dependency name="ubGrund"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubWert"/>
+			<dependency name="ubZiel"/>
+			<param name="spalte">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:UCPB_Ist" syntax="UCPB_Ist(aktion[])">
+			<tagname value="bool"/>
+			<stacksize value="6"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_OnOfflineGebucht"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="strcmp"/>
+			<dependency name="strlen"/>
+			<dependency name="ubAktion"/>
+			<param name="aktion">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:UCPB_IstIPv4" syntax="UCPB_IstIPv4(ip[])">
+			<tagname value="bool"/>
+			<stacksize value="3"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<dependency name="EOS"/>
+			<dependency name="false"/>
+			<param name="ip">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:UCPB_LaedtGerade" syntax="UCPB_LaedtGerade(playerid)">
+			<tagname value="bool"/>
+			<stacksize value="4"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<dependency name="GetPVarInt"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="sDBID"/>
+			<param name="playerid">
+			</param>
+		</member>
+		<member name="M:UCPB_NaechsterAuftrag" syntax="UCPB_NaechsterAuftrag()">
+			<stacksize value="8"/>
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Abfrage"/>
+			<dependency name="UCPB_Beschaeftigt"/>
+			<dependency name="UCPB_Seit"/>
+			<dependency name="gettime"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="true"/>
+		</member>
+		<member name="M:UCPB_OnEntsperrt" syntax="UCPB_OnEntsperrt()">
+			<attribute name="public"/>
+			<stacksize value="175"/>
+			<dependency name="CreateServerLogEntry"/>
+			<dependency name="SendAdminMessage"/>
+			<dependency name="SendRconCommand"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_IstIPv4"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="format"/>
+			<dependency name="true"/>
+			<dependency name="ubGrund"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubZiel"/>
+			<dependency name="ubZielIP"/>
+		</member>
+		<member name="M:UCPB_OnGelesen" syntax="UCPB_OnGelesen()">
+			<attribute name="public"/>
+			<stacksize value="138"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Beschaeftigt"/>
+			<dependency name="UCPB_Gewartet"/>
+			<dependency name="UCPB_LaedtGerade"/>
+			<dependency name="UCPB_SpielerID"/>
+			<dependency name="cache_get_row_count"/>
+			<dependency name="cache_get_value_name"/>
+			<dependency name="cache_get_value_name_int"/>
+			<dependency name="false"/>
+			<dependency name="mysql_format"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="ubAktion"/>
+			<dependency name="ubAlter"/>
+			<dependency name="ubGesperrt"/>
+			<dependency name="ubGrund"/>
+			<dependency name="ubID"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubTeamRang"/>
+			<dependency name="ubWert"/>
+			<dependency name="ubZeitGesperrt"/>
+			<dependency name="ubZiel"/>
+			<dependency name="ubZielDBID"/>
+			<dependency name="ubZielIP"/>
+			<dependency name="ubZielRang"/>
+		</member>
+		<member name="M:UCPB_OnGesperrt" syntax="UCPB_OnGesperrt(playerid, dauer)">
+			<attribute name="public"/>
+			<stacksize value="208"/>
+			<dependency name="CreateServerLogEntry"/>
+			<dependency name="KickPlayer"/>
+			<dependency name="SendClientMessage"/>
+			<dependency name="SendClientMessageToAll"/>
+			<dependency name="SetTimerEx"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="UCPB_SpielerID"/>
+			<dependency name="false"/>
+			<dependency name="format"/>
+			<dependency name="sTimebans"/>
+			<dependency name="true"/>
+			<dependency name="ubGrund"/>
+			<dependency name="ubTeam"/>
+			<dependency name="ubZiel"/>
+			<param name="playerid">
+			</param>
+			<param name="dauer">
+			</param>
+		</member>
+		<member name="M:UCPB_OnOfflineGebucht" syntax="UCPB_OnOfflineGebucht()">
+			<attribute name="public"/>
+			<stacksize value="5"/>
+			<dependency name="UCPB_Fertig"/>
+			<dependency name="UCPB_GeldFertig"/>
+			<dependency name="UCPB_Ist"/>
+			<dependency name="cache_affected_rows"/>
+			<dependency name="false"/>
+		</member>
+		<member name="M:UCPB_OnReserviert" syntax="UCPB_OnReserviert()">
+			<attribute name="public"/>
+			<stacksize value="3"/>
+			<dependency name="UCPB_Ausfuehren"/>
+			<dependency name="UCPB_Beschaeftigt"/>
+			<dependency name="cache_affected_rows"/>
+			<dependency name="false"/>
+		</member>
+		<member name="M:UCPB_Rang" syntax="UCPB_Rang()">
+			<stacksize value="23"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_GeldFertig"/>
+			<dependency name="UCPB_Auftrag"/>
+			<dependency name="UCPB_Rang"/>
+			<dependency name="ubTeamRang"/>
+		</member>
+		<member name="M:UCPB_SpielerID" syntax="UCPB_SpielerID(name[])">
+			<stacksize value="8"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<dependency name="IsPlayerConnectedEx"/>
+			<dependency name="Iterator@Player"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="cellmax"/>
+			<dependency name="sName"/>
+			<dependency name="strcmp"/>
+			<dependency name="strlen"/>
+			<dependency name="true"/>
+			<param name="name">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:UCPB_Start" syntax="UCPB_Start()">
+			<stacksize value="6"/>
+			<referrer name="UCPB_Abfrage"/>
+			<dependency name="UCPB_Bereit"/>
+			<dependency name="__print"/>
+			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
+			<dependency name="true"/>
+		</member>
 		<member name="M:UUID" syntax="UUID(dest[])">
 			<attribute name="native"/>
 			<referrer name="CreateItem"/>
@@ -74608,23 +75403,26 @@
 			</param>
 		</member>
 		<member name="M:UpdateCasinoPoolData" syntax="UpdateCasinoPoolData(poolid, pool_increment, total_win, total_gambled)">
-			<stacksize value="137"/>
+			<stacksize value="8"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
 			<referrer name="TriggerPlayerSlotMachine"/>
 			<dependency name="operator*(_no_itertag:,_:)"/>
+			<dependency name="E_JACKPOT_MAX"/>
+			<dependency name="E_JACKPOT_START"/>
 			<dependency name="E_POOL"/>
 			<dependency name="E_TOTAL_GAMBLED"/>
 			<dependency name="E_TOTAL_WINNINGS"/>
 			<dependency name="FALSE"/>
 			<dependency name="Iter_Contains_InternalC"/>
 			<dependency name="Iterator@CasinoPool"/>
+			<dependency name="SaveCasinoPool"/>
 			<dependency name="UpdateCasinoPoolLabels"/>
-			<dependency name="format"/>
+			<dependency name="clamp"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolConfig"/>
 			<dependency name="g_casinoPoolData"/>
 			<dependency name="g_casinoPoolData"/>
 			<dependency name="gettime"/>
-			<dependency name="mysql_tquery"/>
-			<dependency name="sqlHandle"/>
 			<param name="poolid">
 			</param>
 			<param name="pool_increment">
@@ -74637,6 +75435,7 @@
 		<member name="M:UpdateCasinoPoolLabels" syntax="UpdateCasinoPoolLabels(poolid)">
 			<stacksize value="47"/>
 			<referrer name="OnCasinoPoolsLoad"/>
+			<referrer name="CreateCasinoPool"/>
 			<referrer name="UpdateCasinoPoolData"/>
 			<dependency name="E_LABEL"/>
 			<dependency name="E_OBJECT"/>
@@ -76806,6 +77605,7 @@
 			<referrer name="@yT_airdropTimer"/>
 			<referrer name="@yT_furnitureHourCheck"/>
 			<referrer name="@yT_fisherTimer"/>
+			<referrer name="@yT_UCPB_Abfrage"/>
 			<dependency name="KillTimer"/>
 			<dependency name="YSI_SetTimer__"/>
 			<dependency name="true"/>
@@ -77231,6 +78031,7 @@
 			<referrer name="onRobberiesLoaded"/>
 			<referrer name="pc_cmd_downtime"/>
 			<referrer name="mysql_connection"/>
+			<referrer name="UCPB_Start"/>
 			<param name="string">
 				<paraminfo> [] </paraminfo>
 			</param>
@@ -77277,9 +78078,8 @@
 			<referrer name="LoadStores"/>
 			<referrer name="HandySendConnect"/>
 			<referrer name="LoadFurnitures"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
-			<referrer name="RollSlotMachine"/>
+			<referrer name="SlotMachines_Init"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="CreateRouletteTable"/>
 			<referrer name="LoadFrakInfo"/>
@@ -77298,6 +78098,7 @@
 			<referrer name="onCreateTablesExecuted"/>
 			<referrer name="OnQueryError"/>
 			<referrer name="onLoadStrassenSchilder"/>
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="@Load_RemoveBuildings"/>
 			<referrer name="@Load_Map"/>
 			<referrer name="Database_Initialize"/>
@@ -78025,6 +78826,11 @@
 			<param name="Lotto2">
 			</param>
 		</member>
+		<member name="M:cache_affected_rows" syntax="cache_affected_rows()">
+			<attribute name="native"/>
+			<referrer name="UCPB_OnReserviert"/>
+			<referrer name="UCPB_OnOfflineGebucht"/>
+		</member>
 		<member name="M:cache_delete" syntax="cache_delete(cache_id)">
 			<attribute name="native"/>
 			<referrer name="HandyKlingelt"/>
@@ -78119,8 +78925,8 @@
 			<referrer name="onServerLoadATMs"/>
 			<referrer name="onLoadPlayerJobSkills"/>
 			<referrer name="onSavePlayerJobSkillById"/>
+			<referrer name="OnCasinoPoolsCheck"/>
 			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
 			<referrer name="onLoadGovermentData"/>
 			<referrer name="onLoadGangzones"/>
 			<referrer name="onSprayTagsLoaded"/>
@@ -78147,6 +78953,7 @@
 			<referrer name="Database_CheckAdminAccount"/>
 			<referrer name="Database_OnCheckSchema"/>
 			<referrer name="Database_OnTableChecked"/>
+			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="LoadJobInfos"/>
 			<param name="destination">
 				<paraminfo> &amp; </paraminfo>
@@ -78242,6 +79049,7 @@
 			<referrer name="OnPlayerDeath"/>
 			<referrer name="pc_cmd_hkennzeichen"/>
 			<referrer name="OnDialogResponse"/>
+			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="LoadJobInfos"/>
 			<param name="row_idx">
 			</param>
@@ -78280,7 +79088,6 @@
 			<referrer name="LoadFurnitures"/>
 			<referrer name="onPlayerSelectedFurniture"/>
 			<referrer name="onServerLoadATMs"/>
-			<referrer name="OnSlotMachinesLoad"/>
 			<referrer name="onLoadGangzones"/>
 			<referrer name="onSprayTagsLoaded"/>
 			<referrer name="onLoadDrugs"/>
@@ -78328,7 +79135,6 @@
 			<referrer name="onServerLoadATMs"/>
 			<referrer name="onLoadPlayerJobSkills"/>
 			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="OnSlotMachinesLoad"/>
 			<referrer name="onLoadGovermentData"/>
 			<referrer name="onLoadGangzones"/>
 			<referrer name="onSprayTagsLoaded"/>
@@ -78348,6 +79154,7 @@
 			<referrer name="Database_VerifyTables"/>
 			<referrer name="Database_OnCheckSchema"/>
 			<referrer name="Database_OnTableChecked"/>
+			<referrer name="UCPB_OnGelesen"/>
 			<param name="row_idx">
 			</param>
 			<param name="column_name">
@@ -78500,6 +79307,8 @@
 		<member name="M:clamp" syntax="clamp(value, min, max)">
 			<attribute name="native"/>
 			<referrer name="Iter_Func@VehicleOccupant"/>
+			<referrer name="OnCasinoPoolsLoad"/>
+			<referrer name="UpdateCasinoPoolData"/>
 			<param name="value">
 				The value to force in a range
 			</param>
@@ -79052,7 +79861,6 @@
 			<referrer name="CheckSpeedHack"/>
 			<referrer name="OnHalloweenPickupReward"/>
 			<referrer name="EndMatch"/>
-			<referrer name="TriggerPlayerSlotMachine"/>
 			<referrer name="RollSlotMachine"/>
 			<referrer name="CheckForBlackjack"/>
 			<referrer name="InitializeBlackjackTextdraws"/>
@@ -79076,6 +79884,7 @@
 			<referrer name="GetDistanceBetweenPlayersEx"/>
 			<referrer name="GetDistanceBetweenObjects"/>
 			<referrer name="Kilometer"/>
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<param name="value">
 				<paraminfo>Float </paraminfo>
@@ -79155,7 +79964,7 @@
 			<referrer name="GetXYInFrontOfActor"/>
 			<referrer name="ATM_onDialogResponse"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
@@ -79309,7 +80118,6 @@
 			<referrer name="releaseFishing"/>
 			<referrer name="EndMatch"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="TriggerPlayerSlotMachine"/>
 			<referrer name="rollMachine"/>
 			<referrer name="CheckForBlackjack"/>
 			<referrer name="Lottostart"/>
@@ -79365,7 +80173,7 @@
 			<referrer name="GetXYInFrontOfActor"/>
 			<referrer name="ATM_onDialogResponse"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="Roulette_OnPlayerKeyStateChange"/>
@@ -79671,9 +80479,8 @@
 			<referrer name="UpdateArenaScoreLabel"/>
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="pc_cmd_jackpots"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="UpdateCasinoPoolLabels"/>
-			<referrer name="UpdateCasinoPoolData"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
 			<referrer name="CreateBlackjackTable"/>
 			<referrer name="BeginBlackJackTurn"/>
@@ -79686,6 +80493,7 @@
 			<referrer name="GenerateRandomRouletteNumber"/>
 			<referrer name="OnRouletteWheelStop"/>
 			<referrer name="ConvertRouletteChipValue"/>
+			<referrer name="Casino_Init"/>
 			<referrer name="RangName"/>
 			<referrer name="CreateFrakNummernSchild"/>
 			<referrer name="onLoadGangzones"/>
@@ -80018,6 +80826,7 @@
 			<referrer name="pc_cmd_fenster"/>
 			<referrer name="pc_cmd_givecarkey"/>
 			<referrer name="pc_cmd_takecarkey"/>
+			<referrer name="RemoveBuildingEx"/>
 			<referrer name="@Load_Map"/>
 			<referrer name="Database_CreateTables"/>
 			<referrer name="Database_CheckAdminAccount"/>
@@ -80113,6 +80922,12 @@
 			<referrer name="DestroyVars"/>
 			<referrer name="HalbeStundenTimer"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_GeldFertig"/>
 			<param name="output">
 				<paraminfo> [] </paraminfo>
 				The string to output the result to
@@ -80489,6 +81304,7 @@
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="PayDay"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 			<param name="year">
 				<paraminfo> &amp; </paraminfo>
 				The variable to store the year in, passed by reference (optional=<b><c>0</c></b>)
@@ -80612,6 +81428,9 @@
 			<referrer name="Afktimered"/>
 			<referrer name="AC_CheckStatus"/>
 			<referrer name="IsAntiInteriorFlucht"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_AktionSperren"/>
 			<param name="hour">
 				<paraminfo> &amp; </paraminfo>
 				The variable to store the hour in, passed by reference (optional=<b><c>0</c></b>)
@@ -81848,6 +82667,7 @@
 			<referrer name="LoadPlayerJobSkills"/>
 			<referrer name="SavePlayerJobSkillById"/>
 			<referrer name="onSavePlayerJobSkillById"/>
+			<referrer name="SaveCasinoPool"/>
 			<referrer name="SaveFrakInfo"/>
 			<referrer name="SaveFrakInfoById"/>
 			<referrer name="SaveRegierung"/>
@@ -81927,8 +82747,6 @@
 			<referrer name="pc_cmd_createammu"/>
 			<referrer name="pc_cmd_delammu"/>
 			<referrer name="pc_cmd_airdroppos"/>
-			<referrer name="RemoveBuildingForPlayerEx"/>
-			<referrer name="RemoveBuildingEx"/>
 			<referrer name="CheckedAccount"/>
 			<referrer name="Timers_OnPlayerDisconnect"/>
 			<referrer name="OnPlayerDeath"/>
@@ -81936,6 +82754,12 @@
 			<referrer name="pc_cmd_hkennzeichen"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="PayDay"/>
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="handle">
 				<paraminfo>MySQL </paraminfo>
 			</param>
@@ -82111,8 +82935,8 @@
 			<referrer name="SavePlayerJobSkillById"/>
 			<referrer name="onSavePlayerJobSkillById"/>
 			<referrer name="SlotMachines_Init"/>
-			<referrer name="OnCasinoPoolsLoad"/>
-			<referrer name="UpdateCasinoPoolData"/>
+			<referrer name="OnCasinoPoolsCheck"/>
+			<referrer name="SaveCasinoPool"/>
 			<referrer name="SaveFrakInfo"/>
 			<referrer name="SaveFrakInfoById"/>
 			<referrer name="LoadRegierung"/>
@@ -82184,8 +83008,6 @@
 			<referrer name="pc_cmd_createammu"/>
 			<referrer name="pc_cmd_delammu"/>
 			<referrer name="pc_cmd_airdroppos"/>
-			<referrer name="RemoveBuildingForPlayerEx"/>
-			<referrer name="RemoveBuildingEx"/>
 			<referrer name="MappingsInit"/>
 			<referrer name="Database_CheckTables"/>
 			<referrer name="Database_CreateTables"/>
@@ -82201,6 +83023,14 @@
 			<referrer name="pc_cmd_eb"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="PayDay"/>
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_Start"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="handle">
 				<paraminfo>MySQL </paraminfo>
 			</param>
@@ -82280,7 +83110,7 @@
 			<referrer name="SlotMachines_OnPlayerKeyStateChange"/>
 			<referrer name="pc_cmd_jackpots"/>
 			<referrer name="OnPlayerUseSlotMachine"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="TriggerPlayerSlotMachine"/>
 			<referrer name="UpdateCasinoPoolLabels"/>
 			<referrer name="Blackjack_OnPlayerKeyStateChange"/>
@@ -82835,7 +83665,7 @@
 		</member>
 		<member name="M:onLoadAmmunations" syntax="onLoadAmmunations()">
 			<attribute name="public"/>
-			<stacksize value="244"/>
+			<stacksize value="245"/>
 			<dependency name="AmmunationInfo"/>
 			<dependency name="AmmunationInfo"/>
 			<dependency name="BotAMMU"/>
@@ -86050,6 +86880,18 @@
 			<dependency name="fPreis"/>
 			<dependency name="format"/>
 			<dependency name="strlen"/>
+			<param name="playerid">
+			</param>
+			<param name="params">
+				<paraminfo> [] </paraminfo>
+			</param>
+		</member>
+		<member name="M:pc_cmd_casino" syntax="pc_cmd_casino(playerid, params[])">
+			<attribute name="public"/>
+			<stacksize value="1110"/>
+			<dependency name="DIALOG_NULL"/>
+			<dependency name="Dialog_ShowPlayerDialog"/>
+			<dependency name="strcat"/>
 			<param name="playerid">
 			</param>
 			<param name="params">
@@ -91311,15 +92153,20 @@
 		</member>
 		<member name="M:pc_cmd_jackpots" syntax="pc_cmd_jackpots(playerid, params[])">
 			<attribute name="public"/>
-			<stacksize value="366"/>
+			<stacksize value="303"/>
 			<dependency name="DIALOG_NULL"/>
 			<dependency name="Dialog_ShowPlayerDialog"/>
 			<dependency name="E_POOL"/>
+			<dependency name="E_POOL_NAME"/>
 			<dependency name="format"/>
+			<dependency name="g_casinoPoolConfig"/>
+			<dependency name="g_casinoPoolConfig"/>
 			<dependency name="g_casinoPoolData"/>
 			<dependency name="g_casinoPoolData"/>
+			<dependency name="g_szSprintfBuffer"/>
 			<dependency name="number_format"/>
 			<dependency name="number_format"/>
+			<dependency name="strcat"/>
 			<param name="playerid">
 			</param>
 			<param name="params">
@@ -97242,7 +98089,7 @@
 			<referrer name="SpielerFischt"/>
 			<referrer name="RandomDefekte"/>
 			<referrer name="fisherTimer"/>
-			<referrer name="OnSlotMachinesLoad"/>
+			<referrer name="CreateSlotMachine"/>
 			<referrer name="RollSlotMachine"/>
 			<referrer name="DrawPlayerBlackjackCard"/>
 			<referrer name="BeginBlackJackTurn"/>
@@ -97403,7 +98250,7 @@
 		</member>
 		<member name="M:rollMachine" syntax="rollMachine(playerid, id, velocity, spins)">
 			<attribute name="public"/>
-			<stacksize value="14"/>
+			<stacksize value="15"/>
 			<dependency name="operator/(Float:,_:)"/>
 			<dependency name="operator*(Float:,_:)"/>
 			<dependency name="operator+(Float:,Float:)"/>
@@ -97434,6 +98281,7 @@
 			<dependency name="g_slotmachineData"/>
 			<dependency name="g_slotmachineData"/>
 			<dependency name="g_slotmachineTypes"/>
+			<dependency name="p_usingSlotMachine"/>
 			<dependency name="true"/>
 			<param name="playerid">
 			</param>
@@ -97884,6 +98732,8 @@
 			<referrer name="Insurance_DialogResponse"/>
 			<referrer name="Partie_DialogResponse"/>
 			<referrer name="BusJob_Init"/>
+			<referrer name="pc_cmd_jackpots"/>
+			<referrer name="pc_cmd_casino"/>
 			<referrer name="ShowNewsPaperCreation"/>
 			<referrer name="SaveVehicleById"/>
 			<referrer name="SaveVehicles"/>
@@ -97970,6 +98820,8 @@
 			<referrer name="pc_cmd_accept"/>
 			<referrer name="OnRconCommand"/>
 			<referrer name="OnDialogResponse"/>
+			<referrer name="UCPB_Ist"/>
+			<referrer name="UCPB_SpielerID"/>
 			<param name="string1">
 				<paraminfo> [] </paraminfo>
 				The first string to compare
@@ -98221,6 +99073,10 @@
 			<referrer name="OnPlayerEnterCheckpoint"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="KickPlayer"/>
+			<referrer name="UCPB_Ist"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
 			<param name="string">
 				<paraminfo> [] </paraminfo>
 				The string to get the length of

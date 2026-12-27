@@ -26,6 +26,7 @@
 
 #include "core/server/config.pwn"
 
+
 new MySQL:sqlHandle;
 
 #pragma dynamic 13623824
@@ -44,6 +45,7 @@ main()
 #include "core/utils/colors.pwn"
 #include "core/utils/functions.pwn"
 #include "core/utils/macros.pwn"
+
 
 //PENDING VARS & FORWARDS
 
@@ -373,6 +375,7 @@ main()
 
 //PENDING CORE
 #include "pending/gamemode.pwn"
+#include "core/server/ucp_bruecke.pwn"
 
 // Move job.pwn after pending to fix function visibility
 #include "core/jobs/job.pwn"
