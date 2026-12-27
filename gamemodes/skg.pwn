@@ -26,6 +26,7 @@
 
 #include "core/server/config.pwn"
 
+
 new MySQL:sqlHandle;
 
 #pragma dynamic 13623824

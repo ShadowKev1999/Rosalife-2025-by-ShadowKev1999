@@ -69,7 +69,7 @@ ServerRestart_OnDialogResponse(playerid, dialogid, response) {
             GMX_Data[pendingRestartTime] = 0;
             format(GMX_Data[restartAdmin], MAX_PLAYER_NAME, "NIEMAND");
 
-            stop GMX_Data[restartTimer];
+            KillTimer(_:GMX_Data[restartTimer]);
 
             SendClientMessageToAll(-1, "{FF8080}SERVER-RESTART: {FFFFFF}%s hat den Serverneustart abgebrochen. Du kannst nun deine Tùtigkeit fortsetzen!", GetName(playerid));
             return 1;

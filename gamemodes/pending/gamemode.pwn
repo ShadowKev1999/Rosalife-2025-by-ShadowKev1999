@@ -12069,6 +12069,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	Furnitures_DialogResponse(playerid, dialogid, response, listitem);
 	//SERVER RESTART SYSTEM
 	ServerRestart_OnDialogResponse(playerid, dialogid, response);
+	DailyRestart_OnDialogResponse(playerid, dialogid, response);
 	//Player Email Validation
 	PlayerEmail_DialogResponse(playerid, dialogid, response, inputtext);
 	//BusJob

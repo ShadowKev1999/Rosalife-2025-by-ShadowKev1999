@@ -1,114 +1,75 @@
 /*
- * Rosalife 2025 - Tùglicher automatischer Neustart um 5 Uhr
+ * Rosalife 2025 - T‰glicher automatischer Neustart um 5 Uhr
  * Erstellt von ShadowKev1999
+ *
+ * Um 05:00 Uhr beginnt der Countdown (DAILY_RESTART_WARNUNG Minuten), danach speichert
+ * RestartServerTimer (core/admin/server_restart.pwn) alles und startet den Server neu.
  */
 
-// Forward declarations
-forward DailyRestartCheck();
-forward DailyRestartExecute();
+#define DAILY_RESTART_WARNUNG 2 // Minuten Vorwarnzeit
 
 // Globale Variablen
 new bool:DailyRestartActive = false;
 new DailyRestartHour = 5; // 5 Uhr morgens
+new DailyRestartLastDay = 0; // Tag des Jahres der letzten Auslˆsung, damit ein Abbruch bis morgen gilt
 
-// Timer fùr tùgliche ùberprùfung (jede Minute)
-task DailyRestartCheck[60000]()
+// Pr¸fung alle 30 Sekunden, damit die Minute xx:00 sicher getroffen wird
+task DailyRestartCheck[30000]()
 {
-    // Aktuelle Zeit holen
     new hour, minute, second;
     gettime(hour, minute, second);
-    
-    // Prùfen ob es 5:00 Uhr ist und der Neustart noch nicht aktiv ist
-    if(hour == DailyRestartHour && minute == 0 && second == 0 && !DailyRestartActive)
-    {
-        DailyRestartActive = true;
-        
-        // Automatischen Neustart starten
-        printf("[DAILY-RESTART] Tùglicher Neustart um 05:00 Uhr wird gestartet!");
-        
-        // Nachricht an alle Spieler
-        SendClientMessageToAll(-1, "{FF8080}{FFFF00}TùGLICHER RESTART: {FFFFFF}Der Server wird tùglich um 05:00 Uhr neugestartet!");
-        SendClientMessageToAll(-1, "{FF8080}{FFFF00}TùGLICHER RESTART: {FFFFFF}Alle Daten werden gespeichert. Der Server ist in 2 Minuten wieder erreichbar.");
-        
-        // Neustart mit 2 Minuten Vorwarnzeit
-        GMX_Data[restartActive] = true;
-        GMX_Data[restartTime] = 2;
-        GMX_Data[pendingRestartTime] = 2;
-        format(GMX_Data[restartAdmin], MAX_PLAYER_NAME, "System");
-        
-        // Neustart-Timer starten
-        GMX_Data[restartTimer] = Timer:SetTimer("RestartServerTimer", 60000, true);
-        
-        // Timer zurcksetzen nach 5 Minuten (um mehrfache Ausfhrung zu verhindern)
-        SetTimer("ResetDailyRestartFlag", 300000, false);
-    }
-    
+    if(hour != DailyRestartHour || minute != 0) return 1;
+
+    new year, month, day;
+    new today = getdate(year, month, day);
+    if(today == DailyRestartLastDay) return 1;
+    DailyRestartLastDay = today;
+
+    if(!TriggerDailyRestart()) printf("[DAILY-RESTART] ‹bersprungen, es l‰uft bereits ein Neustart.");
     return 1;
 }
 
-// Reset der DailyRestart Flag
-forward ResetDailyRestartFlag();
-public ResetDailyRestartFlag()
-{
-    DailyRestartActive = false;
-    printf("[DAILY-RESTART] Daily Restart Flag wurde zurùckgesetzt.");
-    return 1;
-}
-
-// Manuelles Auslùsen des tùglichen Neustarts (fùr Admins)
+// Startet den Countdown. Gibt 0 zur¸ck, wenn bereits ein Neustart l‰uft.
 stock TriggerDailyRestart()
 {
-    if(DailyRestartActive)
-    {
-        printf("[DAILY-RESTART] Tùglicher Neustart ist bereits aktiv.");
-        return 0;
-    }
-    
+    if(GMX_Data[restartActive]) return 0;
+
     DailyRestartActive = true;
-    
-    printf("[DAILY-RESTART] Manueller tùglicher Neustart wurde ausgelùst!");
-    
-    // Nachricht an alle Spieler
-    SendClientMessageToAll(-1, "{FF8080}{FFFF00}TùGLICHER RESTART: {FFFFFF}Der Server wird jetzt neugestartet (manuell ausgelùst)!");
-    SendClientMessageToAll(-1, "{FF8080}{FFFF00}TùGLICHER RESTART: {FFFFFF}Alle Daten werden gespeichert. Der Server ist in 2 Minuten wieder erreichbar.");
-    
-    // Neustart mit 2 Minuten Vorwarnzeit
+    printf("[DAILY-RESTART] T‰glicher Neustart wird in %d Minuten ausgef¸hrt.", DAILY_RESTART_WARNUNG);
+
+    SendClientMessageToAll(-1, "{FFFF00}TƒGLICHER RESTART: {FFFFFF}Der Server wird in %i Minuten neugestartet!", DAILY_RESTART_WARNUNG);
+    SendClientMessageToAll(-1, "{FFFF00}TƒGLICHER RESTART: {FFFFFF}Alle Daten werden gespeichert. Beende bitte s‰mtliche T‰tigkeiten.");
+
     GMX_Data[restartActive] = true;
-    GMX_Data[restartTime] = 2;
-    GMX_Data[pendingRestartTime] = 2;
+    GMX_Data[restartTime] = DAILY_RESTART_WARNUNG;
+    GMX_Data[pendingRestartTime] = DAILY_RESTART_WARNUNG;
     format(GMX_Data[restartAdmin], MAX_PLAYER_NAME, "System");
-    
-    // Neustart-Timer starten
     GMX_Data[restartTimer] = Timer:SetTimer("RestartServerTimer", 60000, true);
-    
-    // Timer zurcksetzen nach 5 Minuten
-    SetTimer("ResetDailyRestartFlag", 300000, false);
-    
     return 1;
 }
 
-// Status des tùglichen Neustarts abfragen
-stock IsDailyRestartActive()
+// Status des t‰glichen Neustarts abfragen (auch nach /cancelrestart korrekt)
+stock bool:IsDailyRestartActive()
 {
-    return DailyRestartActive;
+    return DailyRestartActive && GMX_Data[restartActive];
 }
 
-// Zeit des tùglichen Neustarts setzen
+// Zeit des t‰glichen Neustarts setzen (gilt bis zum n‰chsten Serverstart)
 stock SetDailyRestartHour(hour)
 {
-    if(hour < 0 || hour > 23)
-    {
-        printf("[DAILY-RESTART] Ungùltige Stunde: %d (0-23 erlaubt)", hour);
-        return 0;
-    }
-    
+    if(hour < 0 || hour > 23) return 0;
+
     DailyRestartHour = hour;
-    printf("[DAILY-RESTART] Tùglicher Neustart wurde auf %02d:00 Uhr gesetzt.", hour);
+    DailyRestartLastDay = 0;
+    printf("[DAILY-RESTART] T‰glicher Neustart wurde auf %02d:00 Uhr gesetzt.", hour);
     return 1;
 }
 
-// Aktuelle Zeit des tùglichen Neustarts abfragen
-stock GetDailyRestartHour()
+DailyRestart_OnDialogResponse(playerid, dialogid, response)
 {
-    return DailyRestartHour;
+    if(dialogid != DIALOG_ADMIN_DAILY_RESTART || !response) return 1;
+    if(SpielerInfo[playerid][sAdmin] < 5) return 1;
+
+    if(!TriggerDailyRestart()) SendClientMessage(playerid, COLOR_ERRORTEXT, "Der Server wird aktuell bereits neugestartet (Zum Abbruch /cancelrestart).");
+    return 1;
 }

@@ -5925,7 +5925,6 @@
 			<referrer name="GetItemName"/>
 			<referrer name="T3_Init"/>
 			<referrer name="mS_strtok"/>
-			<referrer name="UCPB_IstIPv4"/>
 			<referrer name="number_format"/>
 			<referrer name="formatInt"/>
 			<referrer name="Internal_ShowPlayerMenu"/>
@@ -5938,6 +5937,7 @@
 			<referrer name="MP_OPC"/>
 			<referrer name="T3_OnPlayerKeyStateChange"/>
 			<referrer name="OnPlayerUpdate"/>
+			<referrer name="UCPB_IstIPv4"/>
 		</member>
 		<member name="C:E_STREAMER_EXTRA_ID" value="15">
 			<referrer name="CreateButton"/>
@@ -6454,7 +6454,7 @@
 			<referrer name="_Hooks_RepairStubGM"/>
 			<library>y_emit</library>  <remarks>  The JIT plugin address translation register value for use in <c>LCTRL</c>  and <c>SCTRL</c>.  </remarks> 
 		</member>
-		<member name="C:__line" value="381">
+		<member name="C:__line" value="382">
 			<referrer name="GetAge"/>
 			<referrer name="pc_cmd_ac_ban"/>
 			<referrer name="onLoadEnterExits"/>
@@ -7078,8 +7078,6 @@
 			<referrer name="CA_DestroyAllObjects_DC"/>
 			<referrer name="T3_GetNearest2DPointOnPolygon"/>
 			<referrer name="T3_GetPointInWallForPoint"/>
-			<referrer name="UCPB_SpielerID"/>
-			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="OnRconLoginAttempt"/>
 			<referrer name="IsPlayerAtPickupByType"/>
 			<referrer name="SendLeiterMessage"/>
@@ -7203,6 +7201,8 @@
 			<referrer name="CanGangFightAgain"/>
 			<referrer name="PDInnenHackingT"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_AktionGeld"/>
 		</member>
 		<member name="C:cellmin" value="-2147483648">
 			<referrer name="operator-(Float:)"/>
@@ -7577,16 +7577,6 @@
 			<referrer name="Winter_SetSnowflakeStatus"/>
 			<referrer name="Winter_SetSnowCapStatus"/>
 			<referrer name="Winter_SetColdBreathStatus"/>
-			<referrer name="UCPB_IstIPv4"/>
-			<referrer name="UCPB_OnGelesen"/>
-			<referrer name="UCPB_OnReserviert"/>
-			<referrer name="UCPB_Ausfuehren"/>
-			<referrer name="UCPB_AktionKick"/>
-			<referrer name="UCPB_AktionSperren"/>
-			<referrer name="UCPB_OnGesperrt"/>
-			<referrer name="UCPB_AktionEntsperren"/>
-			<referrer name="UCPB_AktionGeld"/>
-			<referrer name="UCPB_OnOfflineGebucht"/>
 			<referrer name="formatInt"/>
 			<referrer name="IsPlayerConnectedEx"/>
 			<referrer name="AntiCheat_IsCheckable"/>
@@ -7902,6 +7892,16 @@
 			<referrer name="GetPlayerZone"/>
 			<referrer name="DestroyVars"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_IstIPv4"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_OnReserviert"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_OnOfflineGebucht"/>
 			<referrer name="IsJobDuty"/>
 			<referrer name="DeletePlayerJobCheckpoint"/>
 		</member>
@@ -8148,14 +8148,6 @@
 			<referrer name="Winter_SetSnowflakeStatus"/>
 			<referrer name="Winter_SetSnowCapStatus"/>
 			<referrer name="Winter_SetColdBreathStatus"/>
-			<referrer name="UCPB_SpielerID"/>
-			<referrer name="UCPB_Start"/>
-			<referrer name="UCPB_NaechsterAuftrag"/>
-			<referrer name="UCPB_Ausfuehren"/>
-			<referrer name="UCPB_AktionKick"/>
-			<referrer name="UCPB_OnGesperrt"/>
-			<referrer name="UCPB_OnEntsperrt"/>
-			<referrer name="UCPB_GeldFertig"/>
 			<referrer name="formatInt"/>
 			<referrer name="IsPlayerSwimmingEx"/>
 			<referrer name="IsPlayerConnectedEx"/>
@@ -8479,6 +8471,14 @@
 			<referrer name="TuningAnmelden"/>
 			<referrer name="CreateFCar"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_Start"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_GeldFertig"/>
 			<referrer name="IsJobDuty"/>
 			<referrer name="SetPlayerJobCheckpoint"/>
 		</member>
@@ -9242,6 +9242,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:DeadTimer">
 			<referrer name="pc_cmd_wiederbeleben"/>
@@ -10004,6 +10005,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:I@">
 			<referrer name="Files_DoCopy"/>
@@ -10461,7 +10463,6 @@
 			<referrer name="ScriptInit_OnPlayerDisconnect"/>
 			<referrer name="_Timer_D"/>
 			<referrer name="DestroyButton"/>
-			<referrer name="UCPB_SpielerID"/>
 			<referrer name="OnRconLoginAttempt"/>
 			<referrer name="SendLeiterMessage"/>
 			<referrer name="RestartServerTimer"/>
@@ -10576,6 +10577,7 @@
 			<referrer name="CanGangFightAgain"/>
 			<referrer name="PDInnenHackingT"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
 		</member>
 		<member name="F:Iterator@PlayersFromVehicles">
 			<tagname value="_no_itertag"/>
@@ -11103,6 +11105,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:ModName">
 			<referrer name="GetComponentName"/>
@@ -11131,6 +11134,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:Motor">
 			<tagname value="bool"/>
@@ -11998,6 +12002,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:ServerActors">
 			<referrer name="onLoadServerActors"/>
@@ -12844,6 +12849,13 @@
 			<referrer name="ResetPlayerDuty"/>
 			<referrer name="DestroyVars"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_LaedtGerade"/>
+			<referrer name="UCPB_Geladen"/>
+			<referrer name="UCPB_Ausfuehren"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="DeleteJobFahrzeug"/>
 			<referrer name="Job_OnPlayerDisconnect"/>
 			<referrer name="SetPlayerJobCheckpoint"/>
@@ -13848,6 +13860,7 @@
 			<referrer name="pc_cmd_prison"/>
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 		</member>
 		<member name="F:ZiviSpawnLinks">
 			<referrer name="Actor_Init"/>
@@ -13982,6 +13995,8 @@
 		</member>
 		<member name="F:__date">
 			<referrer name="YVers_PrintHeader"/>
+		</member>
+		<member name="F:__file">
 		</member>
 		<member name="F:__file">
 		</member>
@@ -14786,8 +14801,6 @@
 		</member>
 		<member name="F:__file">
 			<referrer name="GetAge"/>
-		</member>
-		<member name="F:__file">
 		</member>
 		<member name="F:__file">
 		</member>
@@ -17220,6 +17233,14 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="PayDay"/>
 			<referrer name="mysql_connection"/>
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_Start"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="LoadJobInfos"/>
 		</member>
 		<member name="F:src_l">
@@ -33077,9 +33098,6 @@
 		</member>
 		<member name="M:CreateServerLogEntry" syntax="CreateServerLogEntry(logfile[], event[])">
 			<stacksize value="275"/>
-			<referrer name="UCPB_OnGesperrt"/>
-			<referrer name="UCPB_OnEntsperrt"/>
-			<referrer name="UCPB_GeldFertig"/>
 			<referrer name="OnRconLoginAttempt"/>
 			<referrer name="chosePlayerCoupon"/>
 			<referrer name="GivePlayerMoneyEx"/>
@@ -33156,6 +33174,9 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="KickPlayer"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_GeldFertig"/>
 			<dependency name="fclose"/>
 			<dependency name="fopen"/>
 			<dependency name="format"/>
@@ -40403,8 +40424,6 @@
 			<referrer name="mS_DestroySelectionMenu"/>
 			<referrer name="OnPlayerClickTextDraw"/>
 			<referrer name="OnPlayerClickPlayerTextDraw"/>
-			<referrer name="UCPB_LaedtGerade"/>
-			<referrer name="UCPB_Geladen"/>
 			<referrer name="AntiCheat_IsCheckable"/>
 			<referrer name="InteractEnterExit"/>
 			<referrer name="OnRconLoginAttempt"/>
@@ -40735,6 +40754,8 @@
 			<referrer name="DestroyVars"/>
 			<referrer name="AC_CheckStatus"/>
 			<referrer name="IsAntiInteriorFlucht"/>
+			<referrer name="UCPB_LaedtGerade"/>
+			<referrer name="UCPB_Geladen"/>
 			<referrer name="DeleteJobFahrzeug"/>
 			<referrer name="IsJobDuty"/>
 			<param name="playerid">
@@ -41230,7 +41251,6 @@
 		</member>
 		<member name="M:GetPlayerMoneyEx" syntax="GetPlayerMoneyEx(playerid)">
 			<stacksize value="4"/>
-			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="GivePlayerMoneyEx"/>
 			<referrer name="SaveAccount"/>
 			<referrer name="FastFoodStood_ClickTextDraw"/>
@@ -41265,6 +41285,7 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="OnPlayerModelSelection"/>
 			<referrer name="MP_OPCPTD"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="sBargeld"/>
@@ -43182,7 +43203,6 @@
 		</member>
 		<member name="M:GivePlayerMoneyEx" syntax="GivePlayerMoneyEx(playerid, money)">
 			<stacksize value="274"/>
-			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="pickupEasterEgg"/>
 			<referrer name="OnHalloweenPickupReward"/>
 			<referrer name="CreateAccount"/>
@@ -43243,6 +43263,7 @@
 			<referrer name="PayDay"/>
 			<referrer name="TuningAnmelden"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<dependency name="AC_GivePlayerMoney"/>
 			<dependency name="AnticheatInfo"/>
 			<dependency name="AnticheatInfo"/>
@@ -46781,7 +46802,6 @@
 		<member name="M:IsPlayerConnectedEx" syntax="IsPlayerConnectedEx(playerid)">
 			<attribute name="public"/>
 			<stacksize value="3"/>
-			<referrer name="UCPB_SpielerID"/>
 			<referrer name="GetDistanceBetweenPlayersEx"/>
 			<referrer name="GetVehicleDriverEx"/>
 			<referrer name="ProxDetector"/>
@@ -46898,6 +46918,7 @@
 			<referrer name="Heilen"/>
 			<referrer name="SendAdminMessage"/>
 			<referrer name="Afktimered"/>
+			<referrer name="UCPB_SpielerID"/>
 			<dependency name="IsPlayerConnected"/>
 			<dependency name="IsPlayerNPC"/>
 			<dependency name="false"/>
@@ -50107,8 +50128,6 @@
 		<member name="M:KickPlayer" syntax="KickPlayer(playerid, string[])">
 			<attribute name="public"/>
 			<stacksize value="134"/>
-			<referrer name="UCPB_AktionKick"/>
-			<referrer name="UCPB_OnGesperrt"/>
 			<referrer name="TBanPlayer"/>
 			<referrer name="RestartServerTimer"/>
 			<referrer name="onCheckPlayerAccount"/>
@@ -50126,6 +50145,8 @@
 			<referrer name="OnDialogResponse"/>
 			<referrer name="SaveAll"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
 			<dependency name="CreateServerLogEntry"/>
 			<dependency name="SetPVarInt"/>
 			<dependency name="SetTimerEx"/>
@@ -63571,7 +63592,6 @@
 		<member name="M:SendAdminMessage" syntax="SendAdminMessage(color, message[])">
 			<attribute name="public"/>
 			<stacksize value="7"/>
-			<referrer name="UCPB_OnEntsperrt"/>
 			<referrer name="chosePlayerCoupon"/>
 			<referrer name="CreateSupTicket"/>
 			<referrer name="onLoadAccount"/>
@@ -63598,6 +63618,7 @@
 			<referrer name="OnRconCommand"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="OnPlayerTakeDamage"/>
+			<referrer name="UCPB_OnEntsperrt"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="SendSplitMessage"/>
 			<dependency name="SpielerInfo"/>
@@ -63611,9 +63632,6 @@
 		<member name="M:SendClientMessage" syntax="SendClientMessage(playerid, colour, format[], ...)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="UCPB_AktionKick"/>
-			<referrer name="UCPB_OnGesperrt"/>
-			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="ProxDetector"/>
 			<referrer name="ProxDetectorDynActor"/>
 			<referrer name="SendSplitMessage"/>
@@ -64321,6 +64339,9 @@
 			<referrer name="HandschellenKnacken"/>
 			<referrer name="TuningAnmelden"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="playerid">
 				The ID of the player to display the message to
 			</param>
@@ -64339,8 +64360,6 @@
 		<member name="M:SendClientMessageToAll" syntax="SendClientMessageToAll(colour, format[], ...)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="UCPB_AktionKick"/>
-			<referrer name="UCPB_OnGesperrt"/>
 			<referrer name="PunishPlayer"/>
 			<referrer name="pc_cmd_ac_ban"/>
 			<referrer name="RestartServerTimer"/>
@@ -64393,6 +64412,8 @@
 			<referrer name="ServerNews"/>
 			<referrer name="ServerZwischenSpeichern"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_OnGesperrt"/>
 			<param name="colour">
 				The colour of the message (<b>RGBA</b>)
 			</param>
@@ -64521,13 +64542,13 @@
 		<member name="M:SendRconCommand" syntax="SendRconCommand(format[], ...)">
 			<tagname value="bool"/>
 			<attribute name="native"/>
-			<referrer name="UCPB_OnEntsperrt"/>
 			<referrer name="pc_cmd_downtime"/>
 			<referrer name="__WE_OnGameModeInit"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="ServerRestart"/>
 			<referrer name="ServerLaden"/>
 			<referrer name="mysql_connection"/>
+			<referrer name="UCPB_OnEntsperrt"/>
 			<param name="format">
 				<paraminfo> [] </paraminfo>
 				The RCON command to be executed.  May be optionally formatted.
@@ -66068,7 +66089,6 @@
 			<referrer name="mS_DestroySelectionMenu"/>
 			<referrer name="OnPlayerClickTextDraw"/>
 			<referrer name="OnPlayerClickPlayerTextDraw"/>
-			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="SelectTextDrawEx"/>
 			<referrer name="EnterExit_PlayerConnect"/>
 			<referrer name="EnterExit_PlayerEnterDynamicArea"/>
@@ -66257,6 +66277,7 @@
 			<referrer name="CreateFCar"/>
 			<referrer name="ShowAchievement"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="playerid">
 				The ID of the player whose player variable will be set
 			</param>
@@ -67306,7 +67327,6 @@
 			<referrer name="ShowActionText"/>
 			<referrer name="Winter_SetSnowflakeStatus"/>
 			<referrer name="Winter_SetColdBreathStatus"/>
-			<referrer name="UCPB_OnGesperrt"/>
 			<referrer name="PunishPlayer"/>
 			<referrer name="ShowPlayerHelpDialog"/>
 			<referrer name="InteractEnterExit"/>
@@ -67403,6 +67423,7 @@
 			<referrer name="LoadObjectsForPlayer"/>
 			<referrer name="CreateFCar"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_OnGesperrt"/>
 			<param name="functionName">
 				<paraminfo> [] </paraminfo>
 				The name of a public function to call when the timer expires
@@ -74788,6 +74809,7 @@
 			<dependency name="gettime"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="ubID"/>
 		</member>
 		<member name="M:UCPB_AktionEntsperren" syntax="UCPB_AktionEntsperren()">
@@ -74798,6 +74820,7 @@
 			<dependency name="false"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="ubGesperrt"/>
 			<dependency name="ubTeamRang"/>
 			<dependency name="ubZeitGesperrt"/>
@@ -74810,6 +74833,8 @@
 			<dependency name="GivePlayerMoneyEx"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SetPVarInt"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
 			<dependency name="UCPB_Auftrag"/>
 			<dependency name="UCPB_Fertig"/>
 			<dependency name="UCPB_Geladen"/>
@@ -74821,6 +74846,9 @@
 			<dependency name="format"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sBankkonto"/>
+			<dependency name="sPayBackCard"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="ubTeam"/>
 			<dependency name="ubTeamRang"/>
 			<dependency name="ubWert"/>
@@ -74837,12 +74865,15 @@
 			<dependency name="KickPlayer"/>
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
 			<dependency name="UCPB_Auftrag"/>
 			<dependency name="UCPB_Fertig"/>
 			<dependency name="UCPB_Rang"/>
 			<dependency name="UCPB_Rang"/>
 			<dependency name="false"/>
 			<dependency name="format"/>
+			<dependency name="sKicks"/>
 			<dependency name="strlen"/>
 			<dependency name="true"/>
 			<dependency name="ubAlter"/>
@@ -74857,15 +74888,22 @@
 		<member name="M:UCPB_AktionSperren" syntax="UCPB_AktionSperren(pID, dauer)">
 			<stacksize value="561"/>
 			<referrer name="UCPB_Ausfuehren"/>
+			<dependency name="Day"/>
+			<dependency name="Hour"/>
+			<dependency name="Minute"/>
+			<dependency name="Month"/>
+			<dependency name="Second"/>
 			<dependency name="UCPB_Auftrag"/>
 			<dependency name="UCPB_Fertig"/>
 			<dependency name="UCPB_Ist"/>
+			<dependency name="Year"/>
 			<dependency name="false"/>
 			<dependency name="format"/>
 			<dependency name="getdate"/>
 			<dependency name="gettime"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="strlen"/>
 			<dependency name="ubGesperrt"/>
 			<dependency name="ubGrund"/>
@@ -74881,6 +74919,7 @@
 		<member name="M:UCPB_Ausfuehren" syntax="UCPB_Ausfuehren()">
 			<stacksize value="7"/>
 			<referrer name="UCPB_OnReserviert"/>
+			<dependency name="SpielerInfo"/>
 			<dependency name="UCPB_AktionEntsperren"/>
 			<dependency name="UCPB_AktionGeld"/>
 			<dependency name="UCPB_AktionKick"/>
@@ -74892,6 +74931,7 @@
 			<dependency name="UCPB_LaedtGerade"/>
 			<dependency name="UCPB_SpielerID"/>
 			<dependency name="false"/>
+			<dependency name="sAdmin"/>
 			<dependency name="true"/>
 			<dependency name="ubTeam"/>
 			<dependency name="ubTeamRang"/>
@@ -74915,6 +74955,7 @@
 			<dependency name="UCPB_NaechsterAuftrag"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="ubID"/>
 			<param name="erfolg">
 				<paraminfo>bool </paraminfo>
@@ -74929,6 +74970,8 @@
 			<referrer name="UCPB_Ausfuehren"/>
 			<referrer name="UCPB_AktionGeld"/>
 			<dependency name="GetPVarInt"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="sDBID"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -74981,6 +75024,8 @@
 			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="UCPB_Ausfuehren"/>
 			<dependency name="GetPVarInt"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="sDBID"/>
 			<param name="playerid">
 			</param>
 		</member>
@@ -74992,6 +75037,7 @@
 			<dependency name="UCPB_Seit"/>
 			<dependency name="gettime"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="true"/>
 		</member>
 		<member name="M:UCPB_OnEntsperrt" syntax="UCPB_OnEntsperrt()">
@@ -75026,6 +75072,7 @@
 			<dependency name="false"/>
 			<dependency name="mysql_format"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="ubAktion"/>
 			<dependency name="ubAlter"/>
 			<dependency name="ubGesperrt"/>
@@ -75048,6 +75095,8 @@
 			<dependency name="SendClientMessage"/>
 			<dependency name="SendClientMessageToAll"/>
 			<dependency name="SetTimerEx"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
 			<dependency name="UCPB_Auftrag"/>
 			<dependency name="UCPB_Fertig"/>
 			<dependency name="UCPB_Rang"/>
@@ -75055,6 +75104,7 @@
 			<dependency name="UCPB_SpielerID"/>
 			<dependency name="false"/>
 			<dependency name="format"/>
+			<dependency name="sTimebans"/>
 			<dependency name="true"/>
 			<dependency name="ubGrund"/>
 			<dependency name="ubTeam"/>
@@ -75093,13 +75143,16 @@
 			<dependency name="ubTeamRang"/>
 		</member>
 		<member name="M:UCPB_SpielerID" syntax="UCPB_SpielerID(name[])">
-			<stacksize value="7"/>
+			<stacksize value="8"/>
 			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="UCPB_Ausfuehren"/>
 			<referrer name="UCPB_OnGesperrt"/>
 			<dependency name="IsPlayerConnectedEx"/>
 			<dependency name="Iterator@Player"/>
+			<dependency name="SpielerInfo"/>
+			<dependency name="SpielerInfo"/>
 			<dependency name="cellmax"/>
+			<dependency name="sName"/>
 			<dependency name="strcmp"/>
 			<dependency name="strlen"/>
 			<dependency name="true"/>
@@ -75113,6 +75166,7 @@
 			<dependency name="UCPB_Bereit"/>
 			<dependency name="__print"/>
 			<dependency name="mysql_tquery"/>
+			<dependency name="sqlHandle"/>
 			<dependency name="true"/>
 		</member>
 		<member name="M:UUID" syntax="UUID(dest[])">
@@ -77547,11 +77601,11 @@
 		<member name="M:_Timer_I" syntax="_Timer_I(func[], interval, action, &amp;result)">
 			<tagname value="_y@T"/>
 			<stacksize value="5"/>
-			<referrer name="@yT_UCPB_Abfrage"/>
 			<referrer name="@yT_DailyRestartCheck"/>
 			<referrer name="@yT_airdropTimer"/>
 			<referrer name="@yT_furnitureHourCheck"/>
 			<referrer name="@yT_fisherTimer"/>
+			<referrer name="@yT_UCPB_Abfrage"/>
 			<dependency name="KillTimer"/>
 			<dependency name="YSI_SetTimer__"/>
 			<dependency name="true"/>
@@ -77969,7 +78023,6 @@
 			<referrer name="T3_Init"/>
 			<referrer name="ShowModelSelectionMenuEx"/>
 			<referrer name="LoadModelSelectionMenu"/>
-			<referrer name="UCPB_Start"/>
 			<referrer name="PP_main"/>
 			<referrer name="AntiCheat_Initialize"/>
 			<referrer name="LoadServerLager"/>
@@ -77978,6 +78031,7 @@
 			<referrer name="onRobberiesLoaded"/>
 			<referrer name="pc_cmd_downtime"/>
 			<referrer name="mysql_connection"/>
+			<referrer name="UCPB_Start"/>
 			<param name="string">
 				<paraminfo> [] </paraminfo>
 			</param>
@@ -78837,7 +78891,6 @@
 		<member name="M:cache_get_row_count" syntax="cache_get_row_count(&amp;destination)">
 			<attribute name="native"/>
 			<referrer name="cache_num_rows"/>
-			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="OnAntiCheatLogsLoaded"/>
 			<referrer name="onLoadEnterExits"/>
 			<referrer name="onLoadServerPickups"/>
@@ -78900,6 +78953,7 @@
 			<referrer name="Database_CheckAdminAccount"/>
 			<referrer name="Database_OnCheckSchema"/>
 			<referrer name="Database_OnTableChecked"/>
+			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="LoadJobInfos"/>
 			<param name="destination">
 				<paraminfo> &amp; </paraminfo>
@@ -78942,7 +78996,6 @@
 		</member>
 		<member name="M:cache_get_value_name" syntax="cache_get_value_name(row_idx, column_name[], destination[], max_len)">
 			<attribute name="native"/>
-			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="OnAntiCheatLogsLoaded"/>
 			<referrer name="onLoadEnterExits"/>
 			<referrer name="onLoadServerPickups"/>
@@ -78996,6 +79049,7 @@
 			<referrer name="OnPlayerDeath"/>
 			<referrer name="pc_cmd_hkennzeichen"/>
 			<referrer name="OnDialogResponse"/>
+			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="LoadJobInfos"/>
 			<param name="row_idx">
 			</param>
@@ -79057,7 +79111,6 @@
 		<member name="M:cache_get_value_name_int" syntax="cache_get_value_name_int(row_idx, column_name[], &amp;destination)">
 			<attribute name="native"/>
 			<referrer name="cache_get_value_name_bool"/>
-			<referrer name="UCPB_OnGelesen"/>
 			<referrer name="onLoadServerPickups"/>
 			<referrer name="onLoadServerEconomy"/>
 			<referrer name="onLoadPlayerObjects"/>
@@ -79101,6 +79154,7 @@
 			<referrer name="Database_VerifyTables"/>
 			<referrer name="Database_OnCheckSchema"/>
 			<referrer name="Database_OnTableChecked"/>
+			<referrer name="UCPB_OnGelesen"/>
 			<param name="row_idx">
 			</param>
 			<param name="column_name">
@@ -80312,12 +80366,6 @@
 			<referrer name="T3_Exit"/>
 			<referrer name="mS_UpdatePageTextDraw"/>
 			<referrer name="LoadModelSelectionMenu"/>
-			<referrer name="UCPB_AktionKick"/>
-			<referrer name="UCPB_AktionSperren"/>
-			<referrer name="UCPB_OnGesperrt"/>
-			<referrer name="UCPB_OnEntsperrt"/>
-			<referrer name="UCPB_AktionGeld"/>
-			<referrer name="UCPB_GeldFertig"/>
 			<referrer name="number_format"/>
 			<referrer name="formatInt"/>
 			<referrer name="ConvertToMinutes"/>
@@ -80874,6 +80922,12 @@
 			<referrer name="DestroyVars"/>
 			<referrer name="HalbeStundenTimer"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_OnGesperrt"/>
+			<referrer name="UCPB_OnEntsperrt"/>
+			<referrer name="UCPB_AktionGeld"/>
+			<referrer name="UCPB_GeldFertig"/>
 			<param name="output">
 				<paraminfo> [] </paraminfo>
 				The string to output the result to
@@ -81235,7 +81289,6 @@
 		<member name="M:getdate" syntax="getdate(&amp;year, &amp;month, &amp;day)">
 			<attribute name="native"/>
 			<referrer name="ScriptInit_GetStartTime"/>
-			<referrer name="UCPB_AktionSperren"/>
 			<referrer name="GetAge"/>
 			<referrer name="WarnPlayer"/>
 			<referrer name="BanPlayer"/>
@@ -81251,6 +81304,7 @@
 			<referrer name="pc_cmd_otban"/>
 			<referrer name="PayDay"/>
 			<referrer name="AC_CheckStatus"/>
+			<referrer name="UCPB_AktionSperren"/>
 			<param name="year">
 				<paraminfo> &amp; </paraminfo>
 				The variable to store the year in, passed by reference (optional=<b><c>0</c></b>)
@@ -81315,9 +81369,6 @@
 			<referrer name="ScriptInit_GetStartTime"/>
 			<referrer name="ScriptInit_PurgeTemporaries"/>
 			<referrer name="fautocleanup"/>
-			<referrer name="UCPB_Abfrage"/>
-			<referrer name="UCPB_NaechsterAuftrag"/>
-			<referrer name="UCPB_AktionSperren"/>
 			<referrer name="AntiCheat_Grace"/>
 			<referrer name="AntiCheat_WarningDecay"/>
 			<referrer name="AntiCheat_Initialize"/>
@@ -81377,6 +81428,9 @@
 			<referrer name="Afktimered"/>
 			<referrer name="AC_CheckStatus"/>
 			<referrer name="IsAntiInteriorFlucht"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_AktionSperren"/>
 			<param name="hour">
 				<paraminfo> &amp; </paraminfo>
 				The variable to store the hour in, passed by reference (optional=<b><c>0</c></b>)
@@ -82550,12 +82604,6 @@
 		</member>
 		<member name="M:mysql_format" syntax="mysql_format(handle, output[], max_len, format[], ...)">
 			<attribute name="native"/>
-			<referrer name="UCPB_Fertig"/>
-			<referrer name="UCPB_Abfrage"/>
-			<referrer name="UCPB_OnGelesen"/>
-			<referrer name="UCPB_AktionSperren"/>
-			<referrer name="UCPB_AktionEntsperren"/>
-			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="LogCheatIncident"/>
 			<referrer name="addEnterExit"/>
 			<referrer name="addServerTimelineEvent"/>
@@ -82706,6 +82754,12 @@
 			<referrer name="pc_cmd_hkennzeichen"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="PayDay"/>
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="handle">
 				<paraminfo>MySQL </paraminfo>
 			</param>
@@ -82792,14 +82846,6 @@
 		</member>
 		<member name="M:mysql_tquery" syntax="mysql_tquery(handle, query[], callback[], format[], ...)">
 			<attribute name="native"/>
-			<referrer name="UCPB_Fertig"/>
-			<referrer name="UCPB_Abfrage"/>
-			<referrer name="UCPB_Start"/>
-			<referrer name="UCPB_NaechsterAuftrag"/>
-			<referrer name="UCPB_OnGelesen"/>
-			<referrer name="UCPB_AktionSperren"/>
-			<referrer name="UCPB_AktionEntsperren"/>
-			<referrer name="UCPB_AktionGeld"/>
 			<referrer name="LogCheatIncident"/>
 			<referrer name="pc_cmd_ac_logs"/>
 			<referrer name="EnterExit_Init"/>
@@ -82977,6 +83023,14 @@
 			<referrer name="pc_cmd_eb"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="PayDay"/>
+			<referrer name="UCPB_Fertig"/>
+			<referrer name="UCPB_Abfrage"/>
+			<referrer name="UCPB_Start"/>
+			<referrer name="UCPB_NaechsterAuftrag"/>
+			<referrer name="UCPB_OnGelesen"/>
+			<referrer name="UCPB_AktionSperren"/>
+			<referrer name="UCPB_AktionEntsperren"/>
+			<referrer name="UCPB_AktionGeld"/>
 			<param name="handle">
 				<paraminfo>MySQL </paraminfo>
 			</param>
@@ -98726,8 +98780,6 @@
 			<referrer name="Hooks_Collate"/>
 			<referrer name="DefineItemType"/>
 			<referrer name="GetItemTypeFromUniqueName"/>
-			<referrer name="UCPB_Ist"/>
-			<referrer name="UCPB_SpielerID"/>
 			<referrer name="IsPlayerSwimmingEx"/>
 			<referrer name="IsPlayerFlyAnim"/>
 			<referrer name="OnRconLoginAttempt"/>
@@ -98768,6 +98820,8 @@
 			<referrer name="pc_cmd_accept"/>
 			<referrer name="OnRconCommand"/>
 			<referrer name="OnDialogResponse"/>
+			<referrer name="UCPB_Ist"/>
+			<referrer name="UCPB_SpielerID"/>
 			<param name="string1">
 				<paraminfo> [] </paraminfo>
 				The first string to compare
@@ -98962,10 +99016,6 @@
 			<referrer name="_Hooks_AddReplacement"/>
 			<referrer name="T3_Init"/>
 			<referrer name="mS_strtok"/>
-			<referrer name="UCPB_Ist"/>
-			<referrer name="UCPB_SpielerID"/>
-			<referrer name="UCPB_AktionKick"/>
-			<referrer name="UCPB_AktionSperren"/>
 			<referrer name="number_format"/>
 			<referrer name="formatInt"/>
 			<referrer name="GetPlayerPacketLoss"/>
@@ -99023,6 +99073,10 @@
 			<referrer name="OnPlayerEnterCheckpoint"/>
 			<referrer name="OnDialogResponse"/>
 			<referrer name="KickPlayer"/>
+			<referrer name="UCPB_Ist"/>
+			<referrer name="UCPB_SpielerID"/>
+			<referrer name="UCPB_AktionKick"/>
+			<referrer name="UCPB_AktionSperren"/>
 			<param name="string">
 				<paraminfo> [] </paraminfo>
 				The string to get the length of
