@@ -2572,7 +2572,6 @@ public OnPlayerConnect(playerid)
 	PlayerTextDrawSetShadow(playerid,TankenDraw[playerid][6], 1);
 	PlayerTextDrawSetSelectable(playerid,TankenDraw[playerid][6], true);
 	DestroyVars(playerid);
-	CreatePayDayTextdraw(playerid);
 	return 1;
 }
 
@@ -2656,7 +2655,6 @@ public OnPlayerDisconnect(playerid, reason)
 
 	SaveAccount(playerid);
     SavePrivatCar(playerid);
-    DestroyPayDayTextdraw(playerid);
     SavePlayerWeapons(playerid);
     if(!IsPlayerNPC(playerid) && GetPVarInt(playerid,"LoggedIn") == 1)
 	{
@@ -2824,8 +2822,6 @@ public OnPlayerSpawn(playerid)
  	AnticheatInfo[playerid][sHealth] = 100;
 	AnticheatInfo[playerid][sSetArmour] = true;
  	AnticheatInfo[playerid][sArmour] = 0;
- 	UpdatePayDayTextdraw(playerid);
-    PlayerTextDrawShow(playerid,SpielerInfo[playerid][ptPayDay]);
     //PreloadAnimationLibrary(playerid);
 	//ClearAnimations(playerid);
 	//PlayerLocation
@@ -28920,7 +28916,6 @@ public PayDay(playerid)
 		if(SpielerInfo[playerid][stvoFlugLic] > 0){SpielerInfo[playerid][stvoFlugLic] -= 1;}
 		if(SpielerInfo[playerid][stvoTruckLic] > 0){SpielerInfo[playerid][stvoTruckLic] -= 1;}
 		if(SpielerInfo[playerid][stvoBootLic] > 0){SpielerInfo[playerid][stvoBootLic] -= 1;}
-		UpdatePayDayTextdraw(playerid);
 	}
 	return 1;
 }

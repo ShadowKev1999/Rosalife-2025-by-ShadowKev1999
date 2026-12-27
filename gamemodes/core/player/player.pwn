@@ -265,28 +265,6 @@ stock GivePlayerMoneyEx(playerid, money)
 	return GivePlayerMoney(playerid, money);
 }
 
-stock DestroyPayDayTextdraw(playerid) {
-    PlayerTextDrawDestroy(playerid,SpielerInfo[playerid][ptPayDay]);
-    return 1;
-}
-stock CreatePayDayTextdraw(playerid) {
-    SpielerInfo[playerid][ptPayDay] = CreatePlayerTextDraw(playerid, 540.0, 12.0, "PayDay");
-    PlayerTextDrawBackgroundColour(playerid,SpielerInfo[playerid][ptPayDay], 255);
-    PlayerTextDrawFont(playerid,SpielerInfo[playerid][ptPayDay], TEXT_DRAW_FONT_3);
-    PlayerTextDrawLetterSize(playerid,SpielerInfo[playerid][ptPayDay], 0.28, 1.0);
-    PlayerTextDrawColour(playerid,SpielerInfo[playerid][ptPayDay], -1);
-    PlayerTextDrawSetOutline(playerid,SpielerInfo[playerid][ptPayDay], 1);
-    PlayerTextDrawSetProportional(playerid,SpielerInfo[playerid][ptPayDay], true);
-    PlayerTextDrawAlignment(playerid, SpielerInfo[playerid][ptPayDay], TEXT_DRAW_ALIGN_RIGHT);
-    UpdatePayDayTextdraw(playerid);
-    return 1;
-}
-stock UpdatePayDayTextdraw(playerid) {
-    new String[64];
-    format(String,sizeof(String),"~b~~h~~h~PayDay in: ~w~~h~~h~%d ~b~~h~~h~Min", 45 - SpielerInfo[playerid][sPayDay]);
-    PlayerTextDrawSetString(playerid,SpielerInfo[playerid][ptPayDay],String);
-    return 1;
-}
 
 stock OnlineByName(const string[])
 {

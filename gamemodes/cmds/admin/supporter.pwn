@@ -162,7 +162,6 @@ CMD:hidetd(playerid, params[])
   		TextDrawHideForPlayer(playerid, Statusleiste[0]); TextDrawHideForPlayer(playerid, Statusleiste[1]); TextDrawHideForPlayer(playerid, Statusleiste[2]); TextDrawHideForPlayer(playerid, Statusleiste[3]);
     	TextDrawHideForPlayer(playerid, Time); TextDrawHideForPlayer(playerid, StatusWerbung); TextDrawHideForPlayer(playerid, DoubleEXPTD[0]); TextDrawHideForPlayer(playerid, DoubleEXPTD[1]);
 	    TextDrawHideForPlayer(playerid, AlsAdminImDienst); PlayerTextDrawHide(playerid, EXPInfo[playerid]); PlayerTextDrawHide(playerid, WantedDraw[playerid]);
-		PlayerTextDrawHide(playerid, SpielerInfo[playerid][ptPayDay]);
 		TextDrawHideForPlayer(playerid, gTD_Location[playerid]);
 		hideMoneyDraw(playerid);
 		SendClientMessage(playerid,COLOR_SUPER,"[Info]: {FFFFFF}Textdraws ausgeblendet.");
@@ -173,7 +172,6 @@ CMD:hidetd(playerid, params[])
  		TextDrawShowForPlayer(playerid, Statusleiste[0]); TextDrawShowForPlayer(playerid, Statusleiste[1]); TextDrawShowForPlayer(playerid, Statusleiste[2]); TextDrawShowForPlayer(playerid, Statusleiste[3]);
    		TextDrawShowForPlayer(playerid, Time); TextDrawShowForPlayer(playerid, StatusWerbung); TextDrawShowForPlayer(playerid, DoubleEXPTD[0]); TextDrawShowForPlayer(playerid, DoubleEXPTD[1]);
 	    TextDrawShowForPlayer(playerid, AlsAdminImDienst); PlayerTextDrawShow(playerid, EXPInfo[playerid]); PlayerTextDrawShow(playerid, WantedDraw[playerid]);
-		PlayerTextDrawShow(playerid, SpielerInfo[playerid][ptPayDay]);
 		TextDrawShowForPlayer(playerid, gTD_Location[playerid]);
 	    SendClientMessage(playerid,COLOR_SUPER,"[Info]: {FFFFFF}Textdraws eingeblendet.");
 		showMoneyDraw(playerid);

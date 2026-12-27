@@ -177,7 +177,6 @@ enum SpielerDaten {
 	sICPTasteFlock,
 	sICPTasteMotor,
 	sICPTasteLicht,
-	PlayerText:ptPayDay,
 	sLeaderListe,
 	sObstkorb,
 	sOrangen,
