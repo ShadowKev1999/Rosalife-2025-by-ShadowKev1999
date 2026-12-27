@@ -12,6 +12,14 @@
  * muss am Ende genau einmal UCPB_Fertig aufrufen, direkt oder in ihrem MySQL-Callback.
  */
 
+// Diese Datei ist nur ein Teil von skg.pwn und laesst sich nicht einzeln kompilieren.
+#if !defined MAX_PLAYER_NAME
+	#error ucp_bruecke.pwn nicht einzeln kompilieren, sondern gamemodes/skg.pwn bauen.
+#endif
+#if !defined sqlHandle || !defined SpielerInfo || !defined COLOR_RED
+	#error ucp_bruecke.pwn ist zu frueh eingebunden. Sie gehoert in skg.pwn nur einmal, direkt nach pending/gamemode.pwn.
+#endif
+
 #define UCPB_ABFRAGE_MS     2000        // Abstand der Abfragen
 #define UCPB_KICK_MAX_ALTER 300         // Sekunden, danach verfällt ein Kick
 #define UCPB_MAX_BETRAG     10000000    // Höchstbetrag je Auftrag, positiv wie negativ
@@ -255,9 +263,9 @@ static stock UCPB_AktionKick(pID)
 	if(pID == INVALID_PLAYER_ID) return UCPB_Fertig(false, "Der Spieler ist nicht online.");
 
 	format(string, sizeof(string), "%s %s hat dich vom Server gekickt. Grund: %s", UCPB_Rang(), UCPB_Auftrag[ubTeam], UCPB_Auftrag[ubGrund]);
-	SendClientMessage(pID, COLOR_RED, string);
+	SendClientMessage(pID, COLOR_RED, "%s", string);
 	format(string, sizeof(string), "%s wurde von %s %s gekickt. Grund: %s", UCPB_Auftrag[ubZiel], UCPB_Rang(), UCPB_Auftrag[ubTeam], UCPB_Auftrag[ubGrund]);
-	SendClientMessageToAll(COLOR_RED, string);
+	SendClientMessageToAll(COLOR_RED, "%s", string);
 	SpielerInfo[pID][sKicks]++;
 	KickPlayer(pID, string);
 	return UCPB_Fertig(true, "Der Spieler wurde gekickt.");
@@ -301,7 +309,7 @@ public UCPB_OnGesperrt(playerid, dauer)
 	else format(art, sizeof(art), "für %d Minuten", dauer);
 
 	format(string, sizeof(string), "%s wurde von %s %s %s gebannt. Grund: %s", UCPB_Auftrag[ubZiel], UCPB_Rang(), UCPB_Auftrag[ubTeam], art, UCPB_Auftrag[ubGrund]);
-	SendClientMessageToAll(COLOR_RED, string);
+	SendClientMessageToAll(COLOR_RED, "%s", string);
 	CreateServerLogEntry(dauer == 0 ? "BAN_LOG" : "TBAN_LOG", string);
 
 	// Der Spieler kann seit dem Auftrag gegangen oder dazugekommen sein.
@@ -309,7 +317,7 @@ public UCPB_OnGesperrt(playerid, dauer)
 	if(playerid != INVALID_PLAYER_ID)
 	{
 		format(string, sizeof(string), "%s %s hat dich %s gebannt. Grund: %s", UCPB_Rang(), UCPB_Auftrag[ubTeam], art, UCPB_Auftrag[ubGrund]);
-		SendClientMessage(playerid, COLOR_RED, string);
+		SendClientMessage(playerid, COLOR_RED, "%s", string);
 		if(dauer == 0) SetTimerEx("EndIPBan", 100, false, "i", playerid); // wie /ban: sperrt auch die IP
 		else
 		{
@@ -377,7 +385,7 @@ static stock UCPB_AktionGeld(pID, bool:bank)
 
 	format(string, sizeof(string), "[Info]: {FFFFFF}%s %s hat dir $%d %s%s.", UCPB_Rang(), UCPB_Auftrag[ubTeam], betrag < 0 ? -betrag : betrag,
 	bank ? "auf dem Bankkonto " : "", betrag < 0 ? "abgezogen" : "gutgeschrieben");
-	SendClientMessage(pID, COLOR_SUPER, string);
+	SendClientMessage(pID, COLOR_SUPER, "%s", string);
 	return UCPB_GeldFertig(spalte);
 }
 
