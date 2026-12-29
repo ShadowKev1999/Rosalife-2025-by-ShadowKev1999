@@ -24,6 +24,7 @@ CMD:createtstelle(playerid,params[])
 		    format(query,sizeof(query),"Die Tankstelle (ID: %d) wurde erfolgreich erstellt",mf);
     		SendClientMessage(playerid,COLOR_SUPER,query);
 			format(TankstellenInfo[tsid][tsBeschreibung], 15, "Petrol Station");
+			Tankstelle_UpdateMapIcon(mf);
    			return 1;
     	}
 	}
@@ -42,6 +43,7 @@ CMD:createtstelle(playerid,params[])
          	TankstellenInfo[tsid][tsPos_X][0] = pX;
 	        TankstellenInfo[tsid][tsPos_Y][0] = pY;
 	        TankstellenInfo[tsid][tsPos_Z][0] = pZ;
+	        Tankstelle_UpdateMapIcon(tsid);
         	return 1;
         }
         else
@@ -55,6 +57,7 @@ CMD:createtstelle(playerid,params[])
          	TankstellenInfo[tsid][tsPos_X][0] = pX;
 	        TankstellenInfo[tsid][tsPos_Y][0] = pY;
 	        TankstellenInfo[tsid][tsPos_Z][0] = pZ;
+	        Tankstelle_UpdateMapIcon(tsid);
         }
 	}
 	else if(Auswahl == 3)//Tankstelle2
@@ -167,6 +170,7 @@ CMD:deltstelle(playerid,params[])
 	TankstellenInfo[tsid][tsPos_Y][1] = 0;
 	TankstellenInfo[tsid][tsPos_Z][1] = 0;
 	TankstellenInfo[tsid][tsErstellt] = false;
+	Tankstelle_UpdateMapIcon(tsid);
 	TankstellenInfo[tsid][tsEPos_X] = 0;
 	TankstellenInfo[tsid][tsEPos_Y] = 0;
 	TankstellenInfo[tsid][tsEPos_Z] = 0;
