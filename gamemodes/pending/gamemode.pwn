@@ -12,6 +12,9 @@ public OnGameModeInit()
 	lspddoor = CreateDynamicObject(1495, 345.81671, 1827.40979, 2240.56494,   0.00000, 0.00000, 0.00000); // lspd tür innen
 	lspddoorWK = CreateDynamicObject(1495, 322.76929, 1834.26904, 2240.58203,   0.00000, 0.00000, 90.00000); //lspd tür waffenkammer innen
 
+	//MapIcons by ShadowKev1999 (einmalig fuer alle Spieler)
+	SetPlayerMapIconEx(0,ZIVI_SPAWN_X,ZIVI_SPAWN_Y,ZIVI_SPAWN_Z,38,0,0,0); //spawn
+
 	//WaffenTransport
 	SpawnWaffenTransporter();
 	WaffenTransportTimer = SetTimer("SpawnWaffenTransporter", 1800000, true);
@@ -1313,8 +1316,6 @@ public OnPlayerConnect(playerid)
 	//Anti-Cheat System
 	AntiCheat_PlayerConnect(playerid);
 
- 	//MapIcons by ShadowKev1999
-	SetPlayerMapIconEx(0,ZIVI_SPAWN_X,ZIVI_SPAWN_Y,ZIVI_SPAWN_Z,38,0,0,0); //spawn
 	//ATM System
 	ATM_PlayerConnect(playerid);
 	//Lumberjack System
