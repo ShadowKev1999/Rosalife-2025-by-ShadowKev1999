@@ -2,6 +2,7 @@ enum TankstellenDaten {
 	tsBesitzer[24],
 	tsBeschreibung[15],
 	bool:tsErstellt,
+	STREAMER_TAG_MAP_ICON:tsMapIcon,
  	tsPickup[3],
   	Text3D:tsText[3],
 	tsPreis,

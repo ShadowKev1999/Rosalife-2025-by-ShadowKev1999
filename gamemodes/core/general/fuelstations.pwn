@@ -56,6 +56,22 @@ stock GetNearTankstellenHausID(playerid)
 	return -1;
 }
 
+//Minikarten-Icon einer Tankstelle neu setzen (an der ersten Zapfsaeule, sonst am Eingang)
+stock Tankstelle_UpdateMapIcon(ts)
+{
+	if(IsValidDynamicMapIcon(TankstellenInfo[ts][tsMapIcon]))DestroyDynamicMapIcon(TankstellenInfo[ts][tsMapIcon]);
+	TankstellenInfo[ts][tsMapIcon] = STREAMER_TAG_MAP_ICON:INVALID_STREAMER_ID;
+	if(TankstellenInfo[ts][tsErstellt] == false)return 0;
+	new Float:x = TankstellenInfo[ts][tsPos_X][0], Float:y = TankstellenInfo[ts][tsPos_Y][0], Float:z = TankstellenInfo[ts][tsPos_Z][0];
+	if(x == 0.0 && y == 0.0)
+	{
+		x = TankstellenInfo[ts][tsEPos_X]; y = TankstellenInfo[ts][tsEPos_Y]; z = TankstellenInfo[ts][tsEPos_Z];
+		if(x == 0.0 && y == 0.0)return 0;
+	}
+	TankstellenInfo[ts][tsMapIcon] = CreateDynamicMapIcon(x, y, z, TANKSTELLE_MAPICON, 0, 0, 0, -1, 8000.0, MAPICON_LOCAL);
+	return 1;
+}
+
 stock GetNearTankstelleID(playerid)
 {
 	for(new ts = 1;ts<MAX_TSTELLEN;ts++)
@@ -212,6 +228,7 @@ public LoadTankstellen()
 		TankstellenInfo[ts][tsText][2] = CreateDynamic3DTextLabel(Text, COLOR_WHITE, TankstellenInfo[ts][tsPos_X][1], TankstellenInfo[ts][tsPos_Y][1], TankstellenInfo[ts][tsPos_Z][1], 10.0);
 
         TankstellenInfo[ts][tsErstellt] = true;
+        Tankstelle_UpdateMapIcon(ts);
 
         tstelleninfos++;
 	}

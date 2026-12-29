@@ -38,6 +38,7 @@
 #define MAX_TACHOTIME                   (200)
 #define MAX_GANGZONES                   (10)
 #define MAX_TSTELLEN                    (60)
+#define TANKSTELLE_MAPICON              (51) //Symbol der Tankstellen auf der Minikarte
 #define MAX_AMMUS                       (30)
 #define MAX_STORES                      (60)
 #define MAX_HAUSER                      (150)
